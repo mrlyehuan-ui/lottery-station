@@ -2117,5 +2117,33 @@
         }
       ]
     }
+  },
+  "superConsensus": {
+    "issue": "26148",
+    "numbers": [
+      "02",
+      "08",
+      "13",
+      "14",
+      "33",
+      "09",
+      "11"
+    ],
+    "method": "daletou-predictor九模型预测 + 智谱/魔搭/Gemini/豆包投票 + 六AI旧共识，按票数取前5+2",
+    "votes": {
+      "front": {
+        "13": 5,
+        "14": 5,
+        "33": 5,
+        "02": 4,
+        "08": 4
+      },
+      "back": {
+        "09": 5,
+        "11": 5
+      }
+    },
+    "source": "https://github.com/616390260/daletou-predictor (README标注MIT, 无LICENSE文件)",
+    "note": "娱乐参考，不提高中奖率；Groq拒答未计票"
   }
 }
