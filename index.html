@@ -79,7 +79,7 @@ h1{margin:0;font-size:28px;letter-spacing:.04em}.sub{margin:7px 0 0;opacity:.92;
 <main class="wrap">
   <header>
     <h1>🎱 乐彩号码站</h1>
-    <p class="sub">福彩 · 体彩八个玩法，开奖、投票、策略、复盘 ↓ 往下滑还有更多</p>
+    <p class="sub">左边福彩、右边体彩，点大入口再选玩法。福彩：双色球 · 福彩3D · 七乐彩 · 快乐8；体彩：大乐透 · 排列三 · 排列五 · 七星彩 —— 开奖记录、六AI分析师投票、五组策略与复盘，一眼看清。</p>
     <div class="meta" id="updated">数据更新时间：加载中…</div>
   </header>
 
@@ -807,5 +807,8 @@ if (typeof module !== "undefined" && module.exports) {
   setTimeout(function () { popup.style.display = "flex"; }, 2000);
 })();
 </script>
+<div id="scrollHint" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9998;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;pointer-events:none;animation:bounceHint 1.2s infinite">↓ 往下滑</div>
+<style>@keyframes bounceHint{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}</style>
+<script>window.addEventListener("scroll",function(){var h=document.getElementById("scrollHint");if(h&&window.scrollY>80)h.style.display="none";},{passive:true});</script>
 </body>
 </html>
