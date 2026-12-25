@@ -807,7 +807,7 @@ if (typeof module !== "undefined" && module.exports) {
   setTimeout(function () { popup.style.display = "flex"; }, 2000);
 })();
 </script>
-<div id="scrollHint" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9998;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;pointer-events:none;animation:bounceHint 1.2s infinite">↓ 往下滑</div>
+<div id="scrollHint" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9998;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:14px 28px;font-size:22px;font-weight:700;pointer-events:none;animation:bounceHint 1.2s infinite">↓ 往下滑</div>
 <style>@keyframes bounceHint{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}</style>
 <script>window.addEventListener("scroll",function(){var h=document.getElementById("scrollHint");if(h&&window.scrollY>80)h.style.display="none";},{passive:true});</script>
 </body>
