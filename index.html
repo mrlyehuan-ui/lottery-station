@@ -774,12 +774,20 @@ if (typeof module !== "undefined" && module.exports) {
 </script>
 <!-- 打赏弹窗：自愿支持维护，不承诺任何回报 -->
 <div id="rewardPopup" role="dialog" aria-modal="true" aria-label="自愿打赏" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
-  <div style="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:24px 20px 20px;box-sizing:border-box;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)">
+  <div style="background:#fff;border-radius:16px;max-width:520px;width:100%;padding:24px 20px 20px;box-sizing:border-box;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)">
     <div style="font-size:19px;font-weight:700;color:#222;margin-bottom:8px">自愿支持维护</div>
     <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#555">这个页面是个人娱乐维护的，如果对你有帮助，可以自愿打赏支持一下。不承诺任何回报，也不影响任何功能。</p>
-    <div style="font-size:17px;font-weight:800;color:#07c160;margin-bottom:10px">微信支付</div>
-    <img src="reward.png" alt="微信支付收款码" style="width:100%;max-width:280px;height:auto;display:block;margin:0 auto">
-    <p style="margin:12px 0 0;font-size:14px;line-height:1.6;color:#555">长按保存或截图后，用微信扫一扫识别图片即可。</p>
+    <div style="display:flex;gap:16px;justify-content:center">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:17px;font-weight:800;color:#07c160;margin-bottom:10px">微信支付</div>
+        <img src="reward.png" alt="微信支付收款码" style="width:100%;height:auto;display:block;margin:0 auto">
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:17px;font-weight:800;color:#1677ff;margin-bottom:10px">支付宝</div>
+        <img src="reward-alipay.png" alt="支付宝收款码" style="width:100%;height:auto;display:block;margin:0 auto">
+      </div>
+    </div>
+    <p style="margin:12px 0 0;font-size:14px;line-height:1.6;color:#555">长按保存或截图后，用微信或支付宝扫一扫识别图片即可。</p>
     <button id="rewardClose" type="button" style="display:block;width:100%;margin-top:16px;padding:16px 20px;border:3px solid #111;border-radius:12px;background:#111;color:#fff;font-size:20px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 4px 0 #000">下次一定</button>
   </div>
 </div>
