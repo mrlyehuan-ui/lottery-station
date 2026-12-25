@@ -771,5 +771,41 @@ if (typeof module !== "undefined" && module.exports) {
     analystPicks, analystConsensus, voteSummary, overlapCount, backtest, reasonFor, balancedPickExisting};
 }
 </script>
+<!-- 打赏弹窗：自愿支持维护，不承诺任何回报 -->
+<div id="rewardPopup" role="dialog" aria-modal="true" aria-label="自愿打赏" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+  <div style="background:#fff;border-radius:16px;max-width:340px;width:100%;padding:24px 20px 20px;box-sizing:border-box;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)">
+    <div style="font-size:19px;font-weight:700;color:#222;margin-bottom:8px">自愿支持维护</div>
+    <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#555">这个页面是个人娱乐维护的，如果对你有帮助，可以自愿打赏支持一下。不承诺任何回报，也不影响任何功能。</p>
+    <img src="reward.png" alt="微信收款码" style="width:100%;max-width:280px;height:auto;display:block;margin:0 auto;border-radius:10px">
+    <p style="margin:12px 0 0;font-size:14px;line-height:1.6;color:#555">长按保存或截图后，用微信扫一扫识别图片即可。</p>
+    <button id="rewardClose" type="button" style="display:block;width:100%;margin-top:16px;padding:16px 20px;border:3px solid #111;border-radius:12px;background:#111;color:#fff;font-size:20px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 4px 0 #000">下次一定</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = "rewardPopupClosedDate";
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  var popup = document.getElementById("rewardPopup");
+  var closeBtn = document.getElementById("rewardClose");
+  if (!popup || !closeBtn) return;
+  function closePopup() {
+    popup.style.display = "none";
+    try { localStorage.setItem(KEY, todayStr()); } catch (e) {}
+  }
+  closeBtn.addEventListener("click", closePopup);
+  popup.addEventListener("click", function (e) { if (e.target === popup) closePopup(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && popup.style.display !== "none") closePopup();
+  });
+  var closedDate = null;
+  try { closedDate = localStorage.getItem(KEY); } catch (e) {}
+  if (closedDate !== todayStr()) {
+    setTimeout(function () { popup.style.display = "flex"; }, 5000);
+  }
+})();
+</script>
 </body>
 </html>
