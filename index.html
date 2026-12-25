@@ -622,12 +622,12 @@ function render() {
       SUPER_DLT.frontVotes.map(([n,v]) => "<b>" + n + "</b> " + v + "票").join(" · ") +
       "；后区 " + SUPER_DLT.backVotes.map(([n,v]) => "<b>" + n + "</b> " + v + "票").join(" · ") + "</div>" +
       '<div class="src"><b>票来源明细</b><ul>' +
-      "<li><b>九模型 9 票</b>：GitHub 开源项目 616390260/daletou-predictor（README 标注 MIT，无 LICENSE 文件，注明出处）；九个模型逐个号码明细未保存，此处只展示来源构成与上方汇总票数，不编造逐个明细。</li>" +
       SUPER_DLT.staff.map(([who, ns]) =>
         "<li><b>" + esc(who) + " 1 票</b>：" + ns.slice(0,5).join(" ") + " + " + ns.slice(5).join(" ") + "</li>").join("") +
       "<li>Groq 拒答，未计票。</li>" +
       analystPicks(game, draws).map(p =>
         "<li><b>" + esc(p.name) + " 1 票</b>：" + p.nums.slice(0,5).join(" ") + " + " + p.nums.slice(5).join(" ") + "</li>").join("") +
+      "<li><b>九模型 9 票</b>：GitHub 开源项目 616390260/daletou-predictor（README 标注 MIT，无 LICENSE 文件，注明出处）；九个模型逐个号码明细未保存，此处只展示来源构成与上方汇总票数，不编造逐个明细。</li>" +
       "</ul></div>";
   } else if (game === "ssq" || game === "fc3d" || game === "qxc" || game === "qlc" || game === "kl8") {
     const nums = analystConsensus(game, draws, analystPicks(game, draws));
