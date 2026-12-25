@@ -784,28 +784,18 @@ if (typeof module !== "undefined" && module.exports) {
 </div>
 <script>
 (function () {
-  var KEY = "rewardPopupClosedDate";
-  function todayStr() {
-    var d = new Date();
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  }
   var popup = document.getElementById("rewardPopup");
   var closeBtn = document.getElementById("rewardClose");
   if (!popup || !closeBtn) return;
   function closePopup() {
     popup.style.display = "none";
-    try { localStorage.setItem(KEY, todayStr()); } catch (e) {}
   }
   closeBtn.addEventListener("click", closePopup);
   popup.addEventListener("click", function (e) { if (e.target === popup) closePopup(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && popup.style.display !== "none") closePopup();
   });
-  var closedDate = null;
-  try { closedDate = localStorage.getItem(KEY); } catch (e) {}
-  if (closedDate !== todayStr()) {
-    setTimeout(function () { popup.style.display = "flex"; }, 5000);
-  }
+  setTimeout(function () { popup.style.display = "flex"; }, 500);
 })();
 </script>
 </body>
