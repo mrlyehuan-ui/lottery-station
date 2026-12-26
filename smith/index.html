@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SHAPE SMITH — Forge Your Final Form</title>
+<style>html,body{margin:0;height:100%;background:#050816;overflow:hidden;font-family:system-ui,Segoe UI,Arial}#c{display:block;width:100%;height:100%;touch-action:none}
+#ui{position:fixed;inset:0;pointer-events:none;color:#eaf6ff}
+#hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font-weight:800;text-shadow:0 2px 8px #000;font-size:15px}
+#xpbar{position:absolute;top:0;left:0;height:6px;background:linear-gradient(90deg,#00f5ff,#ff2fd6,#ffe600);width:0}
+.panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(3,6,24,.72);pointer-events:auto;text-align:center;padding:20px}
+h1{font-size:clamp(38px,8vw,84px);margin:0;letter-spacing:3px;background:linear-gradient(90deg,#00f5ff,#7c4dff,#ff2fd6,#ffe600);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #00f5ff88)}
+.sub{font-size:clamp(15px,2.4vw,22px);opacity:.95;max-width:720px;line-height:1.5}
+button{pointer-events:auto;background:linear-gradient(90deg,#00c2ff,#ff2fd6);border:0;color:white;font-weight:900;font-size:20px;padding:14px 34px;border-radius:999px;cursor:pointer;box-shadow:0 0 24px #ff2fd688;margin-top:18px}
+.cards{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.card{width:190px;min-height:150px;background:linear-gradient(160deg,#101a44,#1b0f3d);border:2px solid #00f5ff;border-radius:18px;padding:16px;cursor:pointer;pointer-events:auto;box-shadow:0 0 22px #00f5ff55}
+.card:hover{transform:translateY(-4px) scale(1.03)}.card b{font-size:20px}.card p{opacity:.9;line-height:1.45}
+.hidden{display:none!important}#toast{position:absolute;top:18%;width:100%;text-align:center;font-size:clamp(24px,5vw,48px);font-weight:1000;letter-spacing:2px;text-shadow:0 0 20px #ff2fd6}
+</style></head><body><canvas id="c"></canvas><div id="ui"><div id="xpbar"></div><div id="hud"><div id="left"></div><div id="mid"></div><div id="right"></div></div><div id="toast"></div>
+<div id="menu" class="panel"><h1>SHAPE SMITH</h1><div class="sub">You are a raw polygon in the Cosmic Forge.<br>Move. Shatter. <b>SHAPE UP.</b><br>Every upgrade grows a new structure on your body — blades, prisms, rings, storms.<br>Survive <b>10:00</b>. Kill <b>THE PERFECT FORM</b>.<br><br>WASD / Arrows / Drag &nbsp;•&nbsp; Weapons fire themselves</div><button id="start">⚒ FORGE ME</button></div>
+<div id="level" class="panel hidden"><h1 style="font-size:44px">SHAPE UP!</h1><div class="sub">Choose a new form</div><div class="cards" id="cards"></div></div>
+<div id="end" class="panel hidden"><h1 id="endTitle"></h1><div class="sub" id="endText"></div><button onclick="location.reload()">FORGE AGAIN</button></div></div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR;
+function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs();
+const TAU=Math.PI*2,R=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+let state='menu',t=0,last=0,shake=0,slow=1,kills=0,spawnT=0,bossAt=[120,240,360,480],finalSpawned=false;
+const P={x:0,y:0,vx:0,vy:0,r:18,hp:100,maxhp:100,lv:1,xp:0,next:5,speed:265,dmg:14,rate:.55,shots:1,pierce:0,orbit:0,orbitDmg:18,chain:0,nova:0,magnet:90,regen:0,crit:.05,armor:0,forms:[]};
+let E=[],B=[],G=[],PT=[],FT=[],keys={},joy=null;
+const COLORS={tri:'#ff3860',sq:'#ff9f1c',hex:'#b537f2',ring:'#00f5ff',dia:'#ffe600',boss:'#ff2fd6'};
+let AC=null;function snd(f,d=.08,type='square',v=.05){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function toast(s){let e=document.getElementById('toast');e.textContent=s;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,2200)}
+function poly(px,py,r,n,rot,fill,stroke,lw=2){x.beginPath();for(let i=0;i<n;i++){let a=rot+i/n*TAU;i?x.lineTo(px+Math.cos(a)*r,py+Math.sin(a)*r):x.moveTo(px+Math.cos(a)*r,py+Math.sin(a)*r)}x.closePath();if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}}
+function burst(px,py,col,n=14,sp=220){for(let i=0;i<n;i++){let a=R(0,TAU),s=R(40,sp);PT.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:R(.3,.8),col,r:R(1.5,4)})}}
+function spawn(kind,boss=false){let a=R(0,TAU),d=Math.max(W,H)*.62+80,px=P.x+Math.cos(a)*d,py=P.y+Math.sin(a)*d;
+ const base={tri:{hp:22,sp:118,r:16,dmg:10,xp:1,n:3},sq:{hp:55,sp:72,r:22,dmg:16,xp:2,n:4},hex:{hp:90,sp:58,r:26,dmg:20,xp:3,n:6},ring:{hp:38,sp:96,r:18,dmg:12,xp:2,n:24},dia:{hp:30,sp:150,r:15,dmg:14,xp:2,n:4}}[kind];
+ let scale=1+t/150;E.push({x:px,y:py,kind,boss,hp:base.hp*scale*(boss?55:1),maxhp:base.hp*scale*(boss?55:1),sp:base.sp*(boss?.55:R(.85,1.15)),r:base.r*(boss?3.2:1),dmg:base.dmg*(boss?2:1),xp:base.xp*(boss?40:1),n:base.n,rot:R(0,TAU),hit:0,shoot:R(1,3)})}
+function nearest(){let best=null,bd=1e9;for(let e of E){let d=dist(P,e);if(d<bd){bd=d;best=e}}return best}
+let fireT=0,novaT=0,chainT=0;
+function damage(e,d,crit){e.hp-=d;e.hit=.12;FT.push({x:e.x+R(-8,8),y:e.y-e.r,txt:Math.round(d)+(crit?'!':''),life:.6,col:crit?'#ffe600':'#fff'});
+ if(e.hp<=0&&!e.dead){e.dead=true;kills++;burst(e.x,e.y,COLORS[e.kind],e.boss?90:18,e.boss?420:260);snd(e.boss?90:520,.12,'sawtooth',.06);if(e.boss){shake=14;toast('FORM SHATTERED! +'+e.xp+' XP');slow=.25;setTimeout(()=>slow=1,350)}
+  for(let i=0;i<e.xp;i++)G.push({x:e.x+R(-18,18),y:e.y+R(-18,18),vx:R(-60,60),vy:R(-60,60),v:1});if(Math.random()<.012)G.push({x:e.x,y:e.y,v:0,heart:true})}}
+const UP=[
+ {id:'shots',icon:'🔺',name:'TRI-PRISM',desc:'+1 piercing prism shot. Your crown grows a spike.',fn:()=>{P.shots++;P.pierce++}},
+ {id:'orbit',icon:'⭕',name:'ORBIT SAW',desc:'+1 orbiting saw blade around your body.',fn:()=>P.orbit++},
+ {id:'chain',icon:'⬡',name:'HEX STORM',desc:'Chain lightning jumps to +2 enemies.',fn:()=>P.chain+=2},
+ {id:'nova',icon:'🟧',name:'CUBE NOVA',desc:'Periodic shockwave blasts everything near you.',fn:()=>P.nova++},
+ {id:'dmg',icon:'⚔️',name:'SHARPEN',desc:'+35% damage. Edges glow hotter.',fn:()=>P.dmg*=1.35},
+ {id:'rate',icon:'⚡',name:'OVERDRIVE',desc:'+25% fire rate and +8% move speed.',fn:()=>{P.rate*=.8;P.speed*=1.08}},
+ {id:'hp',icon:'💠',name:'REINFORCE',desc:'+30 max HP and heal 40.',fn:()=>{P.maxhp+=30;P.hp=Math.min(P.maxhp,P.hp+40)}},
+ {id:'mag',icon:'🧲',name:'MAGNET CORE',desc:'Huge XP magnet + regen.',fn:()=>{P.magnet+=90;P.regen+=.5}},
+ {id:'crit',icon:'💎',name:'DIAMOND EDGE',desc:'+15% crit chance (3x damage).',fn:()=>P.crit+=.15}];
+function levelUp(){state='level';let pool=[...UP].sort(()=>Math.random()-.5).slice(0,3),box=document.getElementById('cards');box.innerHTML='';
+ pool.forEach(u=>{let d=document.createElement('div');d.className='card';d.innerHTML=`<div style="font-size:42px">${u.icon}</div><b>${u.name}</b><p>${u.desc}</p>`;d.onclick=()=>{u.fn();P.forms.push(u.id);snd(880,.2,'triangle',.08);burst(P.x,P.y,'#00f5ff',40,320);document.getElementById('level').classList.add('hidden');state='play'};box.appendChild(d)});
+ document.getElementById('level').classList.remove('hidden')}
+function gainXP(v){P.xp+=v;while(P.xp>=P.next){P.xp-=P.next;P.lv++;P.next=Math.round(5+P.lv*3.2);levelUp();break}}
+function update(dt){t+=dt;let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+ if(joy){mx=joy.dx;my=joy.dy}let m=Math.hypot(mx,my)||1;if(mx||my){P.vx=mx/m*P.speed;P.vy=my/m*P.speed}else{P.vx*=.8;P.vy*=.8}
+ P.x+=P.vx*dt;P.y+=P.vy*dt;P.hp=Math.min(P.maxhp,P.hp+P.regen*dt);
+ spawnT-=dt;let interval=Math.max(.28,1.15-t/420);
+ if(spawnT<=0&&t<600){spawnT=interval;let kinds=t<60?['tri']:t<150?['tri','sq','dia']:t<300?['tri','sq','hex','ring','dia']:['sq','hex','ring','dia','tri'];
+  let n=1+Math.floor(t/110);for(let i=0;i<n;i++)spawn(kinds[Math.floor(Math.random()*kinds.length)])}
+ bossAt=bossAt.filter(b=>{if(t>=b){spawn(['sq','hex','ring','dia'][Math.floor(b/120)-1],true);toast('⚠ FORGE EXAMINER ⚠');snd(110,.5,'sawtooth',.09);return false}return true});
+ if(t>=540&&!finalSpawned){finalSpawned=true;spawn('hex',true);E[E.length-1].hp*=2.2;E[E.length-1].maxhp*=2.2;E[E.length-1].r*=1.35;toast('☠ THE PERFECT FORM ☠')}
+ if(t>=600&&finalSpawned&&!E.some(e=>e.boss))end(true);
+ fireT-=dt;let target=nearest();
+ if(fireT<=0&&target&&dist(P,target)<560){fireT=P.rate;let base=Math.atan2(target.y-P.y,target.x-P.x);
+  for(let i=0;i<P.shots;i++){let a=base+(i-(P.shots-1)/2)*.14;B.push({x:P.x,y:P.y,vx:Math.cos(a)*620,vy:Math.sin(a)*620,r:7,life:1.1,pierce:P.pierce})}snd(720,.05,'square',.025)}
+ chainT-=dt;if(P.chain&&chainT<=0&&target&&dist(P,target)<380){chainT=1.1;let cur=target,hit=new Set();for(let i=0;i<P.chain&&cur;i++){damage(cur,P.dmg*1.1,false);PT.push({x:cur.x,y:cur.y,vx:0,vy:0,life:.18,col:'#b537f2',r:16,ring:1});hit.add(cur);let nx=null,bd=260;for(let e of E)if(!hit.has(e)&&dist(cur,e)<bd){bd=dist(cur,e);nx=e}cur=nx}snd(1200,.1,'sawtooth',.04)}
+ novaT-=dt;if(P.nova&&novaT<=0){novaT=Math.max(1.2,3.2-P.nova*.4);PT.push({x:P.x,y:P.y,vx:0,vy:0,life:.4,col:'#ff9f1c',r:20,ring:1,grow:520});for(let e of[...E])if(dist(P,e)<210){let a=Math.atan2(e.y-P.y,e.x-P.x);e.x+=Math.cos(a)*70;e.y+=Math.sin(a)*70;damage(e,P.dmg*1.6*P.nova,false)}snd(160,.25,'triangle',.08)}
+ for(let b of B){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;for(let e of E){if(!e.dead&&dist(b,e)<b.r+e.r){let crit=Math.random()<P.crit;damage(e,P.dmg*(crit?3:1),crit);if(b.pierce>0)b.pierce--;else b.life=0;break}}}
+ B=B.filter(b=>b.life>0);
+ for(let i=0;i<P.orbit;i++){let a=t*2.6+i/P.orbit*TAU,ox=P.x+Math.cos(a)*78,oy=P.y+Math.sin(a)*78;
+  for(let e of E)if(!e.dead&&Math.hypot(e.x-ox,e.y-oy)<e.r+20&&(!e.orbT||t-e.orbT>.35)){e.orbT=t;damage(e,P.orbitDmg+P.dmg*.6,false)}}
+ for(let e of E){let a=Math.atan2(P.y-e.y,P.x-e.x);e.x+=Math.cos(a)*e.sp*dt;e.y+=Math.sin(a)*e.sp*dt;e.rot+=dt*(e.kind==='ring'?3:1);e.hit-=dt;
+  if(dist(P,e)<P.r+e.r*.85&&(!e.touchT||t-e.touchT>.7)){e.touchT=t;P.hp-=e.dmg;shake=8;burst(P.x,P.y,'#ff3860',16,260);snd(140,.18,'sawtooth',.08);if(P.hp<=0)end(false)}}
+ E=E.filter(e=>!e.dead);
+ for(let g of G){let d=dist(P,g);if(d<P.magnet){let a=Math.atan2(P.y-g.y,P.x-g.x);g.vx+=Math.cos(a)*1400*dt;g.vy+=Math.sin(a)*1400*dt}g.x+=g.vx*dt;g.y+=g.vy*dt;g.vx*=.92;g.vy*=.92;
+  if(d<30){g.got=true;if(g.heart){P.hp=Math.min(P.maxhp,P.hp+30);FT.push({x:P.x,y:P.y-30,txt:'+30 HP',life:.9,col:'#3dff8e'})}else gainXP(g.v);snd(980,.05,'sine',.03)}}
+ G=G.filter(g=>!g.got);
+ for(let p of PT){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(p.grow)p.r+=p.grow*dt}PT=PT.filter(p=>p.life>0);
+ for(let f of FT){f.y-=42*dt;f.life-=dt}FT=FT.filter(f=>f.life>0);
+ document.getElementById('xpbar').style.width=(P.xp/P.next*100)+'%';
+ let mm=String(Math.floor(t/60)).padStart(2,'0'),ss=String(Math.floor(t%60)).padStart(2,'0');
+ document.getElementById('left').textContent=`❤ ${Math.ceil(P.hp)}/${P.maxhp}  Lv.${P.lv}`;
+ document.getElementById('mid').textContent=`⏱ ${mm}:${ss} / 10:00`;
+ document.getElementById('right').textContent=`☠ ${kills} kills`;}
+function draw(){let grd=x.createRadialGradient(W/2,H/2,50,W/2,H/2,Math.max(W,H));grd.addColorStop(0,'#0d1747');grd.addColorStop(.55,'#070d2b');grd.addColorStop(1,'#02040f');x.fillStyle=grd;x.fillRect(0,0,W,H);
+ x.save();if(shake>0){x.translate(R(-shake,shake),R(-shake,shake));shake*=.86}
+ let camX=P.x-W/2,camY=P.y-H/2;
+ x.strokeStyle='rgba(0,245,255,.10)';x.lineWidth=1;let gs=64;
+ for(let gx=-((camX%gs)+gs)%gs;gx<W;gx+=gs){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke()}
+ for(let gy=-((camY%gs)+gs)%gs;gy<H;gy+=gs){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke()}
+ for(let i=0;i<70;i++){let sx=((i*173-camX*.3)%W+W)%W,sy=((i*291-camY*.3)%H+H)%H;x.fillStyle='rgba(255,255,255,.5)';x.fillRect(sx,sy,2,2)}
+ const SX=o=>o.x-camX,SY=o=>o.y-camY;
+ for(let g of G){x.save();x.shadowBlur=14;x.shadowColor=g.heart?'#3dff8e':'#00f5ff';poly(SX(g),SY(g),g.heart?9:6,4,t*4,g.heart?'#3dff8e':'#00f5ff');x.restore()}
+ for(let e of E){x.save();x.shadowBlur=e.boss?34:18;x.shadowColor=COLORS[e.kind];
+  poly(SX(e),SY(e),e.r,e.n,e.rot,e.hit>0?'#ffffff':COLORS[e.kind]+'33',COLORS[e.kind],e.boss?5:3);
+  poly(SX(e),SY(e),e.r*.55,e.n,-e.rot,null,COLORS[e.kind],2);
+  x.fillStyle='#fff';x.beginPath();x.arc(SX(e)-e.r*.25,SY(e)-4,3,0,TAU);x.arc(SX(e)+e.r*.25,SY(e)-4,3,0,TAU);x.fill();x.restore();
+  if(e.boss||e.hp<e.maxhp){x.fillStyle='#000a';x.fillRect(SX(e)-e.r,SY(e)-e.r-14,e.r*2,6);x.fillStyle='#ff2fd6';x.fillRect(SX(e)-e.r,SY(e)-e.r-14,e.r*2*Math.max(0,e.hp/e.maxhp),6)}}
+ for(let b of B){x.save();x.shadowBlur=16;x.shadowColor='#00f5ff';poly(SX(b),SY(b),b.r,3,Math.atan2(b.vy,b.vx),'#eaffff','#00f5ff',2);x.restore()}
+ // player: body grows structures per form
+ let px=SX(P),py=SY(P);x.save();x.shadowBlur=30;x.shadowColor='#00f5ff';
+ poly(px,py,P.r+Math.min(10,P.lv),6,t*.7,'#123a6e','#00f5ff',3);
+ poly(px,py,P.r*.62,3,-t*1.3,'#00f5ff55','#fff',2);
+ for(let i=0;i<Math.min(P.shots+2,10);i++){let a=t*.7+i/Math.max(3,P.shots+2)*TAU;poly(px+Math.cos(a)*(P.r+12),py+Math.sin(a)*(P.r+12),8,3,a,'#ffe600','#fff',1)}
+ x.fillStyle='#fff';x.beginPath();x.arc(px-6,py-3,3.5,0,TAU);x.arc(px+6,py-3,3.5,0,TAU);x.fill();x.restore();
+ for(let i=0;i<P.orbit;i++){let a=t*2.6+i/P.orbit*TAU,ox=px+Math.cos(a)*78,oy=py+Math.sin(a)*78;x.save();x.shadowBlur=18;x.shadowColor='#ff2fd6';poly(ox,oy,17,12,t*9,'#ff2fd655','#ff2fd6',3);x.restore()}
+ for(let p of PT){x.globalAlpha=Math.max(0,p.life*1.6);if(p.ring){x.strokeStyle=p.col;x.lineWidth=4;x.beginPath();x.arc(p.x-camX,p.y-camY,p.r,0,TAU);x.stroke()}else{x.fillStyle=p.col;x.beginPath();x.arc(p.x-camX,p.y-camY,p.r,0,TAU);x.fill()}x.globalAlpha=1}
+ x.font='900 15px system-ui';x.textAlign='center';for(let f of FT){x.fillStyle=f.col;x.fillText(f.txt,f.x-camX,f.y-camY)}
+ if(joy){x.strokeStyle='#fff8';x.beginPath();x.arc(joy.sx,joy.sy,46,0,TAU);x.stroke();x.fillStyle='#00f5ff';x.beginPath();x.arc(joy.sx+joy.dx*34,joy.sy+joy.dy*34,18,0,TAU);x.fill()}
+ x.restore()}
+function loop(ts){requestAnimationFrame(loop);let dt=Math.min(.033,(ts-last)/1000||0)*slow;last=ts;if(state==='play')update(dt);draw()}
+requestAnimationFrame(loop);
+function end(win){if(state==='end')return;state='end';document.getElementById('endTitle').textContent=win?'🏆 PERFECT FORM':'💥 SHATTERED';
+ document.getElementById('endText').innerHTML=`Survived <b>${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}</b> • Level <b>${P.lv}</b> • <b>${kills}</b> shattered<br>Forms forged: ${P.forms.join(' + ')||'none'}<br><br>${win?'You are the final shape.':'The forge remembers you. Shape up and return.'}`;
+ document.getElementById('end').classList.remove('hidden');snd(win?1046:110,.6,'triangle',.1)}
+document.getElementById('start').onclick=()=>{document.getElementById('menu').classList.add('hidden');state='play';toast('SHAPE UP!');snd(660,.2,'triangle',.08)};
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+cv.addEventListener('pointerdown',e=>{joy={sx:e.clientX,sy:e.clientY,dx:0,dy:0,id:e.pointerId}});
+cv.addEventListener('pointermove',e=>{if(joy&&e.pointerId===joy.id){let dx=e.clientX-joy.sx,dy=e.clientY-joy.sy,m=Math.hypot(dx,dy)||1,s=Math.min(1,m/50);joy.dx=dx/m*s;joy.dy=dy/m*s}});
+addEventListener('pointerup',()=>joy=null);addEventListener('pointercancel',()=>joy=null);
+</script></body></html>
