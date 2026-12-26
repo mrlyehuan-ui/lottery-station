@@ -1,49 +1,63 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>FOLD UP!</title>
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#e8dfc9;font-family:ui-monospace,Menlo,Consolas,monospace}canvas{display:block;width:100vw;height:100vh;touch-action:none}#ui{position:fixed;inset:0;pointer-events:none;color:#263238}#hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-weight:700;font-size:clamp(13px,2.4vw,20px);letter-spacing:.08em}#msg{position:absolute;left:50%;top:16%;transform:translateX(-50%);text-align:center;font-weight:800;font-size:clamp(20px,5vw,44px);text-shadow:2px 2px #fff8;white-space:nowrap}#sub{position:absolute;left:50%;top:calc(16% + 52px);transform:translateX(-50%);text-align:center;font-size:clamp(13px,2.6vw,19px);background:#fff9;padding:6px 14px;border:2px dashed #263238}#cards{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);display:none;gap:12px;pointer-events:auto}.card{background:#fffdf4;border:3px solid #263238;box-shadow:5px 5px 0 #263238;padding:14px;width:min(26vw,190px);cursor:pointer;text-align:center}.card b{font-size:18px}.card:hover{transform:rotate(-1deg) scale(1.04)}#btn{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);pointer-events:auto;background:#e94f37;color:#fff;border:3px solid #263238;box-shadow:5px 5px 0 #263238;font:800 22px ui-monospace,monospace;padding:14px 34px;cursor:pointer}</style></head>
-<body><canvas id="c"></canvas><div id="ui"><div id="hud"><span id="hp"></span><span id="wave"></span><span id="score"></span></div><div id="msg">FOLD UP!</div><div id="sub">Fold the world, crush the chaos.<br>Swipe a line, release to fold. Protect the stamp!</div><div id="cards"></div><button id="btn">▶ FOLD</button></div>
+<body><canvas id="c"></canvas><div id="ui"><div id="hud"><span id="hp"></span><span id="wave"></span><span id="score"></span></div><div id="msg">FOLD UP!</div><div id="sub">Fold the world, crush the chaos.<br>Swipe a line, release to fold. Protect the stamp!<br><small id=seedline></small></div><div id="cards"></div><button id="btn">▶ FOLD</button></div>
 <script>
 "use strict";
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,DPR;
 function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs();
-const $=id=>document.getElementById(id);
-let state='title',enemies=[],parts=[],creases=[],folds=[],floats=[],drag=null,wave=0,score=0,combo=0,bestCombo=0,comboT=0,hp=8,shake=0,hitstop=0,cool=0,spawnLeft=0,spawnT=0,boss=null,sealed=0,started=0,foldCount=0,paperTint='#f7efdb',ended=0;const WAVES=['','PAPER CRAFT','ORIGAMI RUSH','PRINT PANIC','FOLD FRENZY','PAPER PURSUIT','SEAL THE PAPER MASTER!'];
+const $=id=>document.getElementById(id);$('seedline').textContent='DAILY SEED '+SEEDSTR+' · same folds for everyone today';
+const SEEDSTR=new URLSearchParams(location.search).get('seed')||new Date().toISOString().slice(0,10);
+let _seed=[...SEEDSTR].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+function rnd(){_seed|=0;_seed=_seed+0x6D2B79F5|0;let t=Math.imul(_seed^_seed>>>15,1|_seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+let state='title',enemies=[],parts=[],creases=[],folds=[],floats=[],drag=null,wave=0,score=0,combo=0,bestCombo=0,comboT=0,hp=8,shake=0,hitstop=0,cool=0,spawnLeft=0,spawnT=0,boss=null,sealed=0,started=0,foldCount=0,paperTint='#f7efdb',ended=0,sealT=0,bgmT=0,beat=0;const WAVES=['','PAPER CRAFT','ORIGAMI RUSH','PRINT PANIC','FOLD FRENZY','PAPER PURSUIT','SEAL THE PAPER MASTER!'];
 let up={band:64,cool:.65,dmg:1,slow:0};
-const TYPES=[{n:'tri',hp:1,sp:46,r:20,col:'#e94f37',sc:10},{n:'dart',hp:1,sp:86,r:14,col:'#f6ae2d',sc:15},{n:'tank',hp:4,sp:27,r:30,col:'#33658a',sc:40},{n:'zig',hp:2,sp:58,r:18,col:'#7b2d8b',sc:25}];
+const TYPES=[{n:'tri',hp:1,sp:46,r:20,col:'#e94f37',sc:10},{n:'dart',hp:1,sp:86,r:14,col:'#f6ae2d',sc:15},{n:'tank',hp:5,sp:29,r:30,col:'#33658a',sc:40},{n:'zig',hp:2,sp:58,r:18,col:'#7b2d8b',sc:25}];
 let AC=null;function audio(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}
 function tone(f,d=.16,type='triangle',g=.16){if(!AC)return;try{let o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,AC.currentTime);v.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(v).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
-function paperNoise(){if(!AC)return;try{let b=AC.createBuffer(1,AC.sampleRate*.18,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);let s=AC.createBufferSource(),f=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1800;v.gain.value=.35;s.connect(f).connect(v).connect(AC.destination);s.start()}catch(e){}}
+function paperNoise(){if(!AC)return;try{let b=AC.createBuffer(1,AC.sampleRate*.18,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(rnd()*2-1)*(1-i/d.length);let s=AC.createBufferSource(),f=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1800;v.gain.value=.35;s.connect(f).connect(v).connect(AC.destination);s.start()}catch(e){}}
 function distSeg(px,py,a,b){let dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((px-a.x)*dx+(py-a.y)*dy)/L));return Math.hypot(px-(a.x+t*dx),py-(a.y+t*dy))}
-function spawn(){let side=Math.floor(Math.random()*4),x,y;if(side==0){x=Math.random()*W;y=-30}else if(side==1){x=W+30;y=Math.random()*H}else if(side==2){x=Math.random()*W;y=H+30}else{x=-30;y=Math.random()*H}
- let pool=wave<2?[0]:wave<3?[0,0,1]:wave<4?[0,1,3]:[0,1,2,3,3];let t=TYPES[pool[Math.floor(Math.random()*pool.length)]];
- enemies.push({x,y,hp:t.hp,max:t.hp,sp:t.sp*(1+wave*.07),r:t.r,col:t.col,sc:t.sc,n:t.n,ph:Math.random()*6.28,rot:Math.random()*6.28})}
+function spawn(){let side=Math.floor(rnd()*4),x,y;if(side==0){x=rnd()*W;y=-30}else if(side==1){x=W+30;y=rnd()*H}else if(side==2){x=rnd()*W;y=H+30}else{x=-30;y=rnd()*H}
+ let pool=wave<2?[0]:wave<3?[0,0,1]:wave<4?[0,1,3]:[0,1,2,3,3];let t=TYPES[pool[Math.floor(rnd()*pool.length)]];
+ enemies.push({x,y,hp:t.hp,max:t.hp,sp:t.sp*(1+wave*.05),r:t.r,col:t.col,sc:t.sc,n:t.n,ph:rnd()*6.28,rot:rnd()*6.28})}
 function startWave(){wave++;$('msg').textContent='WAVE '+wave+' · '+WAVES[wave];$('sub').style.display='none';
- if(wave>=6){boss={x:W/2,y:-90,hp:48,max:48,sp:22,r:64,col:'#263238',sc:500,n:'boss',ph:0,rot:0};enemies.push(boss);spawnLeft=8}else spawnLeft=6+wave*4;
+ if(wave>=6){boss={x:W/2,y:-90,hp:44,max:44,sp:24,r:64,col:'#263238',sc:500,n:'boss',ph:0,rot:0};enemies.push(boss);spawnLeft=8}else spawnLeft=5+wave*3;
  spawnT=0;state='play';setTimeout(()=>{if(state==='play')$('msg').textContent=''},1400)}
 function upgrade(){state='upgrade';$('msg').textContent='CHOOSE PAPER';let opts=[
  {t:'WIDE FOLD',d:'Fold band +28%',f:()=>{up.band*=1.28;paperTint='#f3e5c3'}},{t:'FOIL PAPER',d:'Fold damage +1, metallic clang',f:()=>{up.dmg++;paperTint='#eef0ea'}},
  {t:'STICKER CREASES',d:'Old creases slow enemies more',f:()=>{up.slow+=.35;paperTint='#fbe9ec'}},{t:'THIN PAPER',d:'Fold 30% faster',f:()=>up.cool*=.7},
- {t:'PATCH STAMP',d:'Restore 2 HP',f:()=>hp=Math.min(8,hp+2)}].sort(()=>Math.random()-.5).slice(0,3);
+ {t:'PATCH STAMP',d:'Restore 2 HP',f:()=>hp=Math.min(8,hp+2)}].sort(()=>rnd()-.5).slice(0,3);
  let box=$('cards');box.innerHTML='';box.style.display='flex';
  opts.forEach(o=>{let d=document.createElement('div');d.className='card';d.innerHTML='<b>'+o.t+'</b><p>'+o.d+'</p>';d.onclick=()=>{o.f();box.style.display='none';startWave()};box.appendChild(d)})}
 function end(win){if(ended)return;ended=1;state='end';$('msg').textContent=win?'✉ SEALED! Envelope locked.':'PAPER TORN';let mins=((performance.now()-started)/60000).toFixed(1);
  let grade=!win?'—':score>1400?'S':score>1000?'A':score>700?'B':'C';
- $('sub').style.display='block';$('sub').innerHTML='AI Inspector grade <b>'+grade+'</b> · Score '+score+' · Best combo x'+bestCombo+' · '+mins+' min<br>Creases: '+creases.length+' · Folds: '+foldCount+' — every run folds a different shape.<br><a href="#" id="share" style="color:#e94f37;font-weight:800;pointer-events:auto">⧉ Copy result</a>';
+ $('sub').style.display='block';$('sub').innerHTML='AI Inspector grade <b>'+grade+'</b> · Score '+score+' · Best combo x'+bestCombo+' · '+mins+' min<br>Creases: '+creases.length+' · Folds: '+foldCount+' · Seed '+SEEDSTR+'<br><a href="#" id="share" style="color:#e94f37;font-weight:800;pointer-events:auto">⧉ Copy result</a> · <a href="#" id="shareimg" style="color:#e94f37;font-weight:800;pointer-events:auto">⬇ Share image</a>';
  let sh=$('share');if(sh)sh.onclick=e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText('FOLD UP! Grade '+grade+' Score '+score+' Best combo x'+bestCombo+' — one swipe folds the whole paper world.');sh.textContent='✓ Copied'};
+ let si=$('shareimg');if(si)si.onclick=e=>{e.preventDefault();shareImage(grade,win)};
  let b=$('btn');b.textContent='↻ FOLD AGAIN';b.style.display='block'}
+function shareImage(grade,win){let c=document.createElement('canvas');c.width=c.height=1080;let g=c.getContext('2d');
+ g.fillStyle=paperTint;g.fillRect(0,0,1080,1080);g.strokeStyle='#d8c9a3';for(let i=0;i<1080;i+=54){g.beginPath();g.moveTo(i,0);g.lineTo(i,1080);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(1080,i);g.stroke()}
+ creases.forEach(cr=>{g.strokeStyle='rgba(38,50,56,.55)';g.setLineDash([14,10]);g.lineWidth=4;g.beginPath();g.moveTo(cr.a.x/W*1080,cr.a.y/H*1080);g.lineTo(cr.b.x/W*1080,cr.b.y/H*1080);g.stroke()});g.setLineDash([]);
+ g.strokeStyle='#263238';g.lineWidth=8;g.strokeRect(90,300,900,480);g.beginPath();g.moveTo(90,300);g.lineTo(540,620);g.lineTo(990,300);g.stroke();
+ g.fillStyle='#e94f37';g.save();g.translate(540,620);g.rotate(-.12);g.strokeStyle='#e94f37';g.lineWidth=7;g.strokeRect(-95,-95,190,190);g.font='800 90px monospace';g.textAlign='center';g.fillText(grade,0,35);g.restore();
+ g.fillStyle='#263238';g.textAlign='center';g.font='800 92px monospace';g.fillText('FOLD UP!',540,170);
+ g.font='700 44px monospace';g.fillText((win?'✉ SEALED':'PAPER TORN')+' · Score '+score+' · Combo x'+bestCombo,540,880);
+ g.font='700 36px monospace';g.fillText('Seed '+SEEDSTR+' · '+foldCount+' folds · AI Inspector '+grade,540,945);
+ g.font='700 32px monospace';g.fillText('One swipe folds the whole paper world.',540,1010);
+ let a=document.createElement('a');a.download='fold-up-'+SEEDSTR+'.png';a.href=c.toDataURL('image/png');a.click()}
 function doFold(a,b){if(cool>0)return;cool=up.cool;foldCount++;folds.push({a,b,t:0});creases.push({a,b});if(creases.length>14)creases.shift();
  paperNoise();let pitch=220+440*(1-Math.abs((a.y+b.y)/2/H-.5)*2);let killed=0;
  enemies.forEach(e=>{if(distSeg(e.x,e.y,a,b)<up.band+e.r*.55){e.hp-=up.dmg;e.flash=.15;killed++;
-   for(let i=0;i<14;i++)parts.push({x:e.x,y:e.y,vx:(Math.random()-.5)*360,vy:(Math.random()-.5)*360-80,r:2+Math.random()*5,col:e.col,t:.7,rot:Math.random()*6});
+   for(let i=0;i<14;i++)parts.push({x:e.x,y:e.y,vx:(rnd()-.5)*360,vy:(rnd()-.5)*360-80,r:2+rnd()*5,col:e.col,t:.7,rot:rnd()*6});
    if(e.hp<=0&&!e.dead){e.dead=1;score+=e.sc*(1+Math.floor(combo/8));floats.push({x:e.x,y:e.y,t:1,txt:'+'+e.sc})}}});
  if(killed){combo+=killed;bestCombo=Math.max(bestCombo,combo);comboT=2.2;hitstop=Math.min(.12,.05+killed*.014);shake=Math.min(17,5+killed*2.4);tone(pitch*Math.pow(2,Math.min(combo,24)/12),.22,'triangle',.22);tone(pitch/2,.3,'sine',.25)}
  else{combo=0;tone(140,.12,'sine',.08)}
  enemies=enemies.filter(e=>!e.dead);
- if(boss&&boss.dead){sealed=1;score+=500;setTimeout(()=>end(true),600)}}
+ if(boss&&boss.dead&&state==='play'){sealed=1;score+=500;state='seal';sealT=0;enemies=[];$('msg').textContent='✉ SEALING THE BOSS…';paperNoise();tone(196,.5,'triangle',.25)}}
 cv.addEventListener('pointerdown',e=>{audio();if(state==='play')drag={a:{x:e.clientX,y:e.clientY},b:{x:e.clientX,y:e.clientY}}});
 cv.addEventListener('pointermove',e=>{if(drag)drag.b={x:e.clientX,y:e.clientY}});
 cv.addEventListener('pointerup',e=>{if(!drag)return;drag.b={x:e.clientX,y:e.clientY};
  if(Math.hypot(drag.b.x-drag.a.x,drag.b.y-drag.a.y)>50)doFold(drag.a,drag.b);drag=null});
-$('btn').onclick=()=>{audio();enemies=[];parts=[];creases=[];folds=[];wave=0;score=0;combo=0;bestCombo=0;hp=8;boss=null;sealed=0;foldCount=0;ended=0;paperTint='#f7efdb';up={band:64,cool:.65,dmg:1,slow:0};started=performance.now();$('btn').style.display='none';startWave()};
+$('btn').onclick=()=>{audio();enemies=[];parts=[];creases=[];folds=[];wave=0;score=0;combo=0;bestCombo=0;hp=8;boss=null;sealed=0;foldCount=0;ended=0,sealT=0,bgmT=0,beat=0;paperTint='#f7efdb';up={band:64,cool:.65,dmg:1,slow:0};started=performance.now();$('btn').style.display='none';startWave()};
 function drawPaper(){ctx.fillStyle=paperTint;ctx.fillRect(0,0,W,H);
  ctx.strokeStyle='#d8c9a3';ctx.lineWidth=1;for(let x=0;x<W;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=44){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
  // crop / registration marks
@@ -63,12 +77,13 @@ function drawEnemy(e){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.rot);ctx.fi
  if(e.max>1){ctx.fillStyle='#263238';ctx.fillRect(-e.r,-e.r-14,e.r*2,6);ctx.fillStyle='#7ac74f';ctx.fillRect(-e.r,-e.r-14,e.r*2*Math.max(0,e.hp/e.max),6)}
  ctx.restore()}
 let last=performance.now();
-function loop(now){addEventListener('blur',()=>{if(state==='play'){state='pause';$('msg').textContent='⏸ PAUSED — tap to resume'}});cv.addEventListener('pointerdown',()=>{if(state==='pause'){state='play';$('msg').textContent=''}});
-requestAnimationFrame(loop);let dt=Math.min(.033,(now-last)/1000);last=now;
+addEventListener('blur',()=>{if(state==='play'){state='pause';$('msg').textContent='⏸ PAUSED — tap to resume'}});cv.addEventListener('pointerdown',()=>{if(state==='pause'){state='play';$('msg').textContent=''}});
+function loop(now){requestAnimationFrame(loop);let dt=Math.min(.033,(now-last)/1000);last=now;
  if(hitstop>0){hitstop-=dt;dt*=.12}
- ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86;if(shake<.4)shake=0}
+ ctx.save();if(shake>0){ctx.translate((rnd()-.5)*shake,(rnd()-.5)*shake);shake*=.86;if(shake<.4)shake=0}
  drawPaper();
- if(state==='play'){cool-=dt;comboT-=dt;if(comboT<0)combo=0;
+ if(state==='seal'){sealT+=dt;if(sealT>.9&&sealT<1.0){shake=14;tone(98,.4,'sine',.35);paperNoise()}if(sealT>1.7)end(true)}
+ if(state==='play'){cool-=dt;bgmT-=dt;if(bgmT<=0&&AC){bgmT=60/(96+wave*8);beat++;tone([110,110,131,98][beat%4],.28,'sine',.07);if(beat%2)tone(440*Math.pow(2,[0,3,5,7][beat%4]/12),.12,'triangle',.025)}comboT-=dt;if(comboT<0)combo=0;
   if(spawnLeft>0){spawnT-=dt;if(spawnT<=0){spawn();spawnLeft--;spawnT=Math.max(.45,1.25-wave*.13)}}
   enemies.forEach(e=>{let dx=W/2-e.x,dy=H/2-e.y,d=Math.hypot(dx,dy)||1;let sp=e.sp;
    creases.forEach(c=>{if(distSeg(e.x,e.y,c.a,c.b)<26)sp*=Math.max(.25,1-up.slow)});
@@ -79,6 +94,12 @@ requestAnimationFrame(loop);let dt=Math.min(.033,(now-last)/1000);last=now;
   enemies=enemies.filter(e=>!e.dead);
   if(spawnLeft===0&&enemies.length===0&&state==='play'){if(wave>=6){if(sealed)end(true)}else upgrade()}}
  enemies.forEach(drawEnemy);
+ if(state==='seal'||state==='end'&&sealed){let k=Math.min(1,sealT/1.2),ew=Math.min(W*.72,560),eh=ew*.58,ex=W/2-ew/2,ey=H/2-eh/2;
+  ctx.fillStyle='#fffdf4';ctx.strokeStyle='#263238';ctx.lineWidth=5;ctx.fillRect(ex,ey,ew,eh);ctx.strokeRect(ex,ey,ew,eh);
+  ctx.fillStyle='#263238';ctx.save();ctx.translate(W/2,H/2);ctx.rotate(.3*(1-k));let bs=64*(1.6-.6*k);ctx.fillRect(-bs,-bs,bs*2,bs*2);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-bs*.3,-bs*.15,bs*.16,0,6.29);ctx.arc(bs*.3,-bs*.15,bs*.16,0,6.29);ctx.fill();ctx.restore();
+  ctx.fillStyle='#f3e5c3';ctx.strokeStyle='#263238';ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex+ew,ey);ctx.lineTo(W/2,ey+eh*.62*k);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(ex,ey+eh);ctx.lineTo(W/2,H/2);ctx.lineTo(ex+ew,ey+eh);ctx.stroke();
+  if(k>=1){ctx.save();ctx.translate(W/2+ew*.32,ey+54);ctx.rotate(-.18);ctx.strokeStyle='#e94f37';ctx.lineWidth=5;ctx.strokeRect(-46,-46,92,92);ctx.fillStyle='#e94f37';ctx.font='800 34px ui-monospace,monospace';ctx.textAlign='center';ctx.fillText('★',0,4);ctx.font='700 14px ui-monospace,monospace';ctx.fillText('SEALED',0,30);ctx.restore()}}
  if(state==='play'&&foldCount===0&&wave===1){ctx.strokeStyle='#e94f37';ctx.lineWidth=5;ctx.setLineDash([14,10]);ctx.beginPath();ctx.moveTo(W*.18,H*.72);ctx.lineTo(W*.82,H*.3);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#e94f37';ctx.font='800 20px ui-monospace,monospace';ctx.textAlign='center';ctx.fillText('SWIPE → RELEASE TO FOLD',W/2,H*.82)}
  // fold flaps
  folds=folds.filter(f=>f.t<.45);folds.forEach(f=>{f.t+=dt;let k=f.t/.45,s=Math.sin(k*Math.PI);let dx=f.b.x-f.a.x,dy=f.b.y-f.a.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
