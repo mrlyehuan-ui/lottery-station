@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>FOLD UP!</title>
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#e8dfc9;font-family:ui-monospace,Menlo,Consolas,monospace}canvas{display:block;width:100vw;height:100vh;touch-action:none}#ui{position:fixed;inset:0;pointer-events:none;color:#263238}#hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-weight:700;font-size:clamp(13px,2.4vw,20px);letter-spacing:.08em}#msg{position:absolute;left:50%;top:16%;transform:translateX(-50%);text-align:center;font-weight:800;font-size:clamp(20px,5vw,44px);text-shadow:2px 2px #fff8;white-space:nowrap}#sub{position:absolute;left:50%;top:calc(16% + 52px);transform:translateX(-50%);text-align:center;font-size:clamp(13px,2.6vw,19px);background:#fff9;padding:6px 14px;border:2px dashed #263238}#cards{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);display:none;gap:12px;pointer-events:auto}.card{background:#fffdf4;border:3px solid #263238;box-shadow:5px 5px 0 #263238;padding:14px;width:min(26vw,190px);cursor:pointer;text-align:center}.card b{font-size:18px}.card:hover{transform:rotate(-1deg) scale(1.04)}#btn{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);pointer-events:auto;background:#e94f37;color:#fff;border:3px solid #263238;box-shadow:5px 5px 0 #263238;font:800 22px ui-monospace,monospace;padding:14px 34px;cursor:pointer}</style></head>
-<body><canvas id="c"></canvas><div id="ui"><div id="hud"><span id="hp"></span><span id="wave"></span><span id="score"></span></div><div id="msg">FOLD UP!</div><div id="sub">Swipe a line. Release to fold the paper and crush them.<br>Protect the stamp in the middle!</div><div id="cards"></div><button id="btn">▶ FOLD</button></div>
+<body><canvas id="c"></canvas><div id="ui"><div id="hud"><span id="hp"></span><span id="wave"></span><span id="score"></span></div><div id="msg">FOLD UP!</div><div id="sub">Fold the world, crush the chaos.<br>Swipe a line, release to fold. Protect the stamp!</div><div id="cards"></div><button id="btn">▶ FOLD</button></div>
 <script>
 "use strict";
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,DPR;
 function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs();
 const $=id=>document.getElementById(id);
-let state='title',enemies=[],parts=[],creases=[],folds=[],floats=[],drag=null,wave=0,score=0,combo=0,comboT=0,hp=10,shake=0,hitstop=0,cool=0,spawnLeft=0,spawnT=0,boss=null,sealed=0,started=0;
-let up={band:64,cool:.75,dmg:1,slow:0};
+let state='title',enemies=[],parts=[],creases=[],folds=[],floats=[],drag=null,wave=0,score=0,combo=0,bestCombo=0,comboT=0,hp=8,shake=0,hitstop=0,cool=0,spawnLeft=0,spawnT=0,boss=null,sealed=0,started=0,foldCount=0,paperTint='#f7efdb',ended=0;const WAVES=['','PAPER CRAFT','ORIGAMI RUSH','PRINT PANIC','FOLD FRENZY','PAPER PURSUIT','SEAL THE PAPER MASTER!'];
+let up={band:64,cool:.65,dmg:1,slow:0};
 const TYPES=[{n:'tri',hp:1,sp:46,r:20,col:'#e94f37',sc:10},{n:'dart',hp:1,sp:86,r:14,col:'#f6ae2d',sc:15},{n:'tank',hp:4,sp:27,r:30,col:'#33658a',sc:40},{n:'zig',hp:2,sp:58,r:18,col:'#7b2d8b',sc:25}];
 let AC=null;function audio(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}
 function tone(f,d=.16,type='triangle',g=.16){if(!AC)return;try{let o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,AC.currentTime);v.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(v).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
@@ -16,24 +16,26 @@ function distSeg(px,py,a,b){let dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy||1,t=Math.ma
 function spawn(){let side=Math.floor(Math.random()*4),x,y;if(side==0){x=Math.random()*W;y=-30}else if(side==1){x=W+30;y=Math.random()*H}else if(side==2){x=Math.random()*W;y=H+30}else{x=-30;y=Math.random()*H}
  let pool=wave<2?[0]:wave<3?[0,0,1]:wave<4?[0,1,3]:[0,1,2,3,3];let t=TYPES[pool[Math.floor(Math.random()*pool.length)]];
  enemies.push({x,y,hp:t.hp,max:t.hp,sp:t.sp*(1+wave*.07),r:t.r,col:t.col,sc:t.sc,n:t.n,ph:Math.random()*6.28,rot:Math.random()*6.28})}
-function startWave(){wave++;$('msg').textContent=wave>=6?'SEAL THE BOSS!':'WAVE '+wave;$('sub').style.display='none';
- if(wave>=6){boss={x:W/2,y:-90,hp:36,max:36,sp:22,r:64,col:'#263238',sc:500,n:'boss',ph:0,rot:0};enemies.push(boss);spawnLeft=6}else spawnLeft=5+wave*4;
+function startWave(){wave++;$('msg').textContent='WAVE '+wave+' · '+WAVES[wave];$('sub').style.display='none';
+ if(wave>=6){boss={x:W/2,y:-90,hp:48,max:48,sp:22,r:64,col:'#263238',sc:500,n:'boss',ph:0,rot:0};enemies.push(boss);spawnLeft=8}else spawnLeft=6+wave*4;
  spawnT=0;state='play';setTimeout(()=>{if(state==='play')$('msg').textContent=''},1400)}
 function upgrade(){state='upgrade';$('msg').textContent='CHOOSE PAPER';let opts=[
- {t:'WIDE FOLD',d:'Fold band +28%',f:()=>up.band*=1.28},{t:'FOIL PAPER',d:'Fold damage +1, metallic clang',f:()=>up.dmg++},
- {t:'STICKER CREASES',d:'Old creases slow enemies more',f:()=>up.slow+=.35},{t:'THIN PAPER',d:'Fold 30% faster',f:()=>up.cool*=.7},
- {t:'PATCH STAMP',d:'Restore 3 HP',f:()=>hp=Math.min(10,hp+3)}].sort(()=>Math.random()-.5).slice(0,3);
+ {t:'WIDE FOLD',d:'Fold band +28%',f:()=>{up.band*=1.28;paperTint='#f3e5c3'}},{t:'FOIL PAPER',d:'Fold damage +1, metallic clang',f:()=>{up.dmg++;paperTint='#eef0ea'}},
+ {t:'STICKER CREASES',d:'Old creases slow enemies more',f:()=>{up.slow+=.35;paperTint='#fbe9ec'}},{t:'THIN PAPER',d:'Fold 30% faster',f:()=>up.cool*=.7},
+ {t:'PATCH STAMP',d:'Restore 2 HP',f:()=>hp=Math.min(8,hp+2)}].sort(()=>Math.random()-.5).slice(0,3);
  let box=$('cards');box.innerHTML='';box.style.display='flex';
  opts.forEach(o=>{let d=document.createElement('div');d.className='card';d.innerHTML='<b>'+o.t+'</b><p>'+o.d+'</p>';d.onclick=()=>{o.f();box.style.display='none';startWave()};box.appendChild(d)})}
-function end(win){state='end';$('msg').textContent=win?'✉ SEALED!':'PAPER TORN';let mins=((performance.now()-started)/60000).toFixed(1);
- $('sub').style.display='block';$('sub').innerHTML='Score '+score+' · Combo best fold x'+combo+' · '+mins+' min<br>Creases: '+creases.length+' — every run folds a different shape.';
+function end(win){if(ended)return;ended=1;state='end';$('msg').textContent=win?'✉ SEALED! Envelope locked.':'PAPER TORN';let mins=((performance.now()-started)/60000).toFixed(1);
+ let grade=!win?'—':score>1400?'S':score>1000?'A':score>700?'B':'C';
+ $('sub').style.display='block';$('sub').innerHTML='AI Inspector grade <b>'+grade+'</b> · Score '+score+' · Best combo x'+bestCombo+' · '+mins+' min<br>Creases: '+creases.length+' · Folds: '+foldCount+' — every run folds a different shape.<br><a href="#" id="share" style="color:#e94f37;font-weight:800;pointer-events:auto">⧉ Copy result</a>';
+ let sh=$('share');if(sh)sh.onclick=e=>{e.preventDefault();navigator.clipboard&&navigator.clipboard.writeText('FOLD UP! Grade '+grade+' Score '+score+' Best combo x'+bestCombo+' — one swipe folds the whole paper world.');sh.textContent='✓ Copied'};
  let b=$('btn');b.textContent='↻ FOLD AGAIN';b.style.display='block'}
-function doFold(a,b){if(cool>0)return;cool=up.cool;folds.push({a,b,t:0});creases.push({a,b});if(creases.length>14)creases.shift();
+function doFold(a,b){if(cool>0)return;cool=up.cool;foldCount++;folds.push({a,b,t:0});creases.push({a,b});if(creases.length>14)creases.shift();
  paperNoise();let pitch=220+440*(1-Math.abs((a.y+b.y)/2/H-.5)*2);let killed=0;
  enemies.forEach(e=>{if(distSeg(e.x,e.y,a,b)<up.band+e.r*.55){e.hp-=up.dmg;e.flash=.15;killed++;
    for(let i=0;i<14;i++)parts.push({x:e.x,y:e.y,vx:(Math.random()-.5)*360,vy:(Math.random()-.5)*360-80,r:2+Math.random()*5,col:e.col,t:.7,rot:Math.random()*6});
    if(e.hp<=0&&!e.dead){e.dead=1;score+=e.sc*(1+Math.floor(combo/8));floats.push({x:e.x,y:e.y,t:1,txt:'+'+e.sc})}}});
- if(killed){combo+=killed;comboT=2.2;hitstop=Math.min(.09,.03+killed*.012);shake=Math.min(14,4+killed*2);tone(pitch*Math.pow(2,Math.min(combo,24)/12),.22,'triangle',.22);tone(pitch/2,.3,'sine',.25)}
+ if(killed){combo+=killed;bestCombo=Math.max(bestCombo,combo);comboT=2.2;hitstop=Math.min(.12,.05+killed*.014);shake=Math.min(17,5+killed*2.4);tone(pitch*Math.pow(2,Math.min(combo,24)/12),.22,'triangle',.22);tone(pitch/2,.3,'sine',.25)}
  else{combo=0;tone(140,.12,'sine',.08)}
  enemies=enemies.filter(e=>!e.dead);
  if(boss&&boss.dead){sealed=1;score+=500;setTimeout(()=>end(true),600)}}
@@ -41,8 +43,8 @@ cv.addEventListener('pointerdown',e=>{audio();if(state==='play')drag={a:{x:e.cli
 cv.addEventListener('pointermove',e=>{if(drag)drag.b={x:e.clientX,y:e.clientY}});
 cv.addEventListener('pointerup',e=>{if(!drag)return;drag.b={x:e.clientX,y:e.clientY};
  if(Math.hypot(drag.b.x-drag.a.x,drag.b.y-drag.a.y)>50)doFold(drag.a,drag.b);drag=null});
-$('btn').onclick=()=>{audio();enemies=[];parts=[];creases=[];folds=[];wave=0;score=0;combo=0;hp=10;boss=null;sealed=0;up={band:64,cool:.75,dmg:1,slow:0};started=performance.now();$('btn').style.display='none';startWave()};
-function drawPaper(){ctx.fillStyle='#f7efdb';ctx.fillRect(0,0,W,H);
+$('btn').onclick=()=>{audio();enemies=[];parts=[];creases=[];folds=[];wave=0;score=0;combo=0;bestCombo=0;hp=8;boss=null;sealed=0;foldCount=0;ended=0;paperTint='#f7efdb';up={band:64,cool:.65,dmg:1,slow:0};started=performance.now();$('btn').style.display='none';startWave()};
+function drawPaper(){ctx.fillStyle=paperTint;ctx.fillRect(0,0,W,H);
  ctx.strokeStyle='#d8c9a3';ctx.lineWidth=1;for(let x=0;x<W;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=44){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
  // crop / registration marks
  ctx.strokeStyle='#263238';ctx.lineWidth=2;[[18,18,1,1],[W-18,18,-1,1],[18,H-18,1,-1],[W-18,H-18,-1,-1]].forEach(m=>{ctx.beginPath();ctx.moveTo(m[0],m[1]+26*m[3]);ctx.lineTo(m[0],m[1]);ctx.lineTo(m[0]+26*m[2],m[1]);ctx.stroke()});
@@ -61,7 +63,8 @@ function drawEnemy(e){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.rot);ctx.fi
  if(e.max>1){ctx.fillStyle='#263238';ctx.fillRect(-e.r,-e.r-14,e.r*2,6);ctx.fillStyle='#7ac74f';ctx.fillRect(-e.r,-e.r-14,e.r*2*Math.max(0,e.hp/e.max),6)}
  ctx.restore()}
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);let dt=Math.min(.033,(now-last)/1000);last=now;
+function loop(now){addEventListener('blur',()=>{if(state==='play'){state='pause';$('msg').textContent='⏸ PAUSED — tap to resume'}});cv.addEventListener('pointerdown',()=>{if(state==='pause'){state='play';$('msg').textContent=''}});
+requestAnimationFrame(loop);let dt=Math.min(.033,(now-last)/1000);last=now;
  if(hitstop>0){hitstop-=dt;dt*=.12}
  ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86;if(shake<.4)shake=0}
  drawPaper();
@@ -71,11 +74,12 @@ function loop(now){requestAnimationFrame(loop);let dt=Math.min(.033,(now-last)/1
    creases.forEach(c=>{if(distSeg(e.x,e.y,c.a,c.b)<26)sp*=Math.max(.25,1-up.slow)});
    e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt;if(e.n==='zig'){e.x+=Math.sin(now/180+e.ph)*70*dt;e.y+=Math.cos(now/210+e.ph)*70*dt}
    e.rot+=dt*(e.n==='boss'?.25:1.2);e.flash=Math.max(0,(e.flash||0)-dt);
-   if(d<58+e.r*.4){e.dead=1;hp-=e.n==='boss'?5:1;shake=16;tone(90,.35,'sawtooth',.25);floats.push({x:W/2,y:H/2-70,t:1.2,txt:'TORN! -1'});
+   if(d<58+e.r*.4){e.dead=1;let dmg=e.n==='boss'?3:1;hp-=dmg;shake=16;tone(90,.35,'sawtooth',.25);floats.push({x:W/2,y:H/2-70,t:1.2,txt:'TORN! -'+dmg});if(e.n==='boss'&&hp>0){e.dead=0;e.x=W/2;e.y=-90;floats.push({x:W/2,y:90,t:1.4,txt:'IT RIPS FREE — FOLD IT AGAIN!'})}
      if(hp<=0)end(false)}});
   enemies=enemies.filter(e=>!e.dead);
-  if(spawnLeft===0&&enemies.length===0&&state==='play'){if(wave>=6)end(true);else upgrade()}}
+  if(spawnLeft===0&&enemies.length===0&&state==='play'){if(wave>=6){if(sealed)end(true)}else upgrade()}}
  enemies.forEach(drawEnemy);
+ if(state==='play'&&foldCount===0&&wave===1){ctx.strokeStyle='#e94f37';ctx.lineWidth=5;ctx.setLineDash([14,10]);ctx.beginPath();ctx.moveTo(W*.18,H*.72);ctx.lineTo(W*.82,H*.3);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#e94f37';ctx.font='800 20px ui-monospace,monospace';ctx.textAlign='center';ctx.fillText('SWIPE → RELEASE TO FOLD',W/2,H*.82)}
  // fold flaps
  folds=folds.filter(f=>f.t<.45);folds.forEach(f=>{f.t+=dt;let k=f.t/.45,s=Math.sin(k*Math.PI);let dx=f.b.x-f.a.x,dy=f.b.y-f.a.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
   ctx.fillStyle='rgba(255,253,244,'+(.85*s)+')';ctx.strokeStyle='#263238';ctx.lineWidth=3;ctx.beginPath();
