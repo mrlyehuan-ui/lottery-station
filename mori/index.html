@@ -1248,6 +1248,12 @@ body.fitPortrait #wallSign{top:36%}
 body.fitPortrait #wallCrate{top:62%}
 body.fitPortrait #room .wallR:after{top:34%}
 body.fitPortrait #room .wallR:before{top:60%}
+
+/* v50 防挡点击:纯信息浮层不拦截,丧尸与手枪置顶可点 */
+#speech,#bulletin,#atkBar,#phaseTag,#wallSign,#wallCrate{pointer-events:none!important}
+#atkZombie{z-index:45!important}
+#counterGun{z-index:46!important}
+#counterGun.aiming{z-index:47!important}
 </style>
 </head>
 <body>
@@ -1292,7 +1298,7 @@ body.fitPortrait #room .wallR:before{top:60%}
 <symbol id="i-pad" viewBox="0 0 24 24"><path d="M9.5 3.8a2.5 2.5 0 0 1 5 0c.4 2.6 3.4 3.4 5 4.7-1.8 1-2.4 2-2.6 3.5.2 1.5.8 2.5 2.6 3.5-1.6 1.3-4.6 2.1-5 4.7a2.5 2.5 0 0 1-5 0c-.4-2.6-3.4-3.4-5-4.7 1.8-1 2.4-2 2.6-3.5C6.9 10.5 6.3 9.5 4.5 8.5c1.6-1.3 4.6-2.1 5-4.7z"/><ellipse cx="12" cy="12" rx="2.2" ry="4.6"/></symbol>
 </g></defs></svg>
 
-<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v49</div></div><script>
+<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v50</div></div><script>
 (function(){function chk(){var w=window.innerWidth,h=window.innerHeight;
  var coarse=false;try{coarse=window.matchMedia("(pointer:coarse)").matches||("ontouchstart" in window);}catch(e){}
  var need=coarse&&h>w&&w<=1024;
@@ -1586,7 +1592,7 @@ body.fitPortrait #room .wallR:before{top:60%}
   <div id="hint"></div>
   <div id="ticker"></div>
   <div id="endPanel"></div>
-  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v49</p>
+  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v50</p>
 </div>
 <div id="floats"></div>
 <div class="toast" id="toast"></div>
@@ -2189,11 +2195,13 @@ function bgmStart(){
  if(!bgmGain){
   bgmFilter=audio.createBiquadFilter();bgmFilter.type="lowpass";bgmFilter.frequency.value=5200;
   bgmGain=audio.createGain();bgmGain.gain.value=.0001;
-  var comp=audio.createDynamicsCompressor();
-  bgmGain.connect(bgmFilter);bgmFilter.connect(comp);comp.connect(audio.destination);
+  var comp=null;try{comp=audio.createDynamicsCompressor();}catch(e){}
+  bgmGain.connect(bgmFilter);
+  if(comp){bgmFilter.connect(comp);comp.connect(audio.destination);}
+  else bgmFilter.connect(audio.destination);
  }
  var m=BGM_MODES[bgmMode]||BGM_MODES.dusk,now=audio.currentTime;
- bgmGain.gain.cancelScheduledValues(now);
+ if(bgmGain.gain.cancelScheduledValues)bgmGain.gain.cancelScheduledValues(now);
  bgmGain.gain.setTargetAtTime(m.vol,now,.45);
  bgmStartWind();
  if(bgmWindGain)bgmWindGain.gain.setTargetAtTime(m.wind,now,.6);
@@ -2252,7 +2260,7 @@ function bgmToggle(){
 })();
 function beep(f,d,type){try{if(!ensureAudio())return;var o=audio.createOscillator(),g=audio.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.1,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+(d||.12));o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+(d||.12));
  if(bgmOn&&bgmStarted&&bgmGain){var m=BGM_MODES[bgmMode]||BGM_MODES.dusk,now=audio.currentTime;
-  bgmGain.gain.cancelScheduledValues(now);bgmGain.gain.setTargetAtTime(m.vol*.52,now,.015);
+  if(bgmGain.gain.cancelScheduledValues)bgmGain.gain.cancelScheduledValues(now);bgmGain.gain.setTargetAtTime(m.vol*.52,now,.015);
   bgmGain.gain.setTargetAtTime(m.vol,now+.16,.12);} /* 音效时 BGM 自动让路 */
 }catch(e){}}
 function coinSnd(){beep(880,.09,"square");setTimeout(function(){beep(1320,.14,"square");},70);}
@@ -3016,13 +3024,14 @@ var atk=null;
 function atkShells(){return S?Math.max(0,S.stock.cig||0):0;}
 function maybeZombieAttack(custRef){
  if(!S||S.over)return;
+ if(S.day===1&&qi===0)return; /* v50 开局第一个顾客不袭击,别一上来就蹲角落 */
  if(S._atkDay===S.day)return; /* 每天最多一次 */
  var forced=(S.day>=2&&!S._atkSeen);
  if(!forced&&Math.random()>=0.30)return;
  setTimeout(function(){
   if(!S||S.over||phase!=="customer"||busy||cur!==custRef||atk)return;
   startZombieAttack();
- },1100+Math.random()*700);
+ },2400+Math.random()*900);
 }
 function startZombieAttack(){
  S._atkDay=S.day;S._atkSeen=1;
@@ -3208,7 +3217,8 @@ function showCustomer(counterLine){
  var it=ITEMS[cur.want],have=S.stock[cur.want];
  renderHUD(cur.want);setPhase("day","第"+S.day+"天 · 顾客 "+(qi+1)+"/"+queue.length);
  armHotspot("shelfBtn",false);armHotspot("shutterBtn",false);
- if(!counterLine){showActor(cur);setExpr(cur.desp>=3?"worry":null);}
+ if(!counterLine){if(!atk){$("atkZombie").classList.remove("show","targetable");$("atkBar").classList.remove("show");}
+  actorEl.classList.remove("ducking","fleeing","rising");showActor(cur);setExpr(cur.desp>=3?"worry":null);}
  var _rl=(!counterLine&&cur._return)?returnLine(cur):null;
  if(_rl&&typeof logEvent==="function")logEvent("老顾客回访:"+cur.n+"("+cur.j+")带着上次的记忆回来了","story");
  var speechLine=counterLine||((_rl||cur.line)+(barterItem?" 我还带了"+barterItem+"，拿它换也行，你先验验真假？":""));
