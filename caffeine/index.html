@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>咖啡因下班计算器 · AI娘咖啡馆</title>
+<meta name="description" content="输入体重、今天喝过的咖啡和睡觉时间，算你的咖啡因几点下班，还能不能再来一杯。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#171008;--bg2:#241609;--card:#2c1d0f;--card2:#382612;--ink:#f7ead2;--mut:#c8ab84;--line:#5a3d20;--acc:#ffb03a;--acc2:#ffdf85;--good:#7ee08a;--warn:#ffa15e;--bad:#ff6b5e;--blue:#6ec6ff;--cream:#fff3d9}
+html,body{margin:0;background:radial-gradient(1100px 600px at 50% -10%,#4a2c10,var(--bg) 65%);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 14px 44px}
+header{text-align:center;padding:14px 0 6px}
+.sign{display:inline-block;border:2px solid var(--acc);border-radius:18px;padding:14px 30px 12px;background:linear-gradient(180deg,#3a220c,#241505);box-shadow:0 0 34px #ffb03a33,inset 0 0 24px #ffb03a22}
+.sign h1{margin:0;font-size:clamp(30px,6vw,52px);letter-spacing:.06em;color:var(--acc);text-shadow:0 0 18px #ffb03a88}
+.sign p{margin:6px 0 0;color:var(--cream);font-size:clamp(13px,2.4vw,17px)}
+.sub{color:var(--mut);margin:12px auto 0;max-width:720px;line-height:1.65;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1.08fr;gap:16px;margin-top:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 34px #0008}
+.panel h2{margin:0 0 4px;font-size:19px;color:var(--acc2)}
+.panel .hint{color:var(--mut);font-size:13px;line-height:1.6;margin:0 0 14px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.field{flex:1 1 140px}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+input,select{width:100%;background:#1d1207;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-size:16px;outline:none}
+input:focus,select:focus{border-color:var(--acc)}
+input[type=range]{padding:0;accent-color:var(--acc);height:36px}
+.val{font-size:22px;font-weight:800;color:var(--cream)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:11px 4px;border-radius:12px;border:1px solid var(--line);background:#1d1207;color:var(--mut);font-size:14px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#2a1702;font-weight:800;border-color:var(--acc)}
+.drinks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(max-width:480px){.drinks{grid-template-columns:repeat(2,1fr)}}
+.drink{border:1px solid var(--line);background:#211407;border-radius:14px;padding:11px 8px;text-align:center;cursor:pointer;color:var(--ink);transition:transform .12s,border-color .12s}
+.drink:hover{border-color:var(--acc);transform:translateY(-2px)}
+.drink:active{transform:scale(.97)}
+.drink svg{width:34px;height:34px;display:block;margin:0 auto 5px}
+.drink b{display:block;font-size:14px}
+.drink span{font-size:12px;color:var(--mut)}
+.list{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.item{display:flex;align-items:center;gap:9px;background:#1d1207;border:1px solid var(--line);border-radius:14px;padding:9px 11px}
+.item .nm{flex:1;min-width:0}
+.item .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .nm span{font-size:12px;color:var(--mut)}
+.item input[type=time]{width:118px;padding:8px;font-size:14px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button,.del{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:17px;cursor:pointer}
+.del{color:var(--bad)}
+.empty{color:var(--mut);text-align:center;padding:18px 8px;border:1px dashed var(--line);border-radius:14px;line-height:1.7}
+.gauge{text-align:center;padding:6px 0 2px}
+.big{font-size:clamp(54px,11vw,84px);font-weight:900;line-height:1;color:var(--acc)}
+.big small{font-size:20px;color:var(--mut);font-weight:600}
+.status{display:inline-block;margin-top:9px;padding:6px 16px;border-radius:999px;font-weight:800;font-size:15px;background:#1d1207;border:1px solid var(--line)}
+.bar{height:16px;border-radius:999px;background:#1d1207;border:1px solid var(--line);overflow:hidden;margin:16px 0 6px;position:relative}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--good),var(--acc),var(--bad));transition:width .5s}
+.barlab{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+@media(max-width:480px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:#1d1207;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:center}
+.kpi span{display:block;font-size:12px;color:var(--mut);margin-bottom:5px}
+.kpi b{font-size:clamp(19px,4vw,26px);color:var(--cream)}
+.kpi em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:4px;line-height:1.5}
+svg.curve{width:100%;height:auto;display:block;background:#1a0f05;border:1px solid var(--line);border-radius:16px}
+.verdict{border-radius:16px;padding:15px 16px;line-height:1.7;font-size:15px;margin-top:14px;border:1px solid var(--line);background:#1d1207}
+.verdict b{font-size:17px}
+.talk{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.bubble{display:flex;gap:11px;align-items:flex-start}
+.avatar{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;color:#241505;border:2px solid #fff3}
+.bubble .tx{background:#1d1207;border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:10px 13px;line-height:1.65;font-size:14px;flex:1}
+.bubble .tx b{color:var(--acc2)}
+.alt{margin-top:14px;background:linear-gradient(135deg,#2e1f08,#1d1207);border:1px solid var(--acc);border-radius:16px;padding:15px 16px;line-height:1.75;font-size:14px}
+.alt b{color:var(--acc2);font-size:16px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{flex:1 1 160px;padding:15px;border-radius:14px;border:0;font-size:16px;font-weight:800;cursor:pointer;background:var(--acc);color:#2a1702}
+.btn.ghost{background:#1d1207;color:var(--ink);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+canvas#card{width:100%;max-width:430px;display:block;margin:14px auto 0;border-radius:18px;border:1px solid var(--line)}
+.note{color:var(--mut);font-size:12px;line-height:1.8;margin-top:18px;text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--cream);color:#2a1702;font-weight:800;padding:12px 22px;border-radius:999px;transition:transform .3s;z-index:9;box-shadow:0 10px 30px #000a}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="sign"><h1>咖啡因下班计算器</h1><p>AI娘咖啡馆 · 你的咖啡因，几点下班？</p></div>
+  <p class="sub">把今天喝过的咖啡、茶、奶茶都记上，再告诉店长你几点睡觉。她会算出体内还剩多少咖啡因、几点降到能睡的水平，以及——现在还能不能再来一杯。</p>
+</header>
+
+<div class="grid">
+<section class="panel">
+  <h2>第一步 · 你是谁</h2>
+  <p class="hint">体重决定参考上限，代谢速度决定咖啡因在你身体里加班多久。</p>
+  <div class="row">
+    <div class="field"><label>体重 <span class="val" id="wVal">65</span> kg</label>
+      <input type="range" id="weight" min="35" max="120" value="65"></div>
+    <div class="field"><label>今晚打算几点睡</label>
+      <input type="time" id="bedtime" value="23:30"></div>
+  </div>
+  <label style="margin-top:12px">咖啡因代谢（半衰期）</label>
+  <div class="seg" id="sens">
+    <button data-hl="4">代谢快 · 4h</button>
+    <button data-hl="5" class="on">普通人 · 5h</button>
+    <button data-hl="7">一杯失眠 · 7h</button>
+  </div>
+
+  <h2 style="margin-top:24px">第二步 · 今天喝了啥</h2>
+  <p class="hint">点一下加入一杯，时间默认现在，可以在下面改。含量是常见杯型的估算值。</p>
+  <div class="drinks" id="drinks"></div>
+  <div class="list" id="list"></div>
+</section>
+
+<section class="panel">
+  <h2>你的咖啡因工牌</h2>
+  <p class="hint" id="nowLine"></p>
+  <div class="gauge">
+    <div class="big"><span id="residual">0</span><small> mg 还在体内</small></div>
+    <div class="status" id="status">还没开工</div>
+  </div>
+  <div class="bar"><i id="barFill" style="width:0%"></i></div>
+  <div class="barlab"><span>0 能睡</span><span>50 下班线</span><span>100 上头</span><span>200 亢奋</span><span>300+</span></div>
+
+  <div class="kpis">
+    <div class="kpi"><span>咖啡因下班时间</span><b id="offwork">--:--</b><em>降到 50mg 以下</em></div>
+    <div class="kpi"><span>睡觉时还剩</span><b id="atBed">0 mg</b><em id="atBedNote"></em></div>
+    <div class="kpi"><span>今日摄入 / 参考上限</span><b id="total">0 mg</b><em id="limitNote"></em></div>
+  </div>
+
+  <svg class="curve" id="curve" viewBox="0 0 640 260" role="img" aria-label="咖啡因残留曲线"></svg>
+
+  <h2 style="margin-top:20px">第三步 · 还能再来一杯吗</h2>
+  <div class="row">
+    <div class="field"><label>想喝的下一杯</label><select id="nextDrink"></select></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+  <div class="alt" id="alt"></div>
+
+  <div class="talk" id="talk"></div>
+
+  <div class="btns">
+    <button class="btn" id="dlCard">生成劝退卡 · 保存图片</button>
+    <button class="btn ghost" id="copyTxt">复制分享文案</button>
+  </div>
+  <canvas id="card" width="900" height="1200" style="display:none"></canvas>
+</section>
+</div>
+
+<p class="note">估算模型：咖啡因约 45 分钟达峰，之后按所选半衰期指数衰减；饮品含量为常见杯型估算，实际因豆种、萃取、杯量差异很大。<br>
+参考上限取 min(400mg, 体重×6mg/kg)，源自 EFSA 成人每日 400mg 的常见建议；孕期、哺乳期、心血管疾病或服药人群请遵循医生建议（孕期通常建议 ≤200mg）。本工具只供娱乐参考，不构成医疗建议。</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var DRINKS=[
+ {id:"americano",n:"美式咖啡",mg:95,desc:"约240ml",c:"#8a5a2b"},
+ {id:"latte",n:"拿铁",mg:75,desc:"单份浓缩",c:"#d9b380"},
+ {id:"double",n:"双份浓缩",mg:126,desc:"2个shot",c:"#5a3418"},
+ {id:"pourover",n:"手冲咖啡",mg:120,desc:"约250ml",c:"#a06a33"},
+ {id:"coldbrew",n:"冷萃咖啡",mg:150,desc:"约300ml",c:"#6b421f"},
+ {id:"instant",n:"速溶咖啡",mg:60,desc:"1条",c:"#b98a52"},
+ {id:"matcha",n:"抹茶拿铁",mg:70,desc:"约350ml",c:"#7fae5a"},
+ {id:"milktea",n:"奶茶",mg:50,desc:"约500ml",c:"#e0a458"},
+ {id:"blacktea",n:"红茶",mg:47,desc:"约240ml",c:"#b45a2d"},
+ {id:"greentea",n:"绿茶",mg:28,desc:"约240ml",c:"#8fbf6f"},
+ {id:"energy",n:"能量饮料",mg:160,desc:"大罐",c:"#6ec6ff"},
+ {id:"cola",n:"可乐",mg:34,desc:"330ml",c:"#7a2e22"},
+ {id:"decaf",n:"低因咖啡",mg:5,desc:"约240ml",c:"#c9a86a"}
+];
+var state={weight:65,bedtime:"23:30",hl:5,items:[]};
+try{var saved=JSON.parse(localStorage.getItem("caffeineCalc")||"null");if(saved&&saved.items)state=saved;}catch(e){}
+function $(id){return document.getElementById(id)}
+function pad(n){return (n<10?"0":"")+n}
+function fmtT(d){return pad(d.getHours())+":"+pad(d.getMinutes())}
+function drinkById(id){for(var i=0;i<DRINKS.length;i++)if(DRINKS[i].id===id)return DRINKS[i];return DRINKS[0]}
+function cupSVG(c){return '<svg viewBox="0 0 48 48"><path d="M10 16h24l-3 22a4 4 0 0 1-4 3H17a4 4 0 0 1-4-3z" fill="'+c+'"/><path d="M34 20h3a6 6 0 0 1 0 12h-4" fill="none" stroke="'+c+'" stroke-width="3.5"/><path d="M17 11c0-3 3-3 3-6M25 11c0-3 3-3 3-6" stroke="#c8ab84" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="16" rx="12" ry="2.6" fill="#3a220c"/></svg>'}
+function todayAt(hm,base){var p=hm.split(":");var d=new Date(base||Date.now());d.setHours(+p[0],+p[1],0,0);return d}
+function bedDate(now){var b=todayAt(state.bedtime,now);if(b.getTime()<=now.getTime()-12*3600e3)b.setDate(b.getDate()+1);return b}
+function residualAt(t,extra){
+  var sum=0,all=state.items.slice();if(extra)all.push(extra);
+  for(var i=0;i<all.length;i++){var it=all[i],d=drinkById(it.id),start=todayAt(it.time,t);
+    if(start.getTime()>t.getTime()+12*3600e3)start.setDate(start.getDate()-1);
+    var hrs=(t-start)/3600e3;if(hrs<0)continue;
+    var mg=d.mg*it.qty;
+    if(hrs<0.75)sum+=mg*(hrs/0.75)*0.92;
+    else sum+=mg*0.92*Math.pow(0.5,(hrs-0.75)/state.hl)+mg*0.08*Math.pow(0.5,hrs/state.hl);
+  }
+  return sum;
+}
+function totalMg(){var s=0;state.items.forEach(function(it){s+=drinkById(it.id).mg*it.qty});return s}
+function offworkTime(now){
+  if(residualAt(now)<=50)return now;
+  for(var m=5;m<=36*60;m+=5){var t=new Date(now.getTime()+m*60000);if(residualAt(t)<=50)return t}
+  return null;
+}
+function level(r){
+  if(r<=5)return["还没开工","#c8ab84"];
+  if(r<=50)return["已下班 · 能睡","#7ee08a"];
+  if(r<=100)return["微醺清醒","#ffdf85"];
+  if(r<=200)return["上头中","#ffb03a"];
+  if(r<=300)return["亢奋加班","#ffa15e"];
+  return["心跳蹦迪","#ff6b5e"];
+}
+function save(){try{localStorage.setItem("caffeineCalc",JSON.stringify(state))}catch(e){}}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)}
+
+function renderDrinks(){
+  $("drinks").innerHTML=DRINKS.map(function(d){
+    return '<button class="drink" data-id="'+d.id+'">'+cupSVG(d.c)+'<b>'+d.n+'</b><span>'+d.mg+'mg · '+d.desc+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".drink"),function(b){
+    b.onclick=function(){state.items.push({id:b.dataset.id,qty:1,time:fmtT(new Date())});render();toast("已加入 "+drinkById(b.dataset.id).n)};
+  });
+  $("nextDrink").innerHTML=DRINKS.map(function(d){return '<option value="'+d.id+'">'+d.n+'（'+d.mg+'mg）</option>'}).join("");
+  $("nextDrink").value="americano";
+}
+function renderList(){
+  var box=$("list");
+  if(!state.items.length){box.innerHTML='<div class="empty">今天还没喝？点上面的饮品记第一杯。<br>比如早上那杯美式，别装失忆。</div>';return}
+  box.innerHTML=state.items.map(function(it,i){var d=drinkById(it.id);
+    return '<div class="item"><div class="nm"><b>'+d.n+'</b><span>'+d.mg+'mg/杯 · 共 '+(d.mg*it.qty)+'mg</span></div>'+
+    '<input type="time" value="'+it.time+'" data-t="'+i+'">'+
+    '<div class="qty"><button data-dec="'+i+'">−</button><b>'+it.qty+'</b><button data-inc="'+i+'">+</button></div>'+
+    '<button class="del" data-del="'+i+'" aria-label="删除">×</button></div>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-t]"),function(el){el.onchange=function(){state.items[+el.dataset.t].time=el.value||fmtT(new Date());render()}});
+  Array.prototype.forEach.call(box.querySelectorAll("[data-inc]"),function(el){el.onclick=function(){state.items[+el.dataset.inc].qty=Math.min(9,state.items[+el.dataset.inc].qty+1);render()}});
+  Array.prototype.forEach.call(box.querySelectorAll("[data-dec]"),function(el){el.onclick=function(){var it=state.items[+el.dataset.dec];it.qty--;if(it.qty<1)state.items.splice(+el.dataset.dec,1);render()}});
+  Array.prototype.forEach.call(box.querySelectorAll("[data-del]"),function(el){el.onclick=function(){state.items.splice(+el.dataset.del,1);render()}});
+}
+function drawCurve(now,bed){
+  var start=new Date(now.getTime()-6*3600e3),end=new Date(Math.max(bed.getTime()+3*3600e3,now.getTime()+10*3600e3));
+  var W=640,H=260,L=44,R=14,T=16,B=34,maxY=120,pts=[],i,t,v;
+  for(i=0;i<=96;i++){t=new Date(start.getTime()+(end-start)*i/96);v=residualAt(t);pts.push([t,v]);if(v>maxY)maxY=v}
+  maxY=Math.ceil(maxY/50)*50;
+  function X(d){return L+(W-L-R)*(d-start)/(end-start)}
+  function Y(v){return T+(H-T-B)*(1-v/maxY)}
+  var s='';
+  [50,100].forEach(function(th){if(th<maxY)s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(th)+'" y2="'+Y(th)+'" stroke="'+(th===50?"#7ee08a":"#ffa15e")+'" stroke-dasharray="5 5" opacity=".65"/><text x="'+(L+3)+'" y="'+(Y(th)-5)+'" fill="'+(th===50?"#7ee08a":"#ffa15e")+'" font-size="12">'+th+'mg '+(th===50?"下班线":"上头线")+'</text>'});
+  var path=pts.map(function(p,i){return (i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)}).join(" ");
+  s+='<path d="'+path+' L'+X(end).toFixed(1)+' '+Y(0)+' L'+X(start).toFixed(1)+' '+Y(0)+' Z" fill="#ffb03a" opacity=".16"/>';
+  s+='<path d="'+path+'" fill="none" stroke="#ffb03a" stroke-width="3.2" stroke-linejoin="round"/>';
+  [[now,"现在","#fff3d9"],[bed,"睡觉","#6ec6ff"]].forEach(function(m){
+    if(m[0]>=start&&m[0]<=end)s+='<line x1="'+X(m[0])+'" x2="'+X(m[0])+'" y1="'+T+'" y2="'+(H-B)+'" stroke="'+m[2]+'" stroke-width="1.6" opacity=".8"/><circle cx="'+X(m[0])+'" cy="'+Y(residualAt(m[0]))+'" r="5" fill="'+m[2]+'"/><text x="'+Math.min(X(m[0])+6,W-52)+'" y="'+(T+13)+'" fill="'+m[2]+'" font-size="13" font-weight="bold">'+m[1]+' '+fmtT(m[0])+'</text>';
+  });
+  for(i=0;i<=4;i++){t=new Date(start.getTime()+(end-start)*i/4);s+='<text x="'+(X(t)-16)+'" y="'+(H-12)+'" fill="#c8ab84" font-size="12">'+fmtT(t)+'</text>'}
+  s+='<text x="6" y="'+(T+4)+'" fill="#c8ab84" font-size="12">'+maxY+'</text>';
+  $("curve").innerHTML=s;
+}
+var lastCalc=null;
+function render(){
+  save();renderList();
+  $("weight").value=state.weight;$("wVal").textContent=state.weight;$("bedtime").value=state.bedtime;
+  Array.prototype.forEach.call(document.querySelectorAll("#sens button"),function(b){b.classList.toggle("on",+b.dataset.hl===state.hl)});
+  var now=new Date(),bed=bedDate(now),res=residualAt(now),tot=totalMg();
+  var limit=Math.min(400,Math.round(state.weight*6)),off=offworkTime(now),atBed=residualAt(bed);
+  var lv=level(res);
+  $("nowLine").textContent="现在 "+fmtT(now)+" · 半衰期 "+state.hl+" 小时 · 计划 "+fmtT(bed)+" 睡觉";
+  $("residual").textContent=Math.round(res);
+  var st=$("status");st.textContent=lv[0];st.style.color=lv[1];st.style.borderColor=lv[1];
+  $("barFill").style.width=Math.min(100,res/3.2)+"%";
+  $("offwork").textContent=!state.items.length?"--:--":(off?fmtT(off):"明天");
+  $("atBed").textContent=Math.round(atBed)+" mg";
+  $("atBedNote").textContent=atBed<=50?"在下班线以下，睡得着":(atBed<=100?"略超下班线，可能浅眠":"远超下班线，今晚怕是要数羊");
+  $("total").textContent=tot+" mg";
+  $("limitNote").textContent="参考上限 "+limit+"mg"+(tot>limit?" · 已超 "+(tot-limit)+"mg":" · 还剩 "+(limit-tot)+"mg 额度");
+  drawCurve(now,bed);
+
+  var nd=drinkById($("nextDrink").value||"americano");
+  var extra={id:nd.id,qty:1,time:fmtT(now)};
+  var bedAfter=residualAt(bed,extra),totAfter=tot+nd.mg,verdict,vColor;
+  if(!state.items.length){verdict="<b>先记一杯再说。</b>你今天到底喝没喝，店长可都看着呢。";vColor="#c8ab84"}
+  else if(totAfter>limit){verdict="<b>不行，超额度了。</b>再喝这杯"+nd.n+"，今日摄入 "+totAfter+"mg，超过你的参考上限 "+limit+"mg。店长把菜单收走了。";vColor="#ff6b5e"}
+  else if(bedAfter<=50){verdict="<b>可以，这杯能喝。</b>现在喝"+nd.n+"（"+nd.mg+"mg），到 "+fmtT(bed)+" 睡觉时体内约剩 "+Math.round(bedAfter)+"mg，还在下班线以下。";vColor="#7ee08a"}
+  else if(bedAfter<=100){verdict="<b>勉强，但要付利息。</b>喝完睡觉时约剩 "+Math.round(bedAfter)+"mg，超过 50mg 下班线，可能入睡变慢、浅眠多梦。想喝就换小杯或半份。";vColor="#ffa15e"}
+  else{verdict="<b>劝退！这杯下去今晚别睡了。</b>睡觉时约剩 "+Math.round(bedAfter)+"mg，相当于睡前还顶着大半杯咖啡。店长拒绝出杯。";vColor="#ff6b5e"}
+  var vb=$("verdict");vb.innerHTML=verdict;vb.style.borderColor=vColor;
+
+  var hrsToBed=Math.max(0,(bed-now)/3600e3),alt;
+  if(bedAfter<=50&&totAfter<=limit)alt="<b>店长推荐喝法</b><br>就按这杯来。想更稳：粉水比不变、水温降到 88℃ 左右，苦味少一点；喝完配一杯水，咖啡因代谢也需要水分帮忙。";
+  else if(hrsToBed>4)alt="<b>替代方案 · 半咖版</b><br>一半正常豆 + 一半低因豆拼配，风味几乎不变，咖啡因直接砍半。或者把"+nd.n+"换成抹茶拿铁（70mg），茶氨酸还能把亢奋感压一压。";
+  else alt="<b>替代方案 · 无咖仪式感</b><br>低因拿铁（约5mg）或大麦茶、路易波士茶，杯子照样端、拉花照样看，睡眠不陪葬。真馋咖啡香，就闻豆子——店长免费提供。";
+  $("alt").innerHTML=alt;
+
+  var doubao,claude,deep;
+  if(!state.items.length){doubao="客人，今天一杯没记？是真没喝，还是想骗我给你续杯？";claude="数据为空时，任何结论都是耍流氓。先记一杯。";deep="大肥鱼表示：没数据，我连泡都懒得吐。"}
+  else if(res>200){doubao="你体内现在 "+Math.round(res)+"mg，咖啡因在开派对呢！今晚 "+(off?fmtT(off):"半夜")+" 才下班，这杯我可不敢给你。";claude="拆台一下：半衰期 "+state.hl+" 小时意味着睡前还剩 "+Math.round(atBed)+"mg，这不是提神，是预支明天的精神。";deep="补刀：你这不是喝咖啡，你这是给失眠充会员。"}
+  else if(res>50){doubao="还剩 "+Math.round(res)+"mg，"+(off?fmtT(off):"")+" 下班。想再喝，先看看上面的判决书。";claude="理性提醒：50mg 下班线只是经验阈值，你要是敏感体质，30mg 也能让你翻来覆去。";deep="大肥鱼游过：水，记得喝水。光靠咖啡续命，肾会写投诉信的。"}
+  else{doubao="体内只剩 "+Math.round(res)+"mg，咖啡因已经下班啦。今晚应该能睡个好觉。";claude="难得的合规样本：摄入 "+tot+"mg，上限 "+limit+"mg，睡前残留 "+Math.round(atBed)+"mg。批准。";deep="大肥鱼点赞：这才是咖啡的正确打开方式——白天提神，晚上放人。"}
+  $("talk").innerHTML=
+    bubble("豆","#ffb03a","豆包店长",doubao)+
+    bubble("C","#e8a37c","Claude 拆台",claude)+
+    bubble("鱼","#6ec6ff","DeepSeek 大肥鱼",deep);
+  lastCalc={now:now,bed:bed,res:res,tot:tot,limit:limit,off:off,atBed:atBed,lv:lv[0],nd:nd,bedAfter:bedAfter};
+}
+function bubble(ch,c,name,tx){
+  return '<div class="bubble"><div class="avatar" style="background:'+c+'">'+ch+'</div><div class="tx"><b>'+name+'：</b>'+tx+'</div></div>';
+}
+function shareText(){
+  var c=lastCalc;if(!c)return"";
+  return "【咖啡因下班计算器】我体内还剩 "+Math.round(c.res)+"mg 咖啡因（"+c.lv+"），预计 "+(c.off?fmtT(c.off):"半夜")+" 下班；今日摄入 "+c.tot+"mg / 参考上限 "+c.limit+"mg，睡觉时约剩 "+Math.round(c.atBed)+"mg。被 AI娘咖啡馆店长劝退了，你的咖啡因几点下班？";
+}
+function drawCard(){
+  var c=lastCalc,cv=$("card"),x=cv.getContext("2d");
+  var g=x.createLinearGradient(0,0,0,1200);g.addColorStop(0,"#3a220c");g.addColorStop(1,"#171008");
+  x.fillStyle=g;x.fillRect(0,0,900,1200);
+  x.strokeStyle="#ffb03a";x.lineWidth=5;x.strokeRect(36,36,828,1128);
+  x.textAlign="center";
+  x.fillStyle="#ffb03a";x.font="900 72px system-ui,sans-serif";x.fillText("咖啡因下班卡",450,150);
+  x.fillStyle="#fff3d9";x.font="34px system-ui,sans-serif";x.fillText("AI娘咖啡馆 · 店长亲签",450,208);
+  x.fillStyle="#ffb03a";x.font="900 190px system-ui,sans-serif";x.fillText(Math.round(c.res),450,440);
+  x.fillStyle="#c8ab84";x.font="36px system-ui,sans-serif";x.fillText("mg 咖啡因还在体内加班",450,500);
+  x.fillStyle="#fff3d9";x.font="800 52px system-ui,sans-serif";x.fillText(c.lv,450,592);
+  x.font="38px system-ui,sans-serif";x.fillStyle="#f7ead2";
+  x.fillText("下班时间  "+(c.off?fmtT(c.off):"半夜以后"),450,700);
+  x.fillText("今日摄入  "+c.tot+" / "+c.limit+" mg",450,772);
+  x.fillText("睡觉时约剩  "+Math.round(c.atBed)+" mg",450,844);
+  x.fillStyle="#c8ab84";x.font="32px system-ui,sans-serif";
+  x.fillText(c.atBed>50?"店长：今晚这杯，我劝你别喝。":"店长：咖啡因已下班，晚安。",450,960);
+  x.font="28px system-ui,sans-serif";x.fillText("你的咖啡因，几点下班？",450,1060);
+  cv.style.display="block";
+  return cv;
+}
+$("weight").oninput=function(){state.weight=+$("weight").value;render()};
+$("bedtime").onchange=function(){state.bedtime=$("bedtime").value||"23:30";render()};
+Array.prototype.forEach.call(document.querySelectorAll("#sens button"),function(b){b.onclick=function(){state.hl=+b.dataset.hl;render()}});
+$("nextDrink").onchange=render;
+$("copyTxt").onclick=function(){
+  var t=shareText();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("文案已复制，去晒吧")},function(){toast(t)});
+  else toast("复制失败，长按手动复制");
+};
+$("dlCard").onclick=function(){
+  var cv=drawCard();
+  var a=document.createElement("a");a.download="咖啡因下班卡.png";a.href=cv.toDataURL("image/png");a.click();
+  toast("劝退卡已生成");
+};
+renderDrinks();
+if(!state.items.length){
+  var n=new Date();var m=new Date(n.getTime()-3*3600e3);
+  state.items=[{id:"americano",qty:1,time:fmtT(m)}];
+}
+render();
+setInterval(render,60000);
+</script>
+</body>
+</html>
