@@ -1265,6 +1265,10 @@ body.fitLandscape #bulletin{top:84px}
 body.fitLandscape #orbs{top:84px}
 .orb{min-height:64px}
 .orb img.ic{width:32px;height:32px}
+/* v52 丧尸看得见 */
+#atkZombie svg{width:100%;height:auto;display:block}
+#atkBar{z-index:93!important}
+body.fitPortrait #atkZombie{width:40%}
 </style>
 </head>
 <body>
@@ -1309,7 +1313,7 @@ body.fitLandscape #orbs{top:84px}
 <symbol id="i-pad" viewBox="0 0 24 24"><path d="M9.5 3.8a2.5 2.5 0 0 1 5 0c.4 2.6 3.4 3.4 5 4.7-1.8 1-2.4 2-2.6 3.5.2 1.5.8 2.5 2.6 3.5-1.6 1.3-4.6 2.1-5 4.7a2.5 2.5 0 0 1-5 0c-.4-2.6-3.4-3.4-5-4.7 1.8-1 2.4-2 2.6-3.5C6.9 10.5 6.3 9.5 4.5 8.5c1.6-1.3 4.6-2.1 5-4.7z"/><ellipse cx="12" cy="12" rx="2.2" ry="4.6"/></symbol>
 </g></defs></svg>
 
-<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v51</div></div><script>
+<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v52</div></div><script>
 (function(){function chk(){var w=window.innerWidth,h=window.innerHeight;
  var coarse=false;try{coarse=window.matchMedia("(pointer:coarse)").matches||("ontouchstart" in window);}catch(e){}
  var need=coarse&&h>w&&w<=1024;
@@ -1603,7 +1607,7 @@ body.fitLandscape #orbs{top:84px}
   <div id="hint"></div>
   <div id="ticker"></div>
   <div id="endPanel"></div>
-  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v51</p>
+  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v52</p>
 </div>
 <div id="floats"></div>
 <div class="toast" id="toast"></div>
@@ -2401,10 +2405,10 @@ setInterval(function(){
   if(!busy){_busySince=0;return;}
   if(!_busySince){_busySince=Date.now();return;}
   var inAtk=(typeof atk!=="undefined"&&atk)||(typeof nightAtk!=="undefined"&&nightAtk);
-  if(Date.now()-_busySince<14000||inAtk)return;
+  if(Date.now()-_busySince<4000||inAtk)return;
   _busySince=0;busy=false;
   logEvent("系统自动恢复:检测到流程卡住,已解锁继续经营","bad");
-  if(phase==="customer"&&cur)showCustomer();
+  if(phase==="customer"&&cur){qi++;nextCustomer();} /* v52 已成交别复活,直接下一位/进夜晚 */
   else if(phase==="night")nightChoices();
   else if(phase==="nightPrompt")nightPrompt();
   else if(phase==="morning")morning();
@@ -2642,7 +2646,8 @@ function showActor(c){
 }
 function hideActor(cb){
  actorEl.classList.add("walking","out");actorEl.classList.remove("in","ducking","fleeing","rising");
- setTimeout(function(){actorEl.className="";actorEl.innerHTML="";if(cb)cb();},820);
+ var done=false,fire=function(){if(done)return;done=true;actorEl.className="";actorEl.innerHTML="";if(cb)try{cb();}catch(e){busy=false;try{nextCustomer();}catch(e2){nightPrompt();}}};
+ setTimeout(fire,820);setTimeout(fire,2600); /* v52 回调兜底:推进链断了也必须往下走 */
 }
 
 
@@ -3035,14 +3040,21 @@ var atk=null;
 function atkShells(){return S?Math.max(0,S.stock.cig||0):0;}
 function maybeZombieAttack(custRef){
  if(!S||S.over)return;
- if(S.day===1&&qi===0)return; /* v50 开局第一个顾客不袭击,别一上来就蹲角落 */
- if(S._atkDay===S.day)return; /* 每天最多一次 */
- var forced=(S.day>=2&&!S._atkSeen);
- if(!forced&&Math.random()>=0.30)return;
- setTimeout(function(){
-  if(!S||S.over||phase!=="customer"||busy||cur!==custRef||atk)return;
-  startZombieAttack();
- },2400+Math.random()*900);
+ if(S.day===1&&qi===0)return; /* 开局第一个顾客不袭击,先学会交易 */
+ if(S._atkDay===S.day||S._atkPending)return; /* 每天最多一次 */
+ var forced=(S.day===1)||(S.day>=2&&!S._atkSeen);
+ if(!forced&&Math.random()>=0.45)return;
+ S._atkPending=1;
+ var tries=0;
+ (function attempt(){
+  setTimeout(function(){
+   if(!S||S.over||atk){if(S)S._atkPending=0;return;}
+   if(phase==="customer"&&!busy&&cur&&!(S.day===1&&qi===0)){S._atkPending=0;startZombieAttack();return;}
+   /* v52 快速成交换人/离场动画中:顺延到下一位顾客,不取消;进夜晚/晨报才放弃 */
+   if(phase==="customer"&&++tries<40){attempt();return;}
+   S._atkPending=0;
+  },tries===0?1200:600);
+ })();
 }
 function startZombieAttack(){
  S._atkDay=S.day;S._atkSeen=1;
@@ -3072,8 +3084,8 @@ function atkTick(){
  var fx=W*(0.46+0.07*q)+Math.sin(gait)*W*0.004;
  var fy=H*(0.462+0.086*q);
  var tx=fx-(W*0.5+z.offsetWidth/2),ty=fy-(H*0.15+z.offsetHeight);
- z.style.transform="translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) rotate("+(Math.sin(gait)*2.6).toFixed(2)+"deg) scale("+(0.34+0.86*q).toFixed(3)+")";
- z.style.opacity=(0.78+0.22*q).toFixed(2);
+ z.style.transform="translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) rotate("+(Math.sin(gait)*2.6).toFixed(2)+"deg) scale("+(0.52+0.68*q).toFixed(3)+")";
+ z.style.opacity=(0.96+0.04*q).toFixed(2);
  var bar=$("atkBar");bar.classList.add("show");
  bar.textContent="丧尸逼近 "+Math.max(0,atk.left/1000).toFixed(1)+"s · 还需 "+atk.hp+" 枪 · 子弹 ×"+atkShells()
   +(atk.aiming?" · 瞄准中，点丧尸开枪":" · 先点枪拿起");
@@ -3448,8 +3460,8 @@ function nightShootTick(){
  var fx=W*(0.46+0.07*q)+Math.sin(gait)*W*0.004;
  var fy=H*(0.462+0.086*q);
  var tx=fx-(W*0.5+z.offsetWidth/2),ty=fy-(H*0.15+z.offsetHeight);
- z.style.transform="translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) rotate("+(Math.sin(gait)*2.6).toFixed(2)+"deg) scale("+(0.34+0.86*q).toFixed(3)+")";
- z.style.opacity=(0.78+0.22*q).toFixed(2);
+ z.style.transform="translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) rotate("+(Math.sin(gait)*2.6).toFixed(2)+"deg) scale("+(0.52+0.68*q).toFixed(3)+")";
+ z.style.opacity=(0.96+0.04*q).toFixed(2);
  var bar=$("atkBar");bar.classList.add("show");
  bar.textContent="街道丧尸逼近 "+Math.max(0,nightAtk.left/1000).toFixed(1)+"s · 已打倒 "+nightAtk.kills+"/3 · 子弹 ×"+atkShells()
   +(nightAtk.aiming?" · 瞄准中，点丧尸开枪":" · 先点枪拿起");
