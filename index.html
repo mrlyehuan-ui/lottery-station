@@ -691,6 +691,77 @@ function coverageTickets(g,draws){
   return {tickets:selected,generated,passed:cands.length,cap,coveredTop,topPoolSize:topPool.length,mainLabel:main.label};
 }
 
+/* 新增思路（审计后本站重写）：头尾锚点/共现、民间娱乐、前向证伪、加密机选 */
+function headTailCooccur(g,draws){
+  const pool=poolsFor(g)[0]; if(!pool.slice) return null;
+  const sets=draws.slice(0,50).map(d=>poolValues(d,pool).slice().sort((a,b)=>a-b));
+  const heads={},tails={},co={};
+  sets.forEach(s=>{heads[s[0]]=(heads[s[0]]||0)+1;tails[s[s.length-1]]=(tails[s[s.length-1]]||0)+1;
+    s.forEach(a=>s.forEach(b=>{if(a!==b)co[a]=(co[a]||0)+1;}));});
+  const top=o=>Object.keys(o).map(Number).sort((a,b)=>o[b]-o[a]||a-b).slice(0,5).map(n=>({n,c:o[n]}));
+  return {label:pool.label,pad:pool.pad,heads:top(heads),tails:top(tails),co:top(co),
+    headAvg:sets.reduce((a,s)=>a+s[0],0)/sets.length,tailAvg:sets.reduce((a,s)=>a+s[s.length-1],0)/sets.length};
+}
+function folkPick(g,draws){
+  const last=draws[0]||{},day=String(last.day||"2026-01-01"),parts=day.split("-").map(Number);
+  const palaces=["大安","留连","速喜","赤口","小吉","空亡"];
+  const idx=((parts[1]||1)+(parts[2]||1)+21)%6; // 小六壬：月上起日、日上起时(21时)的简化落点，纯娱乐
+  const trigrams=["乾","兑","离","震","巽","坎","艮","坤"];
+  const codeDigits=String(last.code||"0").split("").reduce((a,c)=>a+(Number(c)||0),0);
+  const upper=trigrams[codeDigits%8],lower=trigrams[(codeDigits+idx)%8];
+  const rand=mulberry32(hashSeed(g+"|folk|"+last.code+"|"+idx));
+  const out=[],used=[];
+  poolsFor(g).forEach(pool=>{
+    const size=pool.max-pool.min+1,avail=[];
+    for(let n=pool.min;n<=pool.max;n++)if(!(g==="qlc"&&pool.key==="special"&&used.includes(n)))avail.push(n);
+    const picked=[];
+    while(picked.length<pool.pick&&avail.length){const j=Math.floor(rand()*avail.length);picked.push(avail.splice(j,1)[0]);}
+    if(pool.pick>1)picked.sort((a,b)=>a-b);
+    picked.forEach(n=>{used.push(n);out.push(String(n).padStart(pool.pad,"0"));});
+  });
+  return {nums:out,palace:palaces[idx],upper,lower};
+}
+function forwardCheck(g,draws){
+  const pool=poolsFor(g)[0],n=Math.min(20,Math.max(0,draws.length-20));
+  if(n<5)return null;
+  let hits=0;const per=[];
+  for(let i=0;i<n;i++){
+    const prior=draws.slice(i+1),pick=smartPick(g,prior,"main");
+    let h;
+    if(pool.slice){
+      const pickMain=pick.slice(pool.slice[0],pool.slice[1]).map(Number);
+      const actual=poolValues(draws[i],pool);
+      h=pickMain.filter(x=>actual.includes(x)).length;
+    }else{ // 数字型逐位比对
+      const actual=draws[i].numbers.map(Number);
+      h=pick.map(Number).filter((x,j)=>actual[j]===x).length;
+    }
+    hits+=h;per.push(h);
+  }
+  const drawPick=pool.draw||pool.pick,size=pool.max-pool.min+1;
+  const expPer=pool.slice?pool.pick*drawPick/size
+    :poolsFor(g).reduce((a,p)=>a+1/(p.max-p.min+1),0),mean=hits/n;
+  const sd=Math.sqrt(per.reduce((a,x)=>a+(x-mean)*(x-mean),0)/Math.max(1,n-1));
+  const half=1.96*sd/Math.sqrt(n);
+  return {n,mean,expPer,lo:mean-half,hi:mean+half,label:pool.label};
+}
+function cryptoPick(g){
+  const out=[],used=[];
+  const rnd=max=>{ // 拒绝采样避免取模偏差；无crypto时退回Math.random
+    if(typeof crypto!=="undefined"&&crypto.getRandomValues){
+      const limit=Math.floor(4294967296/max)*max,buf=new Uint32Array(1);
+      do{crypto.getRandomValues(buf);}while(buf[0]>=limit);
+      return buf[0]%max;
+    }return Math.floor(Math.random()*max);};
+  poolsFor(g).forEach(pool=>{
+    const avail=[];for(let n=pool.min;n<=pool.max;n++)if(!(g==="qlc"&&pool.key==="special"&&used.includes(n)))avail.push(n);
+    const picked=[];while(picked.length<pool.pick&&avail.length)picked.push(avail.splice(rnd(avail.length),1)[0]);
+    if(pool.pick>1)picked.sort((a,b)=>a-b);
+    picked.forEach(n=>{used.push(n);out.push(String(n).padStart(pool.pad,"0"));});
+  });
+  return out;
+}
+
 /* ---------- 渲染（仅浏览器） ---------- */
 function ballsHtml(g, nums, mini, gold) {
   return '<div class="balls' + (mini ? ' mini-wrap' : '') + '">' + nums.map((n, i) => {
@@ -820,7 +891,23 @@ function render() {
     '<h3>③ 覆盖优化 5 注（条件筛选后贪心覆盖）</h3>'+
     '<p class="small">生成候选 '+cov.generated+' 注 → 筛选通过 '+cov.passed+' 注（均衡分≥55、奇偶不全同、连号不过多）→ 贪心选 5 注，注间'+esc(cov.mainLabel)+'重合上限 '+cov.cap+' 个；覆盖智能分 TOP'+cov.topPoolSize+' 号码池中的 '+cov.coveredTop+' 个。覆盖只是分散组合、成本随注数增加，每注中奖概率不变。</p>'+
     cov.tickets.map((t,i)=>'<div class="strat"><div class="strat-head"><span class="name">覆盖注 '+(i+1)+'</span>'+
-      '<span class="pill">均衡 '+t.balance+' 分</span></div>'+ballsHtml(game,t.nums,false)+copyBtn(t.nums)+'</div>').join("");
+      '<span class="pill">均衡 '+t.balance+' 分</span></div>'+ballsHtml(game,t.nums,false)+copyBtn(t.nums)+'</div>').join("")+
+    (function(){const ht=headTailCooccur(game,draws),folk=folkPick(game,draws),fw=forwardCheck(game,draws);
+      return (ht?'<h3>④ 头尾锚点 + 共现（近50期描述）</h3><p class="small">'+esc(ht.label)+'最小号平均 '+ht.headAvg.toFixed(1)+'、最大号平均 '+ht.tailAvg.toFixed(1)+
+        '；常见最小号 '+ht.heads.map(x=>String(x.n).padStart(ht.pad,"0")+"×"+x.c).join(" · ")+
+        '；常见最大号 '+ht.tails.map(x=>String(x.n).padStart(ht.pad,"0")+"×"+x.c).join(" · ")+
+        '；共现最活跃 '+ht.co.map(x=>String(x.n).padStart(ht.pad,"0")).join(" · ")+'。只描述历史结构，不作信号。</p>':"")+
+      '<h3>⑤ 民间娱乐路（小六壬 + 梅花易数，纯娱乐）</h3>'+ballsHtml(game,folk.nums,false)+copyBtn(folk.nums)+
+      '<p class="small">按开奖日期起小六壬落「'+esc(folk.palace)+'」、按期号数字起梅花上卦'+esc(folk.upper)+'下卦'+esc(folk.lower)+
+      '，确定性映射选号；不收集生日。民间法不能算彩票，与机选等概率。</p>'+
+      (fw?'<h3>⑥ 前向证伪（智能冷热滚动复测）</h3><p class="small">最近 '+fw.n+' 期逐期只用此前数据生成、与真实开奖对照：'+esc(fw.label)+
+        '平均命中 '+fw.mean.toFixed(2)+'（95%区间 '+fw.lo.toFixed(2)+'–'+fw.hi.toFixed(2)+'），随机期望 '+fw.expPer.toFixed(2)+
+        '。区间含随机期望即未证明优于随机——这正是本站公示它的原因。</p>':"")+
+      '<h3>⑦ 加密机选 + 本地核奖</h3><p class="small">机选用加密随机数+拒绝采样（避免取模偏差），与任何选号等概率；核奖只在本机比对最新一期，不上传。</p>'+
+      '<button type="button" class="btn" data-crypto="1">🎲 加密机选一注</button><span class="toast"></span><div id="cryptoOut" style="margin-top:8px"></div>'+
+      '<div style="margin-top:10px"><input id="checkInput" inputmode="numeric" placeholder="输入你的号码，如 01 02 03 04 05 + 06 07" style="width:min(420px,90%);padding:10px;border:1px solid #ccc;border-radius:8px"> '+
+      '<button type="button" class="btn" data-check="1">核对最新一期</button><div id="checkOut" class="small" style="margin-top:8px"></div></div>';
+    })();
 
   // 冷热统计
   const statBlock = pool => {
@@ -895,6 +982,21 @@ function init() {
   document.addEventListener("click", e => {
     const btn = e.target.closest("[data-copy]");
     if (btn) copyOnlyNumbers(btn.dataset.copy, btn.parentElement.querySelector(".toast"));
+    if (e.target.closest("[data-crypto]")) {
+      const nums = cryptoPick(game);
+      document.getElementById("cryptoOut").innerHTML = ballsHtml(game, nums, false) + copyBtn(nums);
+    }
+    if (e.target.closest("[data-check]")) {
+      const raw = document.getElementById("checkInput").value;
+      const mine = (raw.match(/\d+/g) || []).map(Number);
+      const draw = (DATA.games[game] && DATA.games[game].draws[0]) || null;
+      const out = document.getElementById("checkOut");
+      if (!draw || !mine.length) { out.textContent = "先输入号码再核对。"; return; }
+      const actual = draw.numbers.map(Number);
+      const hits = mine.filter((n, i) => isPositional(game) ? actual[i] === n : actual.includes(n)).length;
+      out.textContent = "第 " + draw.code + " 期开奖 " + draw.numbers.join(" ") + "；你输入 " + mine.length +
+        " 个号，命中 " + hits + " 个（仅命中个数，奖级以官方公告为准）。";
+    }
   });
   (async () => {
     let fromFile = false;
@@ -912,7 +1014,8 @@ function init() {
 if (typeof document !== "undefined") init();
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {FALLBACK, SUPER_DLT, ANALYSTS, STRATEGIES, GAME_CAT, CAT_DEFAULT, GAME_RULE, isPositional, poolsFor, poolStats, pickFor,
-    analystPicks, analystConsensus, voteSummary, overlapCount, backtest, reasonFor, balancedPickExisting, smartPick, smartLab, balance7, coverageTickets};
+    analystPicks, analystConsensus, voteSummary, overlapCount, backtest, reasonFor, balancedPickExisting, smartPick, smartLab, balance7, coverageTickets,
+    headTailCooccur, folkPick, forwardCheck, cryptoPick};
 }
 </script>
 <!-- 打赏弹窗：自愿支持维护，不承诺任何回报 -->
