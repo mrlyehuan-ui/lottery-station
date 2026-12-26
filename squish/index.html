@@ -66,7 +66,11 @@ function cx(){return W*0.34} function cy(){return H*0.52} function baseR(){retur
 function fit(){let s=0;for(let i=0;i<N;i++)s+=Math.abs(player[i]-target.r[i]);return Math.max(0,1-s/N/0.85)}
 function nextGate(first){
  gate++;let t;do{t=SHAPES[Math.floor(Math.random()*SHAPES.length)]}while(t===target&&gate>1);target=t;
- wallX=W+baseR()*1.6;speed=(first?W*0.10:W*(0.16+Math.min(.22,gate*0.012)));
+ wallX=W+baseR()*1.6;
+ // v2 slow-down (playtest: too fast to reshape): gate 1 ~22s, early gates ~18s,
+ // then +0.005W/s per gate, capped at 0.14W/s (~7s) so it never becomes frantic.
+ const spd=first?0.045:Math.min(0.14,0.05+(gate-1)*0.005);
+ speed=W*spd;
 }
 function start(){score=0;combo=1;lives=3;gate=0;player.fill(1);particles=[];floaters=[];state='play';$('overlay').classList.add('hidden');nextGate(true);hud();tone(523,.12,'triangle',.18,260)}
 function hud(){$('score').textContent=score;$('combo').textContent='×'+combo;$('lives').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);$('fit').textContent=state==='play'?Math.round(fit()*100)+'%':'—'}
