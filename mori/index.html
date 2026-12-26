@@ -15,6 +15,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 #app{max-width:480px;margin:0 auto;padding:10px 12px calc(14px + env(safe-area-inset-bottom));position:relative}
 button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
 .ic{width:1.15em;height:1.15em;vertical-align:-.22em;flex:none}
+/* v42 SVG图标描边:不设fill/stroke时路径默认黑填充,书=黑方块/钱币=黑圆圈 */
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.despDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-left:3px;vertical-align:1px}
 /* ---------- HUD ---------- */
 #hud{display:none}
 .hudrow{display:flex;gap:6px}
@@ -813,8 +816,7 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
 /* v31 丧尸在卷帘门后街道里由远及近扑向顾客；点枪拿起瞄准，再点丧尸射击 */
 #atkZombie{left:50%;top:15%;width:15%;max-width:190px;z-index:14}
 #atkZombie.targetable{cursor:crosshair;filter:drop-shadow(0 0 10px rgba(255,60,40,.85)) drop-shadow(4px 8px 8px rgba(0,0,0,.6))}
-#atkZombie.targetable:after{content:"◎";position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);
- color:#ff5340;font-size:44px;font-weight:900;text-shadow:0 0 8px rgba(0,0,0,.8);animation:atkPulse .45s ease-in-out infinite alternate;pointer-events:none}
+#atkZombie.targetable:after{content:"";position:absolute;left:50%;top:34%;width:40px;height:40px;border:4px solid #ff5340;border-radius:50%;box-shadow:0 0 8px rgba(0,0,0,.8),inset 0 0 0 3px rgba(0,0,0,.35);transform:translate(-50%,-50%);animation:atkPulse .45s ease-in-out infinite alternate;pointer-events:none}
 #counterGun.aiming{transform:translate(-14px,-26px) rotate(20deg) scaleX(-1) scale(1.1);z-index:30;
  filter:drop-shadow(0 0 12px rgba(255,83,64,.8)) drop-shadow(3px 5px 4px rgba(0,0,0,.55));transition:transform .18s ease}
 #counterGun.aiming .gunTag{display:block;position:absolute;left:50%;top:-34px;background:#1d6b3a;color:#fff;
@@ -853,7 +855,7 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
  cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 #bgmBtn:hover{border-color:#ffb03a;color:#ffe3ae}
 #bgmBtn.muted{color:#8b98a0;border-color:#43545a;opacity:.82}
-#bgmBtn .note{font-size:15px;line-height:1;color:#ffb03a}
+#bgmBtn .note{font-size:15px;line-height:1;color:#ffb03a}#bgmBtn .note .ic{width:15px;height:15px;vertical-align:-2px}
 #bgmBtn.muted .note{color:#8b98a0}
 
 /* v39 商品立体精细版:格内货物放大堆叠 */
@@ -920,12 +922,12 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5 12 12l3.5-4.5M12 12v5.5M9.3 14h5.4M9.3 16.3h5.4"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></symbol>
-<symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></symbol>
-<symbol id="i-drop" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M12 3c3.2 4.1 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.8-6.9 6-11z"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.5z"/><path d="M8.8 11.6l2.3 2.3 4.1-4.4"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></symbol>
 <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6h12v11h-12zM14.5 10h4l3 3.5V17h-7"/><circle cx="7" cy="17.8" r="2"/><circle cx="17.5" cy="17.8" r="2"/></symbol>
 <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 20.5v-9a6 6 0 0 1 12 0v9z"/><path d="M9 20.5v-5h6v5M10 6.5a2 2 0 0 1 4 0"/></symbol>
@@ -933,6 +935,7 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
 <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.5 7h7M8.7 12h.01M12 12h.01M15.3 12h.01M8.7 15.5h.01M12 15.5h.01M15.3 15.5h.01"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.4"/><path d="M3 20c.6-3.4 2.9-5 6-5s5.4 1.6 6 5M16 5.4a3.4 3.4 0 0 1 0 6.2M17.6 15.3c2 .6 3.1 2.1 3.5 4.7"/></symbol>
 <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v13M7 20.5h10M12 6.5H4.5M12 6.5h7.5"/><circle cx="12" cy="4" r="1.4"/><path d="M4.5 6.5 2 12.5h5zM19.5 6.5 17 12.5h5zM2 12.5a2.8 2.8 0 0 0 5 0M17 12.5a2.8 2.8 0 0 0 5 0"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18.5V5l10-2v13.5"/><circle cx="6.5" cy="18.5" r="2.8"/><circle cx="16.5" cy="16.5" r="2.8"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 3.5h13.5v17H5zM5 3.5v17M8.5 8h6M8.5 11.5h6"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8.5h13V12M12 8v12.5M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 8a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></symbol>
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13M13.5 4.5 17 8l-3.5 3.5M20 16H7M10.5 12.5 7 16l3.5 3.5"/></symbol>
@@ -946,12 +949,12 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
 <symbol id="i-hole" viewBox="0 0 24 24"><ellipse cx="12" cy="16.5" rx="8.5" ry="3.8"/><path d="M12 3v8M8.5 8 12 11.5 15.5 8"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3.5h11L20.5 8v12.5h-15.5z"/><path d="M8 3.5v5h8v-5M8 20.5v-7h8v7"/></symbol>
 <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20.2 3.5v4h-4"/></symbol>
-<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 6.9-.8"/><circle cx="12" cy="15.7" r="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 6.9-.8"/><circle cx="12" cy="15.7" r="1.4" style="fill:currentColor;stroke:none"/></symbol>
 <symbol id="i-noodle" viewBox="0 0 24 24"><path d="M3.5 12.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M7 21h10M8 9c0-2 2-2 2-4M12.5 9c0-2 2-2 2-4M15.5 4.5 21 2M16.5 7 22 5.5"/></symbol>
 <symbol id="i-water" viewBox="0 0 24 24"><path d="M10 3h4M10.5 3v3.2L8.8 9v11a1.6 1.6 0 0 0 1.6 1.6h3.2A1.6 1.6 0 0 0 15.2 20V9l-1.7-2.8V3"/><path d="M8.8 14c1.1-1 2.1-1 3.2 0s2.1 1 3.2 0"/></symbol>
 <symbol id="i-sausage" viewBox="0 0 24 24"><path d="M5.2 15.2 15.2 5.2a3.4 3.4 0 0 1 4.8 4.8L10 20a3.4 3.4 0 0 1-4.8-4.8z"/><path d="M8.5 12l3.5 3.5M12 8.5 15.5 12"/></symbol>
-<symbol id="i-med" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path fill="currentColor" stroke="none" d="M10.3 8.5h3.4v2.8h2.8v3.4h-2.8v2.8h-3.4v-2.8H7.5v-3.4h2.8z"/></symbol>
-<symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21.5 11v3"/><path fill="currentColor" stroke="none" d="M12.6 9.3 9.4 13h2.2l-.9 2.7 3.4-3.9h-2.3z"/></symbol>
+<symbol id="i-med" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path style="fill:currentColor;stroke:none" d="M10.3 8.5h3.4v2.8h2.8v3.4h-2.8v2.8h-3.4v-2.8H7.5v-3.4h2.8z"/></symbol>
+<symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21.5 11v3"/><path style="fill:currentColor;stroke:none" d="M12.6 9.3 9.4 13h2.2l-.9 2.7 3.4-3.9h-2.3z"/></symbol>
 <symbol id="i-choc" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="17" rx="1.6"/><path d="M12 3.5v17M5.5 9.2h13M5.5 14.8h13"/></symbol>
 <symbol id="i-can" viewBox="0 0 24 24"><path d="M6 6.5v11a6 2.2 0 0 0 12 0v-11"/><ellipse cx="12" cy="6.5" rx="6" ry="2.2"/><path d="M6 11.5c2 1.1 10 1.1 12 0M6 15.5c2 1.1 10 1.1 12 0"/></symbol>
 <symbol id="i-pad" viewBox="0 0 24 24"><path d="M9.5 3.8a2.5 2.5 0 0 1 5 0c.4 2.6 3.4 3.4 5 4.7-1.8 1-2.4 2-2.6 3.5.2 1.5.8 2.5 2.6 3.5-1.6 1.3-4.6 2.1-5 4.7a2.5 2.5 0 0 1-5 0c-.4-2.6-3.4-3.4-5-4.7 1.8-1 2.4-2 2.6-3.5C6.9 10.5 6.3 9.5 4.5 8.5c1.6-1.3 4.6-2.1 5-4.7z"/><ellipse cx="12" cy="12" rx="2.2" ry="4.6"/></symbol>
@@ -1143,11 +1146,11 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
     <div id="vignette"></div>
     <svg id="grain" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grainF)"/></svg>
     <div id="phaseTag"></div>
-    <button id="logBtn" type="button" aria-label="经营日志" title="经营日志">📖 日志</button>
+    <button id="logBtn" type="button" aria-label="经营日志" title="经营日志"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> 日志</button>
     <div id="logPanel" role="dialog" aria-label="经营日志"><div class="logHead"><span>经营日志 · 卖了什么 / 发生了什么</span><button id="logClose" type="button">关闭</button></div><div id="logList"></div></div>
     <div id="inspectVeil"></div>
     <div id="inspectPanel" role="dialog" aria-label="物品端详"></div>
-    <button id="bgmBtn" type="button" aria-pressed="true" aria-label="背景音乐开关" title="背景音乐开关"><span class="note">♪</span><span id="bgmLabel">BGM 开</span></button>
+    <button id="bgmBtn" type="button" aria-pressed="true" aria-label="背景音乐开关" title="背景音乐开关"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><span id="bgmLabel">BGM 开</span></button>
     <div id="bulletin"></div>
     <div id="realShelf" aria-label="实体货架"></div>
     <button class="hotspot" id="shelfBtn" aria-label="货架"><span class="tag">选进货方式</span></button>
@@ -1238,14 +1241,14 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
 "use strict";
 /* ===== 核心逻辑（纯函数，可在 Node 模拟） ===== */
 var ITEMS={
- noodle:{name:"压缩饼干",emoji:"🍪",price:8},water:{name:"净水片",emoji:"💊",price:6},
- sausage:{name:"风干肉",emoji:"🥩",price:9},med:{name:"抗生素",emoji:"💊",price:28},
- battery:{name:"电池",emoji:"🔋",price:12},choc:{name:"葡萄糖块",emoji:"🍬",price:10},
- can:{name:"军用罐头",emoji:"🥫",price:15},pad:{name:"卫生巾",emoji:"🧻",price:12},
- torch:{name:"手电筒",emoji:"🔦",price:18},lighter:{name:"防风打火机",emoji:"🔥",price:9},
- bandage:{name:"止血绷带",emoji:"🩹",price:14},wine:{name:"防毒面具滤芯",emoji:"😷",price:26},
- cig:{name:"子弹",emoji:"🔩",price:14},milk:{name:"奶粉",emoji:"🍼",price:22},
- fuel:{name:"汽油",emoji:"⛽",price:30},map:{name:"避难所地图",emoji:"🗺️",price:15}
+ noodle:{name:"压缩饼干",emoji:"",price:8},water:{name:"净水片",emoji:"",price:6},
+ sausage:{name:"风干肉",emoji:"",price:9},med:{name:"抗生素",emoji:"",price:28},
+ battery:{name:"电池",emoji:"",price:12},choc:{name:"葡萄糖块",emoji:"",price:10},
+ can:{name:"军用罐头",emoji:"",price:15},pad:{name:"卫生巾",emoji:"",price:12},
+ torch:{name:"手电筒",emoji:"",price:18},lighter:{name:"防风打火机",emoji:"",price:9},
+ bandage:{name:"止血绷带",emoji:"",price:14},wine:{name:"防毒面具滤芯",emoji:"",price:26},
+ cig:{name:"子弹",emoji:"",price:14},milk:{name:"奶粉",emoji:"",price:22},
+ fuel:{name:"汽油",emoji:"",price:30},map:{name:"避难所地图",emoji:"",price:15}
 };
 var ITEM_KEYS=Object.keys(ITEMS);
 /* 学《深空当铺》机制（晨报信息差/鉴定砍价/派系/缴租压力），内容原创：
@@ -1309,32 +1312,32 @@ function morningEffects(s){
 }
 /* 顾客文案：Groq/智谱员工稿整合润色；事件：Gemini；播报/易物：豆包；结局称号：魔搭 */
 var CUSTOMERS=[
- {n:"李婶",j:"避难所守夜人",a:"🧟",want:"noodle",desp:2,line:"守夜三天没合眼了，给块压缩饼干垫垫，夜里还得盯着围墙。",story:"老伴没熬过第一波，她把守夜当成了活下去的理由。",haggle:"便宜点嘛，我守的可是整条街的夜。"},
- {n:"大刘",j:"拾荒者",a:"🧟",want:"battery",desp:3,line:"对讲机没电了，拾荒队联系不上，急需一包电池！",story:"他每天钻废墟找物资，背包比命还重要。",haggle:"便宜点，拾荒队还等着我回话呢。"},
- {n:"婷婷",j:"难民学生",a:"🧟",want:"choc",desp:1,line:"来块葡萄糖块，走了两天路，我头晕得站不稳。",story:"逃难时弄丢了课本，口袋里只剩半块准考证。",haggle:"我零花钱……不，我就剩这点物资了。"},
- {n:"阿哲",j:"净水员",a:"🧟",want:"water",desp:2,line:"净水片来一板，避难所的水箱又浑了，几百号人等着喝。",story:"他守着全街唯一的净水设备，手上全是氯味。",haggle:"净水员的价，咱都是为了活命。"},
- {n:"阿芳",j:"战地医生",a:"🧟",want:"med",desp:3,line:"抗生素！伤员伤口感染了，再拖下去腿就保不住了！",story:"她在废墟诊所里连轴转，防护服下全是汗。",haggle:"便宜点，伤员还等着我回去。"},
- {n:"小赵",j:"商队护卫",a:"🧟",want:"sausage",desp:2,line:"来块风干肉，押车三天没吃过一口热乎的。",story:"商队走哪他跟哪，枪不离身，觉不踏实。",haggle:"护卫的命不值钱，肉便宜点呗。"},
- {n:"小杰",j:"拾荒少年",a:"🧟",want:"can",desp:2,line:"那个军用罐头能给我吗？我和猫两天没吃东西了。",story:"家被水淹了，只有那只橘猫还在他怀里呼噜。",haggle:"便宜点，猫也两天没吃了。"},
- {n:"王叔",j:"老拾荒者",a:"🧟",want:"noodle",desp:3,line:"压缩饼干来一块，废墟里就剩我一个人了。",story:"他守着一堆废铁，坚信废墟里还藏着明天的希望。",haggle:"便宜点嘛，我这把年纪不容易。"},
- {n:"芬芬",j:"互助会联络员",a:"🧟",want:"pad",desp:3,line:"卫生巾有没？互助会那边十几个姐妹等着呢，这玩意儿比金子金贵。",story:"她跑遍全街串联物资，鞋底磨穿了三双。",haggle:"互助会十几个姐妹呢，便宜点呗。"},
- {n:"大锤",j:"筑墙工",a:"🧟",want:"noodle",desp:2,line:"来块压缩饼干，砌了一天围墙，肚子咕咕叫。",story:"他砌的墙挡住了三波尸潮，手上全是茧和伤。",haggle:"你这饼干比砖头还贵，便宜点呗！"},
- {n:"晓彤",j:"巡逻队员",a:"🧟",want:"water",desp:1,line:"净水片来一板，巡逻队的水壶见底了，夜里还得巡两圈。",story:"她跑得比谁都快，尸潮来了她殿后。",haggle:"巡逻队的价，咱可是一条街的。"},
- {n:"阿嘴",j:"猎人",a:"🧟",want:"sausage",desp:1,line:"来块风干肉，山里猎物越来越少，干粮见底了。",story:"他的陷阱下在废墟边缘，猎到过变异的野狗。",haggle:"猎人也不容易，便宜点呗。"},
- {n:"小刘",j:"工程师",a:"🧟",want:"battery",desp:2,line:"来一排电池，发电机控制板没电了，整栋楼要黑。",story:"他是全街唯一会修发电机的人，命比机器贵。",haggle:"便宜点，整栋楼都指望这排电池。"},
- {n:"小陈",j:"情报贩子",a:"🧟",want:"choc",desp:1,line:"葡萄糖块来一块，跑情报跑得低血糖了。",story:"她知道哪条街有尸群、哪个仓库没被搬空。",haggle:"便宜点，我这情报可不便宜。"},
- {n:"阿孙",j:"夜巡队长",a:"🧟",want:"can",desp:2,line:"来个军用罐头，夜巡的兄弟分着吃，腿都软了。",story:"他守的街区空了，他还每晚准时带队巡逻。",haggle:"你这罐头价格，能当饭吃吗？"},
- {n:"周周",j:"避难所保育员",a:"🧟",want:"pad",desp:2,line:"来一包卫生巾备着，避难所里还有几个娃没人接。",story:"照顾了那么多孩子，自己却没东西用。",haggle:"便宜点，娃们还等着我呢。"},
- {n:"小周",j:"信使",a:"🧟",want:"noodle",desp:3,line:"压缩饼干来一块，还得赶去下一个避难所送信。",story:"他靠两条腿在避难所之间传消息，鞋跑烂了五双。",haggle:"便宜点，送信的跑断腿了。"},
- {n:"吴老汉",j:"种菜老农",a:"🧟",want:"med",desp:2,line:"来点抗生素，我这腿被铁皮划了，肿得走不动道。",story:"他在天台种菜养活半条街，今儿腿伤了。",haggle:"便宜点，我这腿还肿着呢。"},
- {n:"秦秦",j:"仓库守卫",a:"🧟",want:"torch",desp:3,line:"手电筒给我来一个，仓库里全是动静，我得看清是人是鬼。",story:"他守的仓库是全街的命根子，一步不敢离开。",haggle:"便宜点，我这配额都停发了。"},
- {n:"阿烟",j:"流浪乐手",a:"🧟",want:"lighter",desp:2,line:"防风打火机有没？没火做不了饭，夜里也暖和不了。",story:"他在避难所弹吉他换口粮，歌声能安抚人心。",haggle:"一个打火机，你开这价？"},
- {n:"小林",j:"医疗兵",a:"🧟",want:"bandage",desp:3,line:"止血绷带！外面有人腿划开了，血止不住！",story:"她背着空药箱跑了三条街。",haggle:"便宜点，外面还等着救命呢。"},
- {n:"阿酒",j:"滤芯贩子",a:"🧟",want:"wine",desp:1,line:"防毒面具滤芯来一个，毒雾区那边货源断了，我这儿也快没了。",story:"他专倒腾滤芯，毒雾越浓他的货越贵。",haggle:"这滤芯以前才卖一半价。"},
- {n:"阿强",j:"武装押运",a:"🧟",want:"cig",desp:2,line:"子弹来一盒，路上不太平，枪里就剩两发了。",story:"他的押运车堵在高速上三天了，子弹就是他的硬通货。",haggle:"整盒拿能便宜不？"},
- {n:"宝妈",j:"难民母亲",a:"🧟",want:"milk",desp:3,line:"求求了，奶粉有吗？孩子饿得直哭，我实在没办法了。",story:"她抱着孩子走了十公里找奶粉。",haggle:"便宜点吧，孩子还饿着呢。"},
- {n:"赵磊",j:"发电机技工",a:"🧟",want:"fuel",desp:3,line:"汽油来一桶，发电机停了，冰箱里的药全得坏。",story:"他守着发电机房，像守着全街的心跳。",haggle:"这价比油价涨得还快。"},
- {n:"小鹿",j:"探路者",a:"🧟",want:"map",desp:2,line:"有避难所地图吗？导航全废了，我得找路去安全区。",story:"她走了半个中国，最后困在这条街。",haggle:"一张纸而已，便宜点嘛。"}
+ {n:"李婶",j:"避难所守夜人",a:"",want:"noodle",desp:2,line:"守夜三天没合眼了，给块压缩饼干垫垫，夜里还得盯着围墙。",story:"老伴没熬过第一波，她把守夜当成了活下去的理由。",haggle:"便宜点嘛，我守的可是整条街的夜。"},
+ {n:"大刘",j:"拾荒者",a:"",want:"battery",desp:3,line:"对讲机没电了，拾荒队联系不上，急需一包电池！",story:"他每天钻废墟找物资，背包比命还重要。",haggle:"便宜点，拾荒队还等着我回话呢。"},
+ {n:"婷婷",j:"难民学生",a:"",want:"choc",desp:1,line:"来块葡萄糖块，走了两天路，我头晕得站不稳。",story:"逃难时弄丢了课本，口袋里只剩半块准考证。",haggle:"我零花钱……不，我就剩这点物资了。"},
+ {n:"阿哲",j:"净水员",a:"",want:"water",desp:2,line:"净水片来一板，避难所的水箱又浑了，几百号人等着喝。",story:"他守着全街唯一的净水设备，手上全是氯味。",haggle:"净水员的价，咱都是为了活命。"},
+ {n:"阿芳",j:"战地医生",a:"",want:"med",desp:3,line:"抗生素！伤员伤口感染了，再拖下去腿就保不住了！",story:"她在废墟诊所里连轴转，防护服下全是汗。",haggle:"便宜点，伤员还等着我回去。"},
+ {n:"小赵",j:"商队护卫",a:"",want:"sausage",desp:2,line:"来块风干肉，押车三天没吃过一口热乎的。",story:"商队走哪他跟哪，枪不离身，觉不踏实。",haggle:"护卫的命不值钱，肉便宜点呗。"},
+ {n:"小杰",j:"拾荒少年",a:"",want:"can",desp:2,line:"那个军用罐头能给我吗？我和猫两天没吃东西了。",story:"家被水淹了，只有那只橘猫还在他怀里呼噜。",haggle:"便宜点，猫也两天没吃了。"},
+ {n:"王叔",j:"老拾荒者",a:"",want:"noodle",desp:3,line:"压缩饼干来一块，废墟里就剩我一个人了。",story:"他守着一堆废铁，坚信废墟里还藏着明天的希望。",haggle:"便宜点嘛，我这把年纪不容易。"},
+ {n:"芬芬",j:"互助会联络员",a:"",want:"pad",desp:3,line:"卫生巾有没？互助会那边十几个姐妹等着呢，这玩意儿比金子金贵。",story:"她跑遍全街串联物资，鞋底磨穿了三双。",haggle:"互助会十几个姐妹呢，便宜点呗。"},
+ {n:"大锤",j:"筑墙工",a:"",want:"noodle",desp:2,line:"来块压缩饼干，砌了一天围墙，肚子咕咕叫。",story:"他砌的墙挡住了三波尸潮，手上全是茧和伤。",haggle:"你这饼干比砖头还贵，便宜点呗！"},
+ {n:"晓彤",j:"巡逻队员",a:"",want:"water",desp:1,line:"净水片来一板，巡逻队的水壶见底了，夜里还得巡两圈。",story:"她跑得比谁都快，尸潮来了她殿后。",haggle:"巡逻队的价，咱可是一条街的。"},
+ {n:"阿嘴",j:"猎人",a:"",want:"sausage",desp:1,line:"来块风干肉，山里猎物越来越少，干粮见底了。",story:"他的陷阱下在废墟边缘，猎到过变异的野狗。",haggle:"猎人也不容易，便宜点呗。"},
+ {n:"小刘",j:"工程师",a:"",want:"battery",desp:2,line:"来一排电池，发电机控制板没电了，整栋楼要黑。",story:"他是全街唯一会修发电机的人，命比机器贵。",haggle:"便宜点，整栋楼都指望这排电池。"},
+ {n:"小陈",j:"情报贩子",a:"",want:"choc",desp:1,line:"葡萄糖块来一块，跑情报跑得低血糖了。",story:"她知道哪条街有尸群、哪个仓库没被搬空。",haggle:"便宜点，我这情报可不便宜。"},
+ {n:"阿孙",j:"夜巡队长",a:"",want:"can",desp:2,line:"来个军用罐头，夜巡的兄弟分着吃，腿都软了。",story:"他守的街区空了，他还每晚准时带队巡逻。",haggle:"你这罐头价格，能当饭吃吗？"},
+ {n:"周周",j:"避难所保育员",a:"",want:"pad",desp:2,line:"来一包卫生巾备着，避难所里还有几个娃没人接。",story:"照顾了那么多孩子，自己却没东西用。",haggle:"便宜点，娃们还等着我呢。"},
+ {n:"小周",j:"信使",a:"",want:"noodle",desp:3,line:"压缩饼干来一块，还得赶去下一个避难所送信。",story:"他靠两条腿在避难所之间传消息，鞋跑烂了五双。",haggle:"便宜点，送信的跑断腿了。"},
+ {n:"吴老汉",j:"种菜老农",a:"",want:"med",desp:2,line:"来点抗生素，我这腿被铁皮划了，肿得走不动道。",story:"他在天台种菜养活半条街，今儿腿伤了。",haggle:"便宜点，我这腿还肿着呢。"},
+ {n:"秦秦",j:"仓库守卫",a:"",want:"torch",desp:3,line:"手电筒给我来一个，仓库里全是动静，我得看清是人是鬼。",story:"他守的仓库是全街的命根子，一步不敢离开。",haggle:"便宜点，我这配额都停发了。"},
+ {n:"阿烟",j:"流浪乐手",a:"",want:"lighter",desp:2,line:"防风打火机有没？没火做不了饭，夜里也暖和不了。",story:"他在避难所弹吉他换口粮，歌声能安抚人心。",haggle:"一个打火机，你开这价？"},
+ {n:"小林",j:"医疗兵",a:"",want:"bandage",desp:3,line:"止血绷带！外面有人腿划开了，血止不住！",story:"她背着空药箱跑了三条街。",haggle:"便宜点，外面还等着救命呢。"},
+ {n:"阿酒",j:"滤芯贩子",a:"",want:"wine",desp:1,line:"防毒面具滤芯来一个，毒雾区那边货源断了，我这儿也快没了。",story:"他专倒腾滤芯，毒雾越浓他的货越贵。",haggle:"这滤芯以前才卖一半价。"},
+ {n:"阿强",j:"武装押运",a:"",want:"cig",desp:2,line:"子弹来一盒，路上不太平，枪里就剩两发了。",story:"他的押运车堵在高速上三天了，子弹就是他的硬通货。",haggle:"整盒拿能便宜不？"},
+ {n:"宝妈",j:"难民母亲",a:"",want:"milk",desp:3,line:"求求了，奶粉有吗？孩子饿得直哭，我实在没办法了。",story:"她抱着孩子走了十公里找奶粉。",haggle:"便宜点吧，孩子还饿着呢。"},
+ {n:"赵磊",j:"发电机技工",a:"",want:"fuel",desp:3,line:"汽油来一桶，发电机停了，冰箱里的药全得坏。",story:"他守着发电机房，像守着全街的心跳。",haggle:"这价比油价涨得还快。"},
+ {n:"小鹿",j:"探路者",a:"",want:"map",desp:2,line:"有避难所地图吗？导航全废了，我得找路去安全区。",story:"她走了半个中国，最后困在这条街。",haggle:"一张纸而已，便宜点嘛。"}
 ];
 var PRAISE=["老板实在，这时候还肯这个价卖。","末世里有你这家店，是大家的福气。","东西拿到了，谢了老板。","这份情我记下了。"];
 var CURSE=["趁火打劫，你的良心被丧尸吃了？","这价开得出口？迟早遭报应！","记住了，这家店，黑！","末日里发这种财，你睡得着吗？"];
@@ -1342,19 +1345,19 @@ var BARTER=["一块太阳能板","一把多功能钳","一盒防风火柴","一�
 var NIGHT_LINES=["卷帘门轻轻震了一下。","门外传来拖沓的脚步声。","指甲开始刮擦卷帘门。","砰！砰！砰！卷帘门被猛撞。","门缝外传来丧尸的嘶吼。","整间小卖部都在摇晃，它们要进来了！"];
 var DAY_LINES=["卷帘门缓缓升起，阳光照进柜台。","今天的小卖部，照常营业。","货架清点完毕，先看晨报再补货。","风铃轻响，第一位顾客走近了。","窗口外的幸存者排起了小队。","欢迎光临，末世里也请好好活着。"];
 var EVENTS=[
- {day:2,title:"🧒 孩子饿哭",text:"瘦弱的小女孩趴在窗口外哭，她三天没吃过一粒米。她父亲掏出一块传家宝玉，哀求换一块压缩饼干。",
+ {day:2,title:"孩子饿哭",text:"瘦弱的小女孩趴在窗口外哭，她三天没吃过一粒米。她父亲掏出一块传家宝玉，哀求换一块压缩饼干。",
   a:{t:"心软：递过压缩饼干，玉佩让他留着",fx:{rep:10,heart:10,stock:-1},line:"“拿着吃吧，别哭了……玉佩留着给孩子傍身。”"},
   b:{t:"暴富：收下古玉，只扔出半块压缩饼干",fx:{money:55,rep:-12,heart:-10},line:"“这玉我收了，回头卖给商队。饼干就半块，爱要不要。”"}},
- {day:3,title:"💰 富豪砸钱",text:"满身金气的中年男人拍出一箱金条，要买走店里六件紧缺货。代价是窗口外排队的人将断水断粮。",
+ {day:3,title:"富豪砸钱",text:"满身金气的中年男人拍出一箱金条，要买走店里六件紧缺货。代价是窗口外排队的人将断水断粮。",
   a:{t:"良心：推回金箱，坚持每人限购一份",fx:{rep:12,heart:8},line:"“黄金填不饱肚子。排队，按需购买！”"},
   b:{t:"暴富：锁死仓库，帮富豪把货全装上车",fx:{money:120,rep:-15,heart:-12,stock:-6},line:"“发财了！管外面那群人去死！”"}},
- {day:4,title:"🩹 伤员求绷带",text:"浑身是血的民兵队长捂着伤口挪到窗口外，想赊一卷止血绷带。这笔账大概率永远收不回。",
+ {day:4,title:"伤员求绷带",text:"浑身是血的民兵队长捂着伤口挪到窗口外，想赊一卷止血绷带。这笔账大概率永远收不回。",
   a:{t:"良心：递出止血绷带，不提钱",fx:{rep:9,heart:9,stock:-1,def:10},line:"“先留着这条命！”他答应夜里带队帮你盯门，防御+10。"},
   b:{t:"暴富：要抵押品才给绷带",fx:{money:30,rep:-10,heart:-9},line:"“亲兄弟明算账，抵押品留下，绷带拿走。”"}},
- {day:5,title:"👴 恩人求救",text:"昔日救过你命的老猎人拖着断腿在窗口外砸卷帘门，身后传来丧尸嘶吼。开窗递药意味着把自己暴露在丧尸面前。",
+ {day:5,title:"恩人求救",text:"昔日救过你命的老猎人拖着断腿在窗口外砸卷帘门，身后传来丧尸嘶吼。开窗递药意味着把自己暴露在丧尸面前。",
   a:{t:"冒死开窗，递出一盒抗生素",fx:{rep:8,heart:12,hp:-8,stock:-1},line:"“活下去……我的命，就当提前存在你这儿的利息！”"},
   b:{t:"拉下卷帘门，任哭喊声在夜里平息",fx:{rep:-8,heart:-14},line:"“对不住了老猎人，末日里死道友不死贫道。”"}},
- {day:6,title:"🤰 孕妇急需",text:"临产孕妇瘫在窗口外，羊水破了，急需葡萄糖块和止血绷带。给了她，你的储备就见底了。",
+ {day:6,title:"孕妇急需",text:"临产孕妇瘫在窗口外，羊水破了，急需葡萄糖块和止血绷带。给了她，你的储备就见底了。",
   a:{t:"递出葡萄糖块和止血绷带",fx:{rep:14,heart:14,stock:-2},line:"“挺住！孩子会平安的，大不了陪你勒紧裤腰带。”"},
   b:{t:"关窗不理，保住储备",fx:{rep:-14,heart:-14},line:"“末日里连自己都养不活，哪来的闲心管别人？”"}}
 ];
@@ -1480,16 +1483,16 @@ function resolveNight(s,choice,attack,rng){
  return res;
 }
 function endingOf(s){
- if(s.hp<=0)return{title:"没撑住",emoji:"🧟",text:"你倒在了柜台后面。卷帘门还关着，货架还剩着货——末日里先撑不住的，是人。"};
- if(s.def>=95)return{title:"钢铁堡垒",emoji:"🏰",text:"卷帘门焊了三层钢板，门口陷阱遍布。丧尸绕着你的店走，幸存者管这里叫堡垒。防御，就是末日里最硬的货币。"};
- if(s.def<=12&&s.hp>0&&s.hp<45)return{title:"破门残店",emoji:"🚪",text:"门破了，货丢了，你还活着。坐在漏风的店里数剩下的压缩饼干——下次，先加固卷帘门再谈赚钱。"};
- if(s.heart>=75&&s.rep>=65)return{title:"压缩饼干菩萨",emoji:"🙏",text:"店还在，人都活着。你把最后一块压缩饼干分给了整条街，末日没记住你的账本，只记住了你那张菩萨脸。"};
- if(s.debt>=80)return{title:"保护费压垮",emoji:"🧾",text:"账本最后一页写满了欠条。巡逻队把封条贴上卷帘门时，你还在算哪块压缩饼干能抵利息。店没被丧尸攻破，被保护费攻破了。"};
- if(s.money>=420)return{title:"买下小卖部",emoji:"🔑",text:"第六天夜里你把一摞钞票拍在巡逻队长桌上：这店，归我了。从此没有保护费，只有卷帘门外排队的人和一块擦得发亮的招牌。"};
- if(s.money>=330)return{title:"暴富跑路",emoji:"🚁",text:"你带着一箱军用罐头和满口袋钞票冲上直升机，身后小卖部烧得像促销烟花。顾客骂你是奸商，你回了一句：末日不打折。"};
- if(s.rep>=70)return{title:"口碑封神",emoji:"🏆",text:"你抬过价，也送过救命粮。幸存者给你立了块匾：起码他真给货。多年后仍有人说：那家小卖部，贵是贵，能处。"};
- if(totalStock(s)<=2&&s.money<40)return{title:"饿死关门",emoji:"🍜",text:"货架空了，肚子也空了。你抱着最后一块过期压缩饼干，思考要不要先供起来。小卖部没倒在丧尸嘴里，倒在了老板自己的胃里。"};
- return{title:"平凡守店",emoji:"🏪",text:"没发财，没上墙，没被丧尸特别关注。你只是每天开门、扫地、卖点小东西。末日过去了，招牌旧了，你还在问下一位：要净水片不？"};
+ if(s.hp<=0)return{title:"没撑住",emoji:"",text:"你倒在了柜台后面。卷帘门还关着，货架还剩着货——末日里先撑不住的，是人。"};
+ if(s.def>=95)return{title:"钢铁堡垒",emoji:"",text:"卷帘门焊了三层钢板，门口陷阱遍布。丧尸绕着你的店走，幸存者管这里叫堡垒。防御，就是末日里最硬的货币。"};
+ if(s.def<=12&&s.hp>0&&s.hp<45)return{title:"破门残店",emoji:"",text:"门破了，货丢了，你还活着。坐在漏风的店里数剩下的压缩饼干——下次，先加固卷帘门再谈赚钱。"};
+ if(s.heart>=75&&s.rep>=65)return{title:"压缩饼干菩萨",emoji:"",text:"店还在，人都活着。你把最后一块压缩饼干分给了整条街，末日没记住你的账本，只记住了你那张菩萨脸。"};
+ if(s.debt>=80)return{title:"保护费压垮",emoji:"",text:"账本最后一页写满了欠条。巡逻队把封条贴上卷帘门时，你还在算哪块压缩饼干能抵利息。店没被丧尸攻破，被保护费攻破了。"};
+ if(s.money>=420)return{title:"买下小卖部",emoji:"",text:"第六天夜里你把一摞钞票拍在巡逻队长桌上：这店，归我了。从此没有保护费，只有卷帘门外排队的人和一块擦得发亮的招牌。"};
+ if(s.money>=330)return{title:"暴富跑路",emoji:"",text:"你带着一箱军用罐头和满口袋钞票冲上直升机，身后小卖部烧得像促销烟花。顾客骂你是奸商，你回了一句：末日不打折。"};
+ if(s.rep>=70)return{title:"口碑封神",emoji:"",text:"你抬过价，也送过救命粮。幸存者给你立了块匾：起码他真给货。多年后仍有人说：那家小卖部，贵是贵，能处。"};
+ if(totalStock(s)<=2&&s.money<40)return{title:"饿死关门",emoji:"",text:"货架空了，肚子也空了。你抱着最后一块过期压缩饼干，思考要不要先供起来。小卖部没倒在丧尸嘴里，倒在了老板自己的胃里。"};
+ return{title:"平凡守店",emoji:"",text:"没发财，没上墙，没被丧尸特别关注。你只是每天开门、扫地、卖点小东西。末日过去了，招牌旧了，你还在问下一位：要净水片不？"};
 }
 function titleOf(s){
  if(s.factions.mutual>=8)return"互助会自己人";if(s.factions.caravan>=8)return"商队座上宾";
@@ -2160,7 +2163,7 @@ function hideOrbs(){orbsEl.innerHTML="";closeTradeMenu();}
 function bounceOrbs(){Array.prototype.forEach.call(orbsEl.children,function(b){b.classList.remove("bounce");void b.offsetWidth;b.classList.add("bounce");});}
 function armHotspot(id,on){$(id).classList.toggle("armed",!!on);}
 function showSpeech(name,desp,line){
- speechEl.innerHTML='<div class="who">'+esc(name)+(desp?'<span class="desp">急迫'+("●".repeat(desp))+'</span>':"")+'</div><div class="line">“'+esc(line)+'”</div>';
+ speechEl.innerHTML='<div class="who">'+esc(name)+(desp?'<span class="desp">急迫'+'<i class="despDot"></i>'.repeat(desp)+'</span>':"")+'</div><div class="line">“'+esc(line)+'”</div>';
  speechEl.classList.remove("show");void speechEl.offsetWidth;speechEl.classList.add("show");
 }
 function hideSpeech(){speechEl.classList.remove("show");wantEl.classList.remove("show");}
@@ -2576,8 +2579,8 @@ function startZombieAttack(){
  setExpr("scared");shakeStage(true);badSnd();
  if(navigator.vibrate)navigator.vibrate([90,40,90]);
  showSpeech(cur.n+" · "+cur.j,3,"老板！街道那头——丧尸沿着路面走过来了！！我抱头蹲下了，你开枪别打着我！");
- hint("🧟 "+cur.n+"已抱头蹲到侧边躲开射击线！先点柜台上的手枪拿起瞄准（子弹 ×"+atkShells()+"）");
- ticker("⚠ 丧尸袭击！拿起柜台上的手枪，瞄准它再开枪，护住"+cur.n,"bad");
+ hint(""+cur.n+"已抱头蹲到侧边躲开射击线！先点柜台上的手枪拿起瞄准（子弹 ×"+atkShells()+"）");
+ ticker("丧尸袭击！拿起柜台上的手枪，瞄准它再开枪，护住"+cur.n,"bad");
  atkTick();
  atk.timer=setInterval(atkTick,100);
 }
@@ -2596,7 +2599,7 @@ function atkTick(){
  z.style.transform="translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) rotate("+(Math.sin(gait)*2.6).toFixed(2)+"deg) scale("+(0.34+0.86*q).toFixed(3)+")";
  z.style.opacity=(0.78+0.22*q).toFixed(2);
  var bar=$("atkBar");bar.classList.add("show");
- bar.textContent="🧟 丧尸逼近 "+Math.max(0,atk.left/1000).toFixed(1)+"s · 还需 "+atk.hp+" 枪 · 子弹 ×"+atkShells()
+ bar.textContent="丧尸逼近 "+Math.max(0,atk.left/1000).toFixed(1)+"s · 还需 "+atk.hp+" 枪 · 子弹 ×"+atkShells()
   +(atk.aiming?" · 瞄准中，点丧尸开枪":" · 先点枪拿起");
  if(atk.left<=0){endZombieAttack(false);return;}
  /* v36 没子弹时不立刻跑: 丧尸马上挨着顾客(剩0.65秒)顾客才吓得起身逃跑 */
@@ -2612,8 +2615,8 @@ function pickUpGun(){
  stage.classList.toggle("aimingAtk",atk.aiming);
  gun.querySelector(".gunTag").textContent=atk.aiming?"瞄准中 · 点丧尸开枪":"点枪拿起！";
  beep(atk.aiming?760:420,.07,"square");
- hint(atk.aiming?"🔫 枪拿起来了，瞄准丧尸——点它开枪！（每枪耗 1 子弹）"
-   :"🧟 放下枪了……丧尸还在往这边走，先点枪拿起瞄准");
+ hint(atk.aiming?"枪拿起来了，瞄准丧尸——点它开枪！（每枪耗 1 子弹）"
+   :"放下枪了……丧尸还在往这边走，先点枪拿起瞄准");
  atkTick();
 }
 function shootZombie(){
@@ -2625,7 +2628,7 @@ function shootZombie(){
   floatText("咔哒！没子弹了！","#ff6b5e",centerOf(gun));
   if(!atk.emptyWarned){atk.emptyWarned=true;
    showSpeech(cur.n+" · "+cur.j,3,"咔哒？没子弹？！老板，它再走近我可就跑了！！");
-   hint("🔫 空枪！"+cur.n+"还抱头蹲着——丧尸再逼近到跟前，他就要吓跑了……");}
+   hint("空枪！"+cur.n+"还抱头蹲着——丧尸再逼近到跟前，他就要吓跑了……");}
   return;
  }
  S.stock.cig--;atk.hp--;atk.left=Math.min(atk.total,atk.left+450); /* 击退争取时间 */
@@ -2648,9 +2651,9 @@ function startCustomerFlee(){
  if(!atk||atk.fleeing)return;
  atk.fleeing=true;clearInterval(atk.timer);
  var z=$("atkZombie"),bar=$("atkBar");
- bar.textContent="🧟 丧尸挨着了！"+cur.n+"吓跑了！";
+ bar.textContent="丧尸挨着了！"+cur.n+"吓跑了！";
  showSpeech(cur.n+" · "+cur.j,3,"挨着了挨着了——没子弹我不陪了，我跑了！！老板你自求多福！");
- hint("💨 "+cur.n+"起身抱头沿街逃跑了！");
+ hint(""+cur.n+"起身抱头沿街逃跑了！");
  ticker("丧尸逼到跟前，空枪护不住人，"+cur.n+"起身就跑！","bad");
  badSnd();shakeStage(true);
  if(navigator.vibrate)navigator.vibrate([120,50,120]);
@@ -2713,7 +2716,7 @@ $("atkZombie").addEventListener("click",function(e){e.stopPropagation();
  if(!atk.aiming){ /* 还没拿枪：不开火，提醒先拿枪 */
   beep(300,.08,"square");
   floatText("先拿枪！","#ffd34d",centerOf($("atkZombie")));
-  hint("🧟 还没拿枪呢！先点柜台上的手枪拿起瞄准，再点丧尸开枪");
+  hint("还没拿枪呢！先点柜台上的手枪拿起瞄准，再点丧尸开枪");
   return;
  }
  shootZombie();});
@@ -2922,7 +2925,7 @@ function chooseNight(choice,btn){
  else flyIcon("hole","#9db8ff",from,{x:win.x+150,y:win.y+230},42,620);
  /* 丧尸攻门互动：2.5秒连点卷帘门顶住，每点防御+2（上限+20） */
  var taps=0;S._qte=0;
- hint("🧟 丧尸拍门了！连点卷帘门顶住！");
+ hint("丧尸拍门了！连点卷帘门顶住！");
  var shBtn=$("shutterBtn");
  var tapFn=function(){taps++;S._qte=Math.min(20,taps*2);bangShutter();beep(300+taps*30,.06,"square");
   floatText("顶住 +"+S._qte,"#ffd34d",centerOf(shBtn));};
@@ -2942,8 +2945,8 @@ function startNightShoot(){
  nightAtk={kills:0,shots:0,total:3000,left:3000,last:Date.now(),aiming:false,timer:null,done:false};bgmSetMode("attack");
  var gun=$("counterGun");gun.classList.remove("aiming");gun.classList.add("armed");
  gun.querySelector(".gunTag").textContent="点枪拿起！";
- hint("🧟 卷帘门拉开了！街道上的丧尸沿路面走过来了——先点柜台上的手枪拿起瞄准（子弹 ×"+atkShells()+"），再点丧尸开枪，打倒 3 只！");
- ticker("⚠ 开门防御：丧尸在街道上逼近，拿起手枪瞄准它再开枪，别让它扑到门前","bad");
+ hint("卷帘门拉开了！街道上的丧尸沿路面走过来了——先点柜台上的手枪拿起瞄准（子弹 ×"+atkShells()+"），再点丧尸开枪，打倒 3 只！");
+ ticker("开门防御：丧尸在街道上逼近，拿起手枪瞄准它再开枪，别让它扑到门前","bad");
  spawnNightZombie();
  nightAtk.timer=setInterval(nightShootTick,100);
 }
@@ -2967,7 +2970,7 @@ function nightShootTick(){
  z.style.transform="translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) rotate("+(Math.sin(gait)*2.6).toFixed(2)+"deg) scale("+(0.34+0.86*q).toFixed(3)+")";
  z.style.opacity=(0.78+0.22*q).toFixed(2);
  var bar=$("atkBar");bar.classList.add("show");
- bar.textContent="🧟 街道丧尸逼近 "+Math.max(0,nightAtk.left/1000).toFixed(1)+"s · 已打倒 "+nightAtk.kills+"/3 · 子弹 ×"+atkShells()
+ bar.textContent="街道丧尸逼近 "+Math.max(0,nightAtk.left/1000).toFixed(1)+"s · 已打倒 "+nightAtk.kills+"/3 · 子弹 ×"+atkShells()
   +(nightAtk.aiming?" · 瞄准中，点丧尸开枪":" · 先点枪拿起");
  if(nightAtk.left<=0)endNightShoot(false);
 }
@@ -2981,8 +2984,8 @@ function pickUpGunNight(){
  stage.classList.toggle("aimingAtk",nightAtk.aiming);
  gun.querySelector(".gunTag").textContent=nightAtk.aiming?"瞄准中 · 点丧尸开枪":"点枪拿起！";
  beep(nightAtk.aiming?760:420,.07,"square");
- hint(nightAtk.aiming?"🔫 枪拿起来了，瞄准街道上的丧尸——点它开枪！（每枪耗 1 子弹）"
-   :"🧟 放下枪了……丧尸还在往门前走，先点枪拿起瞄准");
+ hint(nightAtk.aiming?"枪拿起来了，瞄准街道上的丧尸——点它开枪！（每枪耗 1 子弹）"
+   :"放下枪了……丧尸还在往门前走，先点枪拿起瞄准");
  nightShootTick();
 }
 function shootNightZombie(){
@@ -2990,7 +2993,7 @@ function shootNightZombie(){
  if(!nightAtk.aiming){ /* 没拿枪：不开火 */
   beep(300,.08,"square");
   floatText("先拿枪！","#ffd34d",centerOf($("atkZombie")));
-  hint("🧟 还没拿枪呢！先点柜台上的手枪拿起瞄准，再点丧尸开枪");
+  hint("还没拿枪呢！先点柜台上的手枪拿起瞄准，再点丧尸开枪");
   return;
  }
  var gun=$("counterGun"),z=$("atkZombie");
@@ -2998,7 +3001,7 @@ function shootNightZombie(){
  if(atkShells()<=0){
   beep(1400,.05,"square");setTimeout(function(){beep(1100,.05,"square");},70);
   floatText("没子弹了！","#ff6b5e",centerOf(gun));
-  hint("🔫 咔哒——没子弹了！丧尸扑到门前只能落下卷帘门硬顶……");
+  hint("咔哒——没子弹了！丧尸扑到门前只能落下卷帘门硬顶……");
   return;
  }
  S.stock.cig--;nightAtk.shots++;nightAtk.kills++;
@@ -3015,7 +3018,7 @@ function shootNightZombie(){
  floatText("打倒 "+nightAtk.kills+"/3！","#ffd34d",{x:tx,y:ty});
  renderHUD();
  if(nightAtk.kills>=3){endNightShoot(true);return;}
- hint("🔫 打倒一只！街道那头又走来一只——瞄准它，点它开枪！（子弹 ×"+atkShells()+"）");
+ hint("打倒一只！街道那头又走来一只——瞄准它，点它开枪！（子弹 ×"+atkShells()+"）");
  spawnNightZombie(); /* 下一只从街道远处走来 */
 }
 function endNightShoot(allDown){
@@ -3028,8 +3031,8 @@ function endNightShoot(allDown){
  $("shutterBtn").style.pointerEvents="";
  stage.classList.add("shutterDown"); /* 打完落下卷帘门守夜 */
  beep(160,.4,"triangle");bangShutter();
- if(allDown){goodSnd();setExpr("happy");hint("🔫 三只全打倒了！卷帘门落下，今晚街道清净了。");}
- else{badSnd();setExpr("scared");hint("🧟 丧尸扑到门前了！哐当落下卷帘门，死死顶住！");}
+ if(allDown){goodSnd();setExpr("happy");hint("三只全打倒了！卷帘门落下，今晚街道清净了。");}
+ else{badSnd();setExpr("scared");hint("丧尸扑到门前了！哐当落下卷帘门，死死顶住！");}
  setTimeout(function(){finishNight("weapon");},900);
 }
 function finishNight(choice){
