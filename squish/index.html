@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SHAPE UP! Squish Fit</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#14101f;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;height:100dvh;display:flex;flex-direction:column;align-items:center}
+#hud{width:100%;max-width:900px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:800}
+#hud .big{font-size:22px}#hud small{display:block;font-size:10px;letter-spacing:.15em;color:#b9a8e8;font-weight:700}
+#wrap{flex:1;width:100%;max-width:900px;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:rgba(16,12,28,.55);backdrop-filter:blur(2px)}
+#overlay h1{font-size:clamp(38px,9vw,72px);letter-spacing:.02em;line-height:.95}
+#overlay h1 span{color:#ffd23f}
+#overlay p{color:#e6defc;max-width:520px;line-height:1.5;font-size:16px}
+button{background:#ffd23f;color:#231a00;border:0;border-radius:999px;padding:14px 34px;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #c79a00;transition:transform .08s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #c79a00}
+#mute{background:#2a2144;color:#fff;box-shadow:none;padding:8px 14px;font-size:14px}
+.hidden{display:none!important}
+</style></head><body>
+<div id="hud">
+ <div><small>SCORE</small><span class="big" id="score">0</span></div>
+ <div><small>COMBO</small><span class="big" id="combo">×1</span></div>
+ <div><small>FIT</small><span class="big" id="fit">—</span></div>
+ <div><small>LIVES</small><span class="big" id="lives">♥♥♥</span></div>
+ <button id="mute">🔊</button>
+</div>
+<div id="wrap"><canvas id="c"></canvas>
+ <div id="overlay">
+  <h1>SHAPE <span>UP!</span></h1>
+  <p><b>Squish Fit</b> — Drag the 8 handles to squish your blob into the shape of the incoming gate. Fit <b>70%+</b> to slip through. Perfect fits build your combo. Miss and you splat!</p>
+  <button id="start">▶ SQUISH!</button>
+  <p style="font-size:12px;color:#9d8fd0">Mouse or touch · Made with heavy AI assistance for AI Browser Game Jam 6</p>
+ </div>
+</div>
+<script>
+"use strict";
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);const r=cv.parentElement.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',resize);
+// ---------- audio (never blocks gameplay) ----------
+let AC=null,muted=localStorage.getItem('squish-mute')==='1';
+function audio(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+function tone(f,d=.12,type='sine',v=.16,slide=0){if(muted)return;try{audio();if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(40,f+slide),AC.currentTime+d);g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+$('mute').textContent=muted?'🔇':'🔊';
+$('mute').onclick=()=>{muted=!muted;localStorage.setItem('squish-mute',muted?'1':'0');$('mute').textContent=muted?'🔇':'🔊'};
+// ---------- game state ----------
+const N=8,MINR=.38,MAXR=1.35;
+const SHAPES=[
+ {name:'ROUND',r:[1,1,1,1,1,1,1,1]},
+ {name:'STAR',r:[1.3,.55,1.3,.55,1.3,.55,1.3,.55]},
+ {name:'EGG',r:[.7,.85,1.05,1.25,1.3,1.25,1.05,.85]},
+ {name:'DIAMOND',r:[.55,1.25,.55,1.25,.55,1.25,.55,1.25]},
+ {name:'BLOB',r:[1.25,.7,1.1,.6,1.2,.75,1.05,.65]},
+ {name:'WIDE',r:[1.35,.8,.55,.8,1.35,.8,.55,.8]},
+ {name:'TALL',r:[.55,.8,1.35,.8,.55,.8,1.35,.8]},
+ {name:'HEART-ISH',r:[.75,1.2,.95,.6,1.25,.6,.95,1.2]},
+ {name:'CROSS',r:[.5,1.3,.5,1.3,.5,1.3,.5,1.3]},
+ {name:'COMET',r:[1.3,1.1,.7,.5,.45,.5,.7,1.1]},
+];
+let state='menu',score=0,combo=1,lives=3,gate=0,shake=0,flash=0,flashCol='#fff';
+let player=new Array(N).fill(1),target=SHAPES[0],wallX=1e9,speed=0,particles=[],floaters=[],drag=-1,time=0,lastFit=0,best=+(localStorage.getItem('squish-best')||0);
+function cx(){return W*0.34} function cy(){return H*0.52} function baseR(){return Math.min(W,H)*0.21}
+function fit(){let s=0;for(let i=0;i<N;i++)s+=Math.abs(player[i]-target.r[i]);return Math.max(0,1-s/N/0.85)}
+function nextGate(first){
+ gate++;let t;do{t=SHAPES[Math.floor(Math.random()*SHAPES.length)]}while(t===target&&gate>1);target=t;
+ wallX=W+baseR()*1.6;speed=(first?W*0.10:W*(0.16+Math.min(.22,gate*0.012)));
+}
+function start(){score=0;combo=1;lives=3;gate=0;player.fill(1);particles=[];floaters=[];state='play';$('overlay').classList.add('hidden');nextGate(true);hud();tone(523,.12,'triangle',.18,260)}
+function hud(){$('score').textContent=score;$('combo').textContent='×'+combo;$('lives').textContent='♥'.repeat(lives)+'♡'.repeat(3-lives);$('fit').textContent=state==='play'?Math.round(fit()*100)+'%':'—'}
+function burst(x,y,col,n=26){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=60+Math.random()*260;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:.7,col,r:2+Math.random()*4})}}
+function floater(txt,col){floaters.push({txt,col,y:cy()-baseR()*1.7,life:1.1})}
+function judge(){
+ const f=fit();lastFit=f;
+ if(f>=0.70){
+  const perfect=f>=0.90,pts=Math.round((perfect?200:100)*combo*(0.7+f));
+  score+=pts;combo=Math.min(9,combo+(perfect?2:1));flash=perfect?.35:.2;flashCol=perfect?'#ffd23f':'#5ee08a';
+  floater((perfect?'PERFECT! ':'FIT! ')+'+'+pts,perfect?'#ffd23f':'#5ee08a');
+  burst(cx(),cy(),perfect?'#ffd23f':'#5ee08a',perfect?44:26);
+  tone(perfect?880:660,.16,'triangle',.2,perfect?440:220);setTimeout(()=>tone(perfect?1320:990,.14,'triangle',.16),70);
+ }else{
+  lives--;combo=1;shake=.45;flash=.3;flashCol='#ff5470';
+  floater('SPLAT! '+Math.round(f*100)+'%','#ff8299');burst(cx(),cy(),'#ff5470',36);
+  tone(220,.3,'sawtooth',.16,-140);
+  if(lives<=0){gameOver();return}
+ }
+ hud();nextGate(false);
+}
+function gameOver(){
+ state='over';best=Math.max(best,score);localStorage.setItem('squish-best',best);
+ const o=$('overlay');o.classList.remove('hidden');
+ o.innerHTML='<h1>SPLATTED!</h1><p>Score <b style="color:#ffd23f;font-size:28px">'+score+'</b><br>Best '+best+' · Gates cleared '+(gate-1)+'</p><button id="again">↻ SQUISH AGAIN</button><button id="share" style="background:#2a2144;color:#fff;box-shadow:none;font-size:15px;padding:10px 22px">Copy score</button>';
+ $('again').onclick=start;
+ $('share').onclick=e=>{try{navigator.clipboard.writeText('I scored '+score+' in SHAPE UP! Squish Fit 🫠 #AIGameJam')}catch(err){}e.target.textContent='Copied!'};
+ hud();
+}
+// ---------- input: drag handles radially ----------
+function handlePos(i){const a=i/N*Math.PI*2-Math.PI/2;return{x:cx()+Math.cos(a)*baseR()*player[i],y:cy()+Math.sin(a)*baseR()*player[i],a}}
+function pointer(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+cv.addEventListener('pointerdown',e=>{audio();if(state!=='play')return;const p=pointer(e);let bd=1e9;drag=-1;
+ for(let i=0;i<N;i++){const h=handlePos(i),d=Math.hypot(p.x-h.x,p.y-h.y);if(d<bd){bd=d;drag=i}}
+ if(bd>Math.max(56,baseR()*.55))drag=-1;else{tone(440+drag*40,.06,'sine',.08);cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{if(drag<0||state!=='play')return;const p=pointer(e),a=drag/N*Math.PI*2-Math.PI/2;
+ const proj=((p.x-cx())*Math.cos(a)+(p.y-cy())*Math.sin(a))/baseR();
+ player[drag]=Math.max(MINR,Math.min(MAXR,proj));hud()});
+addEventListener('pointerup',()=>drag=-1);
+$('start').onclick=()=>{audio();start()};
+// ---------- drawing ----------
+function blobPath(radii,x,y,R,wob){
+ ctx.beginPath();
+ for(let i=0;i<=N;i++){const j=i%N,a=j/N*Math.PI*2-Math.PI/2;
+  const rr=R*radii[j]*(1+Math.sin(time*5+j*1.7)*wob);
+  const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;
+  if(i===0)ctx.moveTo(px,py);else{const pa=(j-.5)/N*Math.PI*2-Math.PI/2,pr=R*((radii[j]+radii[(j+N-1)%N])/2)*1.12;
+   ctx.quadraticCurveTo(x+Math.cos(pa)*pr,y+Math.sin(pa)*pr,px,py)}}
+ ctx.closePath();
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d1633');g.addColorStop(1,'#100b1e');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.save();if(shake>0)ctx.translate((Math.random()-.5)*shake*22,(Math.random()-.5)*shake*22);
+ // floor dots
+ ctx.fillStyle='rgba(255,255,255,.07)';
+ for(let x=20;x<W;x+=44)for(let y=24;y<H;y+=44){ctx.beginPath();ctx.arc(x+((y/44)%2)*22,y,2,0,7);ctx.fill()}
+ const R=baseR(),f=state==='play'?fit():1;
+ // target ghost on blob
+ if(state==='play'){ctx.setLineDash([7,7]);ctx.lineWidth=3;ctx.strokeStyle=f>=.7?'rgba(94,224,138,.95)':'rgba(255,210,63,.9)';
+  blobPath(target.r,cx(),cy(),R,0);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#fff';ctx.font='900 15px system-ui';ctx.textAlign='center';
+  ctx.fillText('MAKE: '+target.name,cx(),cy()-R*1.62);}
+ // wall with cutout
+ if(state==='play'){
+  ctx.fillStyle='#3a2a63';ctx.fillRect(wallX,0,W-wallX+80,H);
+  ctx.fillStyle='#2c2050';for(let y=0;y<H;y+=46)ctx.fillRect(wallX,y,W-wallX+80,4);
+  ctx.globalCompositeOperation='destination-out';blobPath(target.r,wallX+6,cy(),R,0);ctx.fill();
+  ctx.globalCompositeOperation='source-over';
+  ctx.lineWidth=4;ctx.strokeStyle=f>=.7?'#5ee08a':'#ffd23f';blobPath(target.r,wallX+6,cy(),R,0);ctx.stroke();
+ }
+ // blob body
+ const squash=1+Math.sin(time*6)*.02;
+ ctx.save();ctx.translate(cx(),cy());ctx.scale(1,squash);ctx.translate(-cx(),-cy());
+ const bg=ctx.createRadialGradient(cx()-R*.35,cy()-R*.4,R*.15,cx(),cy(),R*1.45);
+ bg.addColorStop(0,'#ff9ecb');bg.addColorStop(.6,'#ff5e9c');bg.addColorStop(1,'#d6336c');
+ blobPath(player,cx(),cy(),R,.012);ctx.fillStyle=bg;ctx.fill();
+ ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.stroke();
+ // face: eyes track fit, mouth by fit
+ const look=Math.max(-1,Math.min(1,(wallX-cx())/W))*7;
+ for(const s of[-1,1]){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx()+s*R*.32+look,cy()-R*.14,R*.17,R*.21,0,0,7);ctx.fill();
+  ctx.fillStyle='#241228';ctx.beginPath();ctx.arc(cx()+s*R*.32+look*1.5,cy()-R*.12,R*.085,0,7);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx()+s*R*.32+look*1.5+3,cy()-R*.17,3,0,7);ctx.fill()}
+ ctx.strokeStyle='#7a1745';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();
+ if(state==='play'&&f<.55)ctx.arc(cx(),cy()+R*.52,R*.22,Math.PI*1.15,Math.PI*1.85);
+ else ctx.arc(cx(),cy()+R*.2,R*.26,Math.PI*.15,Math.PI*.85);
+ ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.35)';
+ for(const s of[-1,1]){ctx.beginPath();ctx.ellipse(cx()+s*R*.55,cy()+R*.14,R*.14,R*.08,0,0,7);ctx.fill()}
+ ctx.restore();
+ // handles
+ if(state==='play')for(let i=0;i<N;i++){const h=handlePos(i);
+  ctx.beginPath();ctx.arc(h.x,h.y,drag===i?17:13,0,7);
+  ctx.fillStyle=drag===i?'#ffd23f':'#fff';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#d6336c';ctx.stroke();
+  ctx.fillStyle='#d6336c';ctx.beginPath();ctx.arc(h.x,h.y,4,0,7);ctx.fill()}
+ // tutorial hint gate 1
+ if(state==='play'&&gate===1){ctx.fillStyle='#ffd23f';ctx.font='900 17px system-ui';ctx.textAlign='center';
+  ctx.fillText('👆 Drag the white handles to match the dashed shape!',W/2,H-26)}
+ // particles & floaters
+ for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
+ ctx.globalAlpha=1;ctx.textAlign='center';
+ for(const fl of floaters){ctx.globalAlpha=Math.min(1,fl.life);ctx.font='900 30px system-ui';ctx.fillStyle=fl.col;ctx.fillText(fl.txt,cx(),fl.y)}
+ ctx.globalAlpha=1;ctx.restore();
+ if(flash>0){ctx.globalAlpha=flash;ctx.fillStyle=flashCol;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
+}
+// ---------- loop ----------
+let last=performance.now();
+function loop(now){
+ requestAnimationFrame(loop);
+ let dt=Math.min(.05,(now-last)/1000);last=now;if(document.hidden)return;time+=dt;
+ if(shake>0)shake-=dt;if(flash>0)flash-=dt*1.6;
+ particles=particles.filter(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;return p.life>0});
+ floaters=floaters.filter(f=>{f.life-=dt;f.y-=42*dt;return f.life>0});
+ if(state==='play'){wallX-=speed*dt;if(wallX<=cx())judge()}
+ draw();
+}
+resize();hud();requestAnimationFrame(loop);
+</script></body></html>
