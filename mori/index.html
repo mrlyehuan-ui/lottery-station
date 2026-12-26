@@ -916,6 +916,35 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
 #inspectVeil.show{display:block}
 .returnTag{display:inline-block;background:#2e5a3a;color:#c8f2d2;border:1.5px solid #7ee08a;
  border-radius:99px;padding:0 7px;margin-left:5px;font-size:11px;font-weight:900;vertical-align:1px}
+
+/* ===== v43 柜台计算器/账本真按钮+标签;货架标签整宽不截断 ===== */
+#counterProps{pointer-events:auto;align-items:flex-end;gap:8px;z-index:23}
+.counterProp{display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:none;
+ padding:2px 3px 0;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+.counterProp .propLabel{font-size:11px;font-weight:900;letter-spacing:2px;color:#ffe9c4;line-height:1.25;
+ background:rgba(18,11,4,.88);border:1px solid rgba(255,210,150,.55);border-radius:99px;padding:0 8px 1px;
+ box-shadow:2px 2px 0 rgba(0,0,0,.45);white-space:nowrap}
+.counterProp:hover .ic{filter:drop-shadow(0 0 9px rgba(255,176,58,.95))}
+.counterProp:hover .propLabel{color:#fff3da;border-color:#ffb03a}
+.counterProp:active{transform:scale(.93)}
+.counterProp:focus-visible{outline:2px solid #ffb03a;outline-offset:2px;border-radius:8px}
+#bookBtn .propLabel{color:#c9f5ef;border-color:rgba(94,224,210,.55)}
+#bookBtn:hover .ic{filter:drop-shadow(0 0 9px rgba(94,224,210,.95))}
+/* 标签独占顶行整宽:4-6字全显不换行;数量徽章挪右下 */
+.shelfCell{container-type:inline-size}
+.shelfCell .cellLabel{left:1px;right:1px;top:2px;text-align:center;white-space:nowrap;overflow:visible;
+ font-size:min(11px,15.5cqw);letter-spacing:0;padding:1px 0;line-height:1.3}
+.shelfCell .cellCount{top:auto;bottom:3px;right:3px;min-width:22px}
+.shelfCell .cellGoods{top:22px;bottom:15px}
+.shelfCell.wantCell:before{bottom:3px;left:3px;transform:none}
+@media(max-width:640px){
+ #counterProps{display:flex;left:2%;top:44.5%}
+ #counterProps .propReg{width:36px;height:36px}
+ #counterProps .propBook{width:29px;height:29px}
+ .counterProp .propLabel{font-size:9px;padding:0 5px 1px;letter-spacing:1px}
+ .shelfCell .cellGoods{top:19px;bottom:14px}
+ .shelfCell .cellCount{font-size:9.5px;min-width:18px;bottom:2px;right:2px}
+}
 </style>
 </head>
 <body>
@@ -1158,7 +1187,7 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
     <div id="vsBadge"></div>
     <div id="drawer"></div>
     <button class="hotspot" id="registerBtn" aria-label="收银机"></button>
-    <div id="counterBar"></div><div id="counterProps" aria-hidden="true"><svg class="ic propReg"><use href="#i-calc"/></svg><svg class="ic propBook"><use href="#i-book"/></svg></div><div id="actor"></div><div id="atkZombie" role="button" aria-label="袭来的丧尸"><svg viewBox="-80 -125 160 140" aria-hidden="true"><ellipse cx="0" cy="7" rx="36" ry="6.5" fill="#000" opacity=".38"/><g stroke="#14100c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <div id="counterBar"></div><div id="counterProps"><button type="button" class="counterProp" id="calcBtn" aria-label="计算器:看余额和保护费" title="计算器:看余额和保护费"><svg class="ic propReg" aria-hidden="true"><use href="#i-calc"/></svg><span class="propLabel">计算器</span></button><button type="button" class="counterProp" id="bookBtn" aria-label="账本:打开经营日志" title="账本:打开经营日志"><svg class="ic propBook" aria-hidden="true"><use href="#i-book"/></svg><span class="propLabel">账本</span></button></div><div id="actor"></div><div id="atkZombie" role="button" aria-label="袭来的丧尸"><svg viewBox="-80 -125 160 140" aria-hidden="true"><ellipse cx="0" cy="7" rx="36" ry="6.5" fill="#000" opacity=".38"/><g stroke="#14100c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
 <g><animateTransform attributeName="transform" type="rotate" values="9 -4 -50;-9 -4 -50;9 -4 -50" dur="0.8s" repeatCount="indefinite"/><path d="M-9-52 L-18-6 L-26-2 L-13 2 L-3-32 L1-52Z" fill="#333945"/></g><g><animateTransform attributeName="transform" type="rotate" values="-9 6 -50;9 6 -50;-9 6 -50" dur="0.8s" repeatCount="indefinite"/><path d="M1-52 L3-30 L5-2 L15 0 L11-50Z" fill="#454c5c"/></g>
 <path d="M-16-6 l-8 4 M4-2 l10 2" stroke="#7d8f5c" stroke-width="5"/>
 <path d="M-20-88 Q2-102 20-90 L24-52 L14-58 L10-46 L2-56 L-4-45 L-12-57 L-20-48Z" fill="#7a2e26"/>
@@ -2357,10 +2386,17 @@ $("shutterBtn").onclick=function(){
  else if(phase==="night"){bangShutter();}
  else{hint(ic("sun")+"还没到关店的时候");shakeStage(false);}
 };
-$("registerBtn").onclick=function(){
- if(busy||!S)return;coinSnd();
- hint(ic("coin")+"钱箱里 ¥"+S.money+(nextRent(S)?" · 保护费¥"+nextRent(S).amount+(nextRent(S).inDays===0?"今晚收":"，"+nextRent(S).inDays+"天后收"):" · 保护费已清"));
-};
+function showMoney(){
+ if(!S){hint(ic("coin")+"还没开张,拉开卷帘门再算账");return;}
+ coinSnd();
+ var r=nextRent(S);
+ hint(ic("coin")+"余额 ¥"+S.money+(S.debt>0?" · 欠保护费¥"+S.debt:"")
+  +(r?" · 保护费¥"+r.amount+(r.inDays===0?"今晚收":"，"+r.inDays+"天后收"):" · 保护费已清"));
+}
+$("registerBtn").onclick=function(){showMoney();};
+$("calcBtn").addEventListener("click",function(e){e.stopPropagation();showMoney();});
+$("bookBtn").addEventListener("click",function(e){e.stopPropagation();
+ $("logPanel").classList.add("show");renderLog();});
 
 /* ---- 流程 ---- */
 function startScreen(){
