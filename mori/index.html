@@ -1105,6 +1105,149 @@ html.needRotate.rotateDismissed #rotateTip{display:none!important}
  #pullHandle{font-size:13px;letter-spacing:2px;gap:4px}
  #pullHandle .bar{width:90px;height:11px}
 }
+
+/* ===== v48 整体等比缩放:固定设计画布 + transform scale,横竖双布局 ===== */
+html,body{height:100dvh;overflow:hidden;background:#0a0f11}
+#rotateTip{display:none!important}
+#app{position:fixed;left:50%;top:50%;width:1440px;height:600px;max-width:none;margin:0;padding:0;
+ transform:translate(-50%,-50%) scale(var(--fit,.5));transform-origin:center center}
+body.fitPortrait #app{width:760px;height:1180px}
+#stage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;margin:0}
+/* HUD 画布内浮层,随画布缩放 */
+#hud{position:absolute;left:10px;top:10px;z-index:95;width:700px;padding:7px 10px 5px;
+ background:rgba(20,32,33,.93);border:2px solid #3d5a5e;border-radius:8px;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+#hud .hudrow{max-width:none;gap:7px}
+.pill{padding:4px 2px 5px}
+.pill .plabel{font-size:15px;letter-spacing:2px}
+.pill .plabel .ic{width:18px;height:18px}
+.pill b{display:block;font-size:23px;margin:0}
+#daybar{margin:5px 2px 2px;font-size:15px;gap:8px}
+#daybar .hudlab .ic{width:18px;height:18px}
+.dot{width:30px;height:8px}
+#renttxt .ic,#storycnt .ic{width:18px;height:18px}
+#factionBar{margin:0 2px 3px;font-size:14px;gap:14px}
+#phaseTag{left:724px;top:14px;bottom:auto;font-size:15px;padding:7px 16px}
+#phaseTag .ic{width:18px;height:18px}
+/* 右上三钮:画布内,统一大尺寸 */
+#logBtn,#helpBtn,#bgmBtn{top:10px;min-height:52px;padding:10px 16px;font-size:16px;border-radius:6px}
+#bgmBtn{right:12px}
+#helpBtn{right:158px}
+#logBtn{right:292px}
+#bgmBtn .note .ic{width:19px;height:19px}
+/* 提示/播报:画布内底部药丸 */
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:94;min-height:0;
+ max-width:1060px;width:max-content;padding:8px 24px;font-size:17px;pointer-events:none;text-align:center;
+ background:rgba(10,14,16,.88);border:1.5px solid rgba(255,196,120,.45);border-radius:99px}
+#hint:empty{display:none}
+#ticker{position:absolute;left:14px;transform:none;bottom:60px;z-index:94;min-height:0;
+ max-width:620px;padding:5px 16px;font-size:14.5px;pointer-events:none;text-align:left;
+ background:rgba(10,14,16,.8);border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ticker:empty{display:none}
+.foot{position:absolute;right:12px;bottom:6px;z-index:93;margin:0;font-size:12px;color:#9a8563;letter-spacing:1px;pointer-events:none}
+/* 面板随画布 */
+#endPanel{position:absolute;inset:0;z-index:130;overflow-y:auto;margin:0;padding:26px 20px;
+ background:rgba(10,14,16,.97)}
+#endPanel .card{max-width:840px;margin:12px auto}
+#logPanel,#helpPanel{left:5%;right:5%;top:6%;bottom:7%}
+#logList{font-size:16px}
+#helpList{font-size:16px}
+#logPanel .logHead,#helpPanel .logHead{font-size:17px}
+#logPanel .logHead button,#helpPanel .logHead button{min-height:46px;padding:8px 20px;font-size:15px}
+#inspectPanel{width:400px;max-width:88%}
+#inspectPanel .inImg{width:150px;height:150px}
+#inspectPanel .inName{font-size:22px}
+#inspectPanel .inDesc{font-size:16px}
+#inspectPanel .inClose{min-height:50px;padding:10px 30px;font-size:16px}
+/* 交易面板/右侧选项/晨报 */
+#orbs{width:196px;top:76px;right:12px;bottom:auto;max-height:calc(100% - 150px)}
+.orb{min-height:72px;padding:8px 4px}
+.orb .lb{font-size:16px}
+.orb .sub{font-size:13px}
+.orb img.ic{width:38px;height:38px}
+.orb .price{font-size:14px}
+#bulletin{top:76px;right:222px;width:372px;max-width:40%;max-height:calc(100% - 160px);overflow-y:auto;font-size:15px;padding:12px 14px}
+#tradeMenu{width:368px;max-width:calc(100% - 20px)}
+#tradeMenu .tmHead{font-size:16px}
+#tradeMenu .tmBtn{min-height:64px;padding:9px 11px}
+#tradeMenu .tmBtn .lb{font-size:15.5px}
+#tradeMenu .tmBtn .sub{font-size:12.5px}
+#tradeMenu .tmClose{width:44px;height:44px;font-size:18px}
+/* 场景文字放大到画布比例 */
+#speech{top:126px;width:32%}
+#speech .who{font-size:14px}
+#speech .line{font-size:18px}
+#wantBubble{font-size:19px;padding:9px 16px 9px 12px}
+#wantBubble img.ic{width:42px;height:42px}
+#atkBar{font-size:18px;padding:8px 20px;top:76px}
+.shelfCell .cellLabel{font-size:min(14px,15.5cqw)}
+.shelfCell .cellCount{font-size:13px;min-width:27px}
+.shelfCell .cellGoods img{width:38px;height:38px;margin:0 -6px}
+.shelfCell.wantCell:before{font-size:12px;padding:1px 8px}
+#realShelf{top:63.5%;height:30.5%}
+#shelfBtn{top:63.5%;height:30.5%}
+#counterGun{width:15%}
+.counterProp .propLabel{font-size:13px}
+#startShutter h1{font-size:46px}
+#startShutter .tagline{font-size:17px}
+#startShutter .howIcons{font-size:14px}
+#startShutter .howIcons .ic{width:30px;height:30px}
+#pullHandle{font-size:18px;min-height:56px}
+.toast{font-size:16px;bottom:64px}
+/* ===== 竖屏布局:760x1180 画布重排,竖着也能玩 ===== */
+body.fitPortrait #hud{left:8px;right:8px;width:auto;top:8px}
+body.fitPortrait .pill .plabel{font-size:16px}
+body.fitPortrait .pill b{font-size:25px}
+body.fitPortrait #daybar{font-size:15.5px;flex-wrap:wrap}
+body.fitPortrait #factionBar{font-size:14.5px}
+body.fitPortrait #phaseTag{left:12px;top:150px}
+body.fitPortrait #logBtn,body.fitPortrait #helpBtn,body.fitPortrait #bgmBtn{top:146px;min-height:56px;font-size:17px;padding:11px 17px}
+body.fitPortrait #bgmBtn{right:10px}
+body.fitPortrait #helpBtn{right:162px}
+body.fitPortrait #logBtn{right:304px}
+body.fitPortrait #room .wallL,body.fitPortrait #room .wallR{width:22%}
+body.fitPortrait #wallSign{left:4%;width:92%;top:12%;font-size:14px;padding:8px 4px}
+body.fitPortrait #wallCrate{left:6%;width:88%;font-size:13.5px}
+body.fitPortrait #wallCrate .wcNum{font-size:22px}
+body.fitPortrait #room .wallR:after{right:5%;width:90%;top:12%;font-size:14px;padding:10px 4px}
+body.fitPortrait #doorway{left:22%;width:56%;top:17%;height:38%}
+body.fitPortrait #shutterBtn{left:22%;width:56%;top:17%;height:38%}
+body.fitPortrait #actor{width:37%;height:33%;bottom:43.5%}
+body.fitPortrait #speech{top:212px;width:74%}
+body.fitPortrait #speech .line{font-size:19px}
+body.fitPortrait #wantBubble{left:60%;top:31%;font-size:20px}
+body.fitPortrait #atkBar{top:212px;font-size:18px;max-width:94%;text-align:center}
+body.fitPortrait #atkZombie{width:34%}
+body.fitPortrait #counterProps{display:flex;left:2%;top:46%}
+body.fitPortrait #counterProps .propReg{width:48px;height:48px}
+body.fitPortrait #counterProps .propBook{width:38px;height:38px}
+body.fitPortrait #registerBtn{left:1.5%;top:45%;width:15%;height:8%}
+body.fitPortrait #counterGun{left:60%;top:48.5%;width:30%}
+body.fitPortrait #realShelf{left:2.5%;width:95%;top:62.5%;height:25%}
+body.fitPortrait #shelfBtn{left:2.5%;width:95%;top:62.5%;height:25%}
+body.fitPortrait .shelfCell .cellLabel{font-size:min(15px,17cqw)}
+body.fitPortrait .shelfCell .cellGoods img{width:40px;height:40px;margin:0 -7px}
+body.fitPortrait #orbs{width:208px;top:292px;right:10px;max-height:calc(100% - 430px)}
+body.fitPortrait .orb{min-height:78px}
+body.fitPortrait .orb .lb{font-size:17px}
+body.fitPortrait #bulletin{left:12px;right:232px;width:auto;max-width:none;top:292px;font-size:15.5px;max-height:46%}
+body.fitPortrait #tradeMenu{width:420px}
+body.fitPortrait #hint{bottom:16px;max-width:94%;width:auto;white-space:normal;font-size:17.5px;line-height:1.45}
+body.fitPortrait #ticker{left:50%;transform:translateX(-50%);bottom:96px;max-width:94%;text-align:center;font-size:15px}
+body.fitPortrait .foot{bottom:2px;right:10px;font-size:11px}
+body.fitPortrait #logPanel,body.fitPortrait #helpPanel{left:3%;right:3%;top:4%;bottom:4%}
+body.fitPortrait #inspectPanel{width:460px}
+body.fitPortrait #startShutter h1{font-size:44px;letter-spacing:5px}
+body.fitPortrait #startShutter .signBoard{padding:20px 26px 16px}
+
+/* v48b 墙面牌/箱/海报下移,避开HUD与右上三钮 */
+body.fitLandscape #wallSign{top:40%}
+body.fitLandscape #wallCrate{top:68%}
+body.fitLandscape #room .wallR:after{top:34%}
+body.fitLandscape #room .wallR:before{top:62%}
+body.fitPortrait #wallSign{top:36%}
+body.fitPortrait #wallCrate{top:62%}
+body.fitPortrait #room .wallR:after{top:34%}
+body.fitPortrait #room .wallR:before{top:60%}
 </style>
 </head>
 <body>
@@ -1149,7 +1292,7 @@ html.needRotate.rotateDismissed #rotateTip{display:none!important}
 <symbol id="i-pad" viewBox="0 0 24 24"><path d="M9.5 3.8a2.5 2.5 0 0 1 5 0c.4 2.6 3.4 3.4 5 4.7-1.8 1-2.4 2-2.6 3.5.2 1.5.8 2.5 2.6 3.5-1.6 1.3-4.6 2.1-5 4.7a2.5 2.5 0 0 1-5 0c-.4-2.6-3.4-3.4-5-4.7 1.8-1 2.4-2 2.6-3.5C6.9 10.5 6.3 9.5 4.5 8.5c1.6-1.3 4.6-2.1 5-4.7z"/><ellipse cx="12" cy="12" rx="2.2" ry="4.6"/></symbol>
 </g></defs></svg>
 
-<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v47</div></div><script>
+<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v48</div></div><script>
 (function(){function chk(){var w=window.innerWidth,h=window.innerHeight;
  var coarse=false;try{coarse=window.matchMedia("(pointer:coarse)").matches||("ontouchstart" in window);}catch(e){}
  var need=coarse&&h>w&&w<=1024;
@@ -1157,6 +1300,20 @@ html.needRotate.rotateDismissed #rotateTip{display:none!important}
  chk();addEventListener("resize",chk);addEventListener("orientationchange",function(){setTimeout(chk,60);setTimeout(chk,350);});
  if(window.visualViewport)visualViewport.addEventListener("resize",chk);
  setTimeout(chk,300);setTimeout(chk,1200);})();
+</script><script>
+(function(){function fit(){var w=window.innerWidth,h=window.innerHeight;
+ var portrait=h>w;
+ document.body.classList.toggle("fitPortrait",portrait);
+ document.body.classList.toggle("fitLandscape",!portrait);
+ document.documentElement.classList.remove("needRotate");
+ var W=portrait?760:1440,H=portrait?1180:600;
+ var sc=Math.min(w/W,h/H);
+ window.__fitScale=sc;
+ document.documentElement.style.setProperty("--fit",sc);}
+ fit();addEventListener("resize",fit);
+ addEventListener("orientationchange",function(){setTimeout(fit,60);setTimeout(fit,350);});
+ if(window.visualViewport)visualViewport.addEventListener("resize",fit);
+ setTimeout(fit,300);setTimeout(fit,1200);})();
 </script><div id="app">
   <div id="hud">
     <div class="hudrow">
@@ -1429,7 +1586,7 @@ html.needRotate.rotateDismissed #rotateTip{display:none!important}
   <div id="hint"></div>
   <div id="ticker"></div>
   <div id="endPanel"></div>
-  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富</p>
+  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v48</p>
 </div>
 <div id="floats"></div>
 <div class="toast" id="toast"></div>
@@ -2525,11 +2682,12 @@ function openTradeMenu(cell){
  tradeMenuEl.classList.add("show");
  /* 贴着格子上方弹出，越界自动夹回/翻到下方 */
  var sr=rectOf(stage),cr=cell?rectOf(cell):sr,mw=tradeMenuEl.offsetWidth,mh=tradeMenuEl.offsetHeight;
- var left=(cr.left-sr.left)+cr.width/2-mw/2;
- left=Math.max(8,Math.min(left,sr.width-mw-8));
- var top=(cr.top-sr.top)-mh-10;
- if(top<8)top=(cr.bottom-sr.top)+10;
- top=Math.max(8,Math.min(top,sr.height-mh-8));
+ var fs=window.__fitScale||1,SW=stage.clientWidth,SH=stage.clientHeight;
+ var left=((cr.left-sr.left)+cr.width/2)/fs-mw/2;
+ left=Math.max(8,Math.min(left,SW-mw-8));
+ var top=((cr.top-sr.top)/fs)-mh-10;
+ if(top<8)top=((cr.bottom-sr.top)/fs)+10;
+ top=Math.max(8,Math.min(top,SH-mh-8));
  tradeMenuEl.style.left=left+"px";tradeMenuEl.style.top=top+"px";
  beep(740,.06);
 }
@@ -2931,10 +3089,12 @@ function shootZombie(){
  var gr=rectOf(gun),zr=rectOf(z);
  var mx=gr.left+gr.width*0.08,my=gr.top+gr.height*0.25; /* 瞄准时枪口朝左上（窗口方向） */
  var tx=zr.left+zr.width*0.5,ty=zr.top+zr.height*0.32;
- var mz=$("muzzle");mz.style.display="block";mz.style.left=mx+"px";mz.style.top=my+"px";
+ var sr2=rectOf(stage),fs2=window.__fitScale||1;
+ var cmx=(mx-sr2.left)/fs2,cmy=(my-sr2.top)/fs2;
+ var mz=$("muzzle");mz.style.display="block";mz.style.left=cmx+"px";mz.style.top=cmy+"px";
  var tr=$("tracer"),dx=tx-mx,dy=ty-my;
- tr.style.display="block";tr.style.left=mx+"px";tr.style.top=my+"px";
- tr.style.width=Math.sqrt(dx*dx+dy*dy)+"px";tr.style.transform="rotate("+Math.atan2(dy,dx)+"rad)";
+ tr.style.display="block";tr.style.left=cmx+"px";tr.style.top=cmy+"px";
+ tr.style.width=(Math.sqrt(dx*dx+dy*dy)/fs2)+"px";tr.style.transform="rotate("+Math.atan2(dy,dx)+"rad)";
  setTimeout(function(){mz.style.display="none";tr.style.display="none";},110);
  z.classList.add("hit");setTimeout(function(){z.classList.remove("hit");},150);
  floatText(atk.hp>0?"命中！还需 "+atk.hp+" 枪":"击退了！","#ffd34d",{x:tx,y:ty});
@@ -3303,10 +3463,12 @@ function shootNightZombie(){
  var gr=rectOf(gun),zr=rectOf(z);
  var mx=gr.left+gr.width*0.08,my=gr.top+gr.height*0.25;
  var tx=zr.left+zr.width*0.5,ty=zr.top+zr.height*0.32;
- var mz=$("muzzle");mz.style.display="block";mz.style.left=mx+"px";mz.style.top=my+"px";
+ var sr2=rectOf(stage),fs2=window.__fitScale||1;
+ var cmx=(mx-sr2.left)/fs2,cmy=(my-sr2.top)/fs2;
+ var mz=$("muzzle");mz.style.display="block";mz.style.left=cmx+"px";mz.style.top=cmy+"px";
  var tr=$("tracer"),dx=tx-mx,dy=ty-my;
- tr.style.display="block";tr.style.left=mx+"px";tr.style.top=my+"px";
- tr.style.width=Math.sqrt(dx*dx+dy*dy)+"px";tr.style.transform="rotate("+Math.atan2(dy,dx)+"rad)";
+ tr.style.display="block";tr.style.left=cmx+"px";tr.style.top=cmy+"px";
+ tr.style.width=(Math.sqrt(dx*dx+dy*dy)/fs2)+"px";tr.style.transform="rotate("+Math.atan2(dy,dx)+"rad)";
  setTimeout(function(){mz.style.display="none";tr.style.display="none";},110);
  z.classList.add("hit");setTimeout(function(){z.classList.remove("hit");},150);
  floatText("打倒 "+nightAtk.kills+"/3！","#ffd34d",{x:tx,y:ty});
@@ -3444,6 +3606,10 @@ startScreen();
 window.__mori={getState:function(){return S;},getPhase:function(){return phase;},isBusy:function(){return busy;}};
 }
 
+</script>
+<script>
+(function(){var v=document.getElementById("tutVeil");
+ if(v&&v.parentNode!==document.body)document.body.appendChild(v);})();
 </script>
 </body>
 </html>
