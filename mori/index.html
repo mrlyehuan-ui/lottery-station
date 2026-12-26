@@ -970,6 +970,33 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
 #helpList b{color:#ffe3ae}
 @media(max-width:640px){#logBtn{right:176px}#helpBtn{right:104px;font-size:11px;padding:4px 7px}
  #helpList{font-size:12.5px;padding:8px 12px}}
+
+/* ===== v45 分步高亮圈选教程 ===== */
+#tutVeil{position:fixed;inset:0;z-index:199;display:none;cursor:pointer}
+#tutVeil.show{display:block}
+#tutRing{position:fixed;z-index:200;pointer-events:none;border:3px solid #ffb03a;border-radius:14px;
+ box-shadow:0 0 0 9999px rgba(5,8,8,.74),0 0 22px rgba(255,176,58,.85),inset 0 0 14px rgba(255,176,58,.35);
+ transition:left .38s cubic-bezier(.3,.7,.3,1),top .38s cubic-bezier(.3,.7,.3,1),width .38s,height .38s;
+ animation:tutPulse 1.15s ease-in-out infinite}
+@keyframes tutPulse{0%,100%{border-color:#ffb03a}50%{border-color:#ffe3ae}}
+#tutCard{position:fixed;z-index:201;width:min(348px,88vw);background:rgba(18,28,30,.97);
+ border:3px solid #ffb03a;border-radius:10px;box-shadow:0 16px 44px rgba(0,0,0,.75);
+ color:#f5e9d6;padding:13px 15px 11px;transition:left .38s cubic-bezier(.3,.7,.3,1),top .38s cubic-bezier(.3,.7,.3,1)}
+#tutCard h3{margin:0 0 5px;font-size:16px;letter-spacing:1.5px;color:#ffb03a}
+#tutCard p{margin:0;font-size:13.5px;line-height:1.65}
+#tutCard p b{color:#ffe3ae}
+#tutFoot{display:flex;align-items:center;gap:8px;margin-top:11px}
+#tutDots{flex:1;display:flex;gap:5px;flex-wrap:wrap}
+#tutDots i{width:8px;height:8px;border-radius:50%;background:#3d5a5e;display:block}
+#tutDots i.on{background:#ffb03a;box-shadow:0 0 7px rgba(255,176,58,.9)}
+#tutFoot button{background:#54291f;color:#ffd9a0;border:2px solid #120b04;border-radius:5px;
+ font-weight:900;font-size:13px;padding:6px 13px;cursor:pointer;letter-spacing:1px}
+#tutFoot button:hover{border-color:#ffb03a;color:#ffe3ae}
+#tutFoot button:active{transform:scale(.95)}
+#tutFoot #tutNext{background:#8a4d12;color:#fff2d8}
+#tutFoot button:disabled{opacity:.38;cursor:default}
+#tutStepNo{font-size:11px;color:#9db8ba;letter-spacing:1px;margin-bottom:2px;font-weight:900}
+@media(max-width:640px){#tutCard p{font-size:12.5px}#tutCard h3{font-size:15px}}
 </style>
 </head>
 <body>
@@ -1204,7 +1231,7 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
     <div id="logPanel" role="dialog" aria-label="经营日志"><div class="logHead"><span>经营日志 · 卖了什么 / 发生了什么</span><button id="logClose" type="button">关闭</button></div><div id="logList"></div></div>
     <div id="inspectVeil"></div>
     <div id="inspectPanel" role="dialog" aria-label="物品端详"></div>
-    <button id="helpBtn" type="button" aria-label="操作说明" title="操作说明">? 说明</button><div id="helpPanel" role="dialog" aria-label="操作说明"><div class="logHead"><span>操作说明 · 怎么开这家店</span><button id="helpClose" type="button">关闭</button></div><div id="helpList"><h3>一、点货交易(主要玩法)</h3><p>客人站在卷帘门外,头顶气泡写着想要什么。<b>轻点货架上发光的那格货</b>(或点气泡),弹出菜单选:<b>平价 / 抬价 / 狠抬 / 八折 / 易物 / 免费 / 赶走</b>。抬价可能谈崩,客人耐心耗完就走;缺货时只能赶走。客人带东西来换时,先点<b>鉴定</b>验真假,再决定收不收。</p><h3>二、拖拽递货</h3><p>也可以<b>按住货架格子把货拖到客人身上</b>松手,按平价成交;拖错货会弹回来。谈好价之后拖货,按谈好的价成交。</p><h3>三、长按端详</h3><p><b>长按任意货架格子</b>(电脑上也可右键)放大看这件货:售价、库存、今日是否缺货,还有一段末日小故事。点空白处或「放回去」关闭。</p><h3>四、丧尸袭击:拿枪射击</h3><p>营业时丧尸可能沿街走来,客人会抱头蹲下让开。<b>先点柜台上的手枪拿起瞄准</b>(点枪不会自动开火),<b>再点丧尸开枪</b>,每枪耗 1 发子弹,打中 3 枪击退。没子弹只有咔哒声,丧尸挨近客人就会把他吓跑,这单就黄了——平时记得留子弹。</p><h3>五、守夜</h3><p>天黑关店后选一种守法:加固卷帘、陷阱、<b>开门手枪防御</b>(拉开卷帘门,拿枪点丧尸打,一只一枪)、引开、熬夜、地窖。选完还要<b>连点卷帘门</b>顶住冲击,点得越快防御越高。第 3 天和第 6 天夜里要交保护费,提前留钱。</p><h3>六、日志和计算器</h3><p>右上角<b>「日志」</b>看卖了什么、发生过什么;柜台上的<b>账本</b>也能打开日志。柜台上的<b>计算器</b>点一下看余额、欠费和保护费还差几天收。右上角 <b>BGM</b> 是背景音乐开关。</p><h3>目标</h3><p>撑过 6 天。钱攒够能买下小卖部;口碑、良心、防御、派系关系都会影响结局。晨报先看:今日缺货的货卖得贵,补货优先补它。</p></div></div><button id="bgmBtn" type="button" aria-pressed="true" aria-label="背景音乐开关" title="背景音乐开关"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><span id="bgmLabel">BGM 开</span></button>
+    <button id="helpBtn" type="button" aria-label="操作说明" title="操作说明">? 说明</button><div id="tutVeil" role="dialog" aria-label="玩法教程"><div id="tutRing"></div><div id="tutCard"><div id="tutStepNo"></div><h3 id="tutTitle"></h3><p id="tutText"></p><div id="tutFoot"><div id="tutDots"></div><button id="tutSkip" type="button">跳过</button><button id="tutPrev" type="button">上一步</button><button id="tutNext" type="button">下一步</button></div></div></div><div id="helpPanel" role="dialog" aria-label="操作说明"><div class="logHead"><span>操作说明 · 怎么开这家店</span><button id="helpClose" type="button">关闭</button></div><div id="helpList"><h3>一、点货交易(主要玩法)</h3><p>客人站在卷帘门外,头顶气泡写着想要什么。<b>轻点货架上发光的那格货</b>(或点气泡),弹出菜单选:<b>平价 / 抬价 / 狠抬 / 八折 / 易物 / 免费 / 赶走</b>。抬价可能谈崩,客人耐心耗完就走;缺货时只能赶走。客人带东西来换时,先点<b>鉴定</b>验真假,再决定收不收。</p><h3>二、拖拽递货</h3><p>也可以<b>按住货架格子把货拖到客人身上</b>松手,按平价成交;拖错货会弹回来。谈好价之后拖货,按谈好的价成交。</p><h3>三、长按端详</h3><p><b>长按任意货架格子</b>(电脑上也可右键)放大看这件货:售价、库存、今日是否缺货,还有一段末日小故事。点空白处或「放回去」关闭。</p><h3>四、丧尸袭击:拿枪射击</h3><p>营业时丧尸可能沿街走来,客人会抱头蹲下让开。<b>先点柜台上的手枪拿起瞄准</b>(点枪不会自动开火),<b>再点丧尸开枪</b>,每枪耗 1 发子弹,打中 3 枪击退。没子弹只有咔哒声,丧尸挨近客人就会把他吓跑,这单就黄了——平时记得留子弹。</p><h3>五、守夜</h3><p>天黑关店后选一种守法:加固卷帘、陷阱、<b>开门手枪防御</b>(拉开卷帘门,拿枪点丧尸打,一只一枪)、引开、熬夜、地窖。选完还要<b>连点卷帘门</b>顶住冲击,点得越快防御越高。第 3 天和第 6 天夜里要交保护费,提前留钱。</p><h3>六、日志和计算器</h3><p>右上角<b>「日志」</b>看卖了什么、发生过什么;柜台上的<b>账本</b>也能打开日志。柜台上的<b>计算器</b>点一下看余额、欠费和保护费还差几天收。右上角 <b>BGM</b> 是背景音乐开关。</p><h3>目标</h3><p>撑过 6 天。钱攒够能买下小卖部;口碑、良心、防御、派系关系都会影响结局。晨报先看:今日缺货的货卖得贵,补货优先补它。</p></div></div><button id="bgmBtn" type="button" aria-pressed="true" aria-label="背景音乐开关" title="背景音乐开关"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><span id="bgmLabel">BGM 开</span></button>
     <div id="bulletin"></div>
     <div id="realShelf" aria-label="实体货架"></div>
     <button class="hotspot" id="shelfBtn" aria-label="货架"><span class="tag">选进货方式</span></button>
@@ -1980,7 +2007,92 @@ function renderLog(){
 }
 $("logBtn").addEventListener("click",function(e){e.stopPropagation();$("logPanel").classList.add("show");renderLog();});
 $("logClose").addEventListener("click",function(e){e.stopPropagation();$("logPanel").classList.remove("show");});
-$("helpBtn").addEventListener("click",function(e){e.stopPropagation();$("helpPanel").classList.add("show");});
+/* helpBtn 改为打开分步教程(见 v45) */
+/* ===== v45 分步高亮圈选教程 ===== */
+(function(){
+var STEPS=[
+ {sel:["#hud"],t:"状态栏:先看钱和命",
+  x:"最上面一排是你的家底:<b>钱</b>卖货赚、补货和交保护费花;<b>口碑</b>决定客人愿不愿意来;<b>良心</b>太低会遭报应;<b>防御</b>是卷帘门能扛多少冲击。撑过 <b>6 天</b>就是赢,钱攒够还能买下这家店。"},
+ {sel:["#wantBubble","#doorway"],t:"客人站在卷帘门外",
+  x:"客人从卷帘门窗口探头进来,头顶<b>气泡写着他想要什么</b>。看清他要的货,再去货架上找。带东西来换的客人,要先<b>鉴定</b>验真假再收。"},
+ {sel:["#realShelf"],t:"货架:点货就能交易",
+  x:"<b>轻点发光的那格货</b>弹出菜单:平价 / 抬价 / 狠抬 / 八折 / 易物 / 免费 / 赶走。抬价可能谈崩,耐心耗完客人就走。也可以<b>按住货拖到客人身上</b>平价成交;<b>长按格子</b>能放大端详这件货。"},
+ {sel:["#counterGun"],t:"柜台手枪:丧尸来了靠它",
+  x:"营业时丧尸可能沿街走来,客人会抱头蹲下让开。<b>先点手枪拿起瞄准</b>(点枪不会自动开火),<b>再点丧尸开枪</b>,每枪 1 发子弹,3 枪击退。没子弹只有咔哒声——平时记得留子弹。"},
+ {sel:["#wallSign","#wallCrate"],t:"末日历和弹药箱",
+  x:"左墙牌子写着<b>第几天、保护费多少、几天后收</b>(第 3 天和第 6 天夜里收,提前留钱)。下面<b>弹药箱</b>显示子弹还剩几发,变红就是快没了。"},
+ {sel:["#counterProps"],t:"计算器和账本",
+  x:"柜台左端两个小东西都能点:<b>计算器</b>看余额、欠费和保护费倒计时;<b>账本</b>打开经营日志,卖了什么、发生过什么都在里面。"},
+ {sel:["#logBtn","#helpBtn","#bgmBtn"],t:"右上角三个按钮",
+  x:"<b>日志</b>看经营记录;<b>? 说明</b>就是这个教程,随时能再看;<b>BGM</b> 是背景音乐开关,夜里和袭击时音乐会变紧张。"},
+ {sel:["#shutterBtn","#doorway"],t:"天黑关店:守夜",
+  x:"天黑后选一种守法:加固卷帘、陷阱、<b>开门手枪防御</b>(拉开卷帘门拿枪打丧尸)、引开、熬夜、地窖。选完还要<b>连点卷帘门</b>顶住冲击,点得越快防御越高。"},
+ {sel:["#realShelf"],t:"开张前先看晨报",
+  x:"每天开张前有<b>晨报</b>:今日缺货的货卖得贵、客人更想要,<b>补货优先补它</b>。就这些——拉开卷帘门,开店吧!"}
+];
+var idx=0,veil=$("tutVeil"),ring=$("tutRing"),card=$("tutCard");
+var dots=$("tutDots");
+STEPS.forEach(function(){dots.appendChild(document.createElement("i"));});
+function rectOf(sel){
+ var r=null;
+ for(var i=0;i<sel.length;i++){
+  var el=document.querySelector(sel[i]);if(!el)continue;
+  var b=el.getBoundingClientRect();
+  if(b.width<4||b.height<4)continue;
+  var cs=getComputedStyle(el);
+  if(cs.display==="none"||cs.visibility==="hidden")continue;
+  if(!r)r={l:b.left,t:b.top,r:b.right,b:b.bottom};
+  else{r.l=Math.min(r.l,b.left);r.t=Math.min(r.t,b.top);
+       r.r=Math.max(r.r,b.right);r.b=Math.max(r.b,b.bottom);}
+ }
+ if(!r){var st=$("stage").getBoundingClientRect();
+  r={l:st.left+st.width*.2,t:st.top+st.height*.2,r:st.left+st.width*.8,b:st.top+st.height*.6};}
+ return r;
+}
+function place(){
+ var pad=7,r=rectOf(STEPS[idx].sel);
+ var L=Math.max(4,r.l-pad),T=Math.max(4,r.t-pad);
+ var W=Math.min(innerWidth-8,r.r-r.l+pad*2),H=Math.min(innerHeight-8,r.b-r.t+pad*2);
+ ring.style.left=L+"px";ring.style.top=T+"px";
+ ring.style.width=W+"px";ring.style.height=H+"px";
+ var cw=card.offsetWidth,ch=card.offsetHeight;
+ var cx=Math.min(Math.max(8,L+W/2-cw/2),innerWidth-cw-8);
+ var cy=T+H+14;
+ if(cy+ch>innerHeight-8)cy=T-ch-14;
+ if(cy<8)cy=Math.max(8,innerHeight-ch-8);
+ card.style.left=cx+"px";card.style.top=cy+"px";
+}
+function show(i){
+ idx=Math.max(0,Math.min(STEPS.length-1,i));
+ $("tutStepNo").textContent="玩法教程 "+(idx+1)+" / "+STEPS.length;
+ $("tutTitle").textContent=STEPS[idx].t;
+ $("tutText").innerHTML=STEPS[idx].x;
+ var ds=dots.children;
+ for(var k=0;k<ds.length;k++)ds[k].className=(k===idx?"on":"");
+ $("tutPrev").disabled=(idx===0);
+ $("tutNext").textContent=(idx===STEPS.length-1?"开始营业":"下一步");
+ place();
+}
+function open(){window.__tutOpen=true;veil.classList.add("show");show(0);
+ requestAnimationFrame(place);}
+function close(){window.__tutOpen=false;veil.classList.remove("show");}
+$("helpBtn").addEventListener("click",function(e){e.stopPropagation();open();});
+$("tutNext").addEventListener("click",function(e){e.stopPropagation();
+ if(idx>=STEPS.length-1)close();else show(idx+1);});
+$("tutPrev").addEventListener("click",function(e){e.stopPropagation();show(idx-1);});
+$("tutSkip").addEventListener("click",function(e){e.stopPropagation();close();});
+card.addEventListener("click",function(e){e.stopPropagation();});
+veil.addEventListener("click",function(){if(idx>=STEPS.length-1)close();else show(idx+1);});
+document.addEventListener("keydown",function(e){
+ if(!window.__tutOpen)return;
+ if(e.key==="Escape")close();
+ else if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();
+  if(idx>=STEPS.length-1)close();else show(idx+1);}
+ else if(e.key==="ArrowLeft")show(idx-1);
+});
+addEventListener("resize",function(){if(window.__tutOpen)place();});
+addEventListener("scroll",function(){if(window.__tutOpen)place();},true);
+})();
 $("helpClose").addEventListener("click",function(e){e.stopPropagation();$("helpPanel").classList.remove("show");});
 /* v39 防卡死看门狗:busy超14秒无袭击进行中则自动恢复当前阶段 */
 var _busySince=0;
@@ -2649,7 +2761,7 @@ function startZombieAttack(){
 }
 function atkTick(){
  if(!atk)return;
- var now=Date.now();atk.left-=(now-atk.last);atk.last=now;
+ var now=Date.now();if(window.__tutOpen){atk.last=now;return;}atk.left-=(now-atk.last);atk.last=now;
  var p=Math.max(0,Math.min(1,1-atk.left/atk.total));
  var z=$("atkZombie");
  /* v33 沿路面走来: 脚底锚定路面透视线(远 stage高46.2% -> 近54.8%柜台前),
