@@ -1109,7 +1109,7 @@ html.needRotate.rotateDismissed #rotateTip{display:none!important}
 /* ===== v48 整体等比缩放:固定设计画布 + transform scale,横竖双布局 ===== */
 html,body{height:100dvh;overflow:hidden;background:#0a0f11}
 #rotateTip{display:none!important}
-#app{position:fixed;left:50%;top:50%;width:1440px;height:600px;max-width:none;margin:0;padding:0;
+#app{position:fixed;left:50%;top:50%;width:1440px;height:810px;max-width:none;margin:0;padding:0;
  transform:translate(-50%,-50%) scale(var(--fit,.5));transform-origin:center center}
 body.fitPortrait #app{width:760px;height:1180px}
 #stage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;margin:0}
@@ -1254,6 +1254,17 @@ body.fitPortrait #room .wallR:before{top:60%}
 #atkZombie{z-index:45!important}
 #counterGun{z-index:46!important}
 #counterGun.aiming{z-index:47!important}
+
+/* v51 桌面16:9画布 + 夜晚守夜选项全显 */
+#orbs{max-height:calc(100% - 120px)}
+#stage.night #orbs{z-index:92}
+#stage.night #vsBadge{z-index:92;top:150px;font-size:19px;padding:9px 20px}
+body.fitLandscape #speech{top:168px}
+body.fitLandscape #atkBar{top:132px}
+body.fitLandscape #bulletin{top:84px}
+body.fitLandscape #orbs{top:84px}
+.orb{min-height:64px}
+.orb img.ic{width:32px;height:32px}
 </style>
 </head>
 <body>
@@ -1298,7 +1309,7 @@ body.fitPortrait #room .wallR:before{top:60%}
 <symbol id="i-pad" viewBox="0 0 24 24"><path d="M9.5 3.8a2.5 2.5 0 0 1 5 0c.4 2.6 3.4 3.4 5 4.7-1.8 1-2.4 2-2.6 3.5.2 1.5.8 2.5 2.6 3.5-1.6 1.3-4.6 2.1-5 4.7a2.5 2.5 0 0 1-5 0c-.4-2.6-3.4-3.4-5-4.7 1.8-1 2.4-2 2.6-3.5C6.9 10.5 6.3 9.5 4.5 8.5c1.6-1.3 4.6-2.1 5-4.7z"/><ellipse cx="12" cy="12" rx="2.2" ry="4.6"/></symbol>
 </g></defs></svg>
 
-<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v50</div></div><script>
+<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v51</div></div><script>
 (function(){function chk(){var w=window.innerWidth,h=window.innerHeight;
  var coarse=false;try{coarse=window.matchMedia("(pointer:coarse)").matches||("ontouchstart" in window);}catch(e){}
  var need=coarse&&h>w&&w<=1024;
@@ -1312,7 +1323,7 @@ body.fitPortrait #room .wallR:before{top:60%}
  document.body.classList.toggle("fitPortrait",portrait);
  document.body.classList.toggle("fitLandscape",!portrait);
  document.documentElement.classList.remove("needRotate");
- var W=portrait?760:1440,H=portrait?1180:600;
+ var W=portrait?760:1440,H=portrait?1180:810;
  var sc=Math.min(w/W,h/H);
  window.__fitScale=sc;
  document.documentElement.style.setProperty("--fit",sc);}
@@ -1592,7 +1603,7 @@ body.fitPortrait #room .wallR:before{top:60%}
   <div id="hint"></div>
   <div id="ticker"></div>
   <div id="endPanel"></div>
-  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v50</p>
+  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v51</p>
 </div>
 <div id="floats"></div>
 <div class="toast" id="toast"></div>
@@ -3356,10 +3367,11 @@ function closeShop(){
  beep(220,.45,"triangle");
  hint(ic("moon")+"卷帘门落下……");
  setTimeout(function(){bangShutter();hint(ic("alert")+"丧尸拍门！");},1250);
- setTimeout(function(){busy=false;nightChoices();},2050);
+ setTimeout(function(){busy=false;try{nightChoices();}catch(e){try{nightChoices();}catch(e2){hint("守夜选项没刷出来，点卷帘门重试");phase="nightPrompt";busy=false;}}},2050);
 }
 function nightChoices(){
  phase="night";
+ $("bulletin").classList.remove("show");hideSpeech();closeTradeMenu();
  var attack=nightAttack(S);stage._attack=attack;
  renderHUD();setPhase("night","第"+S.day+"天 · 守夜");
  var vs=$("vsBadge");
@@ -3379,6 +3391,7 @@ function nightChoices(){
    {m:"weapon",icon:"shield",label:"开门手枪防御",sub:weaponSub,cls:"danger",onClick:function(b){chooseNight("weapon",b);}},
    {m:"hide",icon:"hole",label:"躲地窖",sub:"丢4货 · 防+10",cls:"danger",onClick:function(b){chooseNight("hide",b);}}
  ]);
+ orbsEl.scrollTop=0;
 }
 function chooseNight(choice,btn){
  if(busy||phase!=="night")return;
