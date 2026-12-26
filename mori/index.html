@@ -1269,6 +1269,10 @@ body.fitLandscape #orbs{top:84px}
 #atkZombie svg{width:100%;height:auto;display:block}
 #atkBar{z-index:93!important}
 body.fitPortrait #atkZombie{width:40%}
+/* v53 丧尸必须看得见:置顶+强制显示+竖屏放大 */
+#atkZombie{z-index:94!important;max-width:330px}
+#atkZombie.show{display:block!important;visibility:visible!important}
+body.fitPortrait #atkZombie{width:46%}
 </style>
 </head>
 <body>
@@ -1313,7 +1317,7 @@ body.fitPortrait #atkZombie{width:40%}
 <symbol id="i-pad" viewBox="0 0 24 24"><path d="M9.5 3.8a2.5 2.5 0 0 1 5 0c.4 2.6 3.4 3.4 5 4.7-1.8 1-2.4 2-2.6 3.5.2 1.5.8 2.5 2.6 3.5-1.6 1.3-4.6 2.1-5 4.7a2.5 2.5 0 0 1-5 0c-.4-2.6-3.4-3.4-5-4.7 1.8-1 2.4-2 2.6-3.5C6.9 10.5 6.3 9.5 4.5 8.5c1.6-1.3 4.6-2.1 5-4.7z"/><ellipse cx="12" cy="12" rx="2.2" ry="4.6"/></symbol>
 </g></defs></svg>
 
-<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v52</div></div><script>
+<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v53</div></div><script>
 (function(){function chk(){var w=window.innerWidth,h=window.innerHeight;
  var coarse=false;try{coarse=window.matchMedia("(pointer:coarse)").matches||("ontouchstart" in window);}catch(e){}
  var need=coarse&&h>w&&w<=1024;
@@ -1607,7 +1611,7 @@ body.fitPortrait #atkZombie{width:40%}
   <div id="hint"></div>
   <div id="ticker"></div>
   <div id="endPanel"></div>
-  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v52</p>
+  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v53</p>
 </div>
 <div id="floats"></div>
 <div class="toast" id="toast"></div>
@@ -2230,6 +2234,7 @@ function bgmStop(){
  if(audio&&bgmGain)bgmGain.gain.setTargetAtTime(.0001,audio.currentTime,.12);
 }
 function bgmSetMode(mode){
+ try{
  if(!BGM_MODES[mode])mode="dusk";
  var changed=bgmMode!==mode;bgmMode=mode;
  if(!bgmOn||!audio||!bgmStarted)return;
@@ -2237,6 +2242,7 @@ function bgmSetMode(mode){
  if(bgmGain)bgmGain.gain.setTargetAtTime(m.vol,now,changed?.18:.45);
  if(bgmWindGain)bgmWindGain.gain.setTargetAtTime(m.wind,now,.5);
  if(changed){bgmStep=0;bgmNext=Math.min(bgmNext,now+.045);bgmSchedule();}
+ }catch(e){}
 }
 function bgmUpdateButton(){
  var btn=$("bgmBtn"),lab=$("bgmLabel");if(!btn)return;
@@ -3060,12 +3066,13 @@ function startZombieAttack(){
  S._atkDay=S.day;S._atkSeen=1;
  busy=true;closeTradeMenu();hideOrbs();wantEl.classList.remove("show");actorEl.classList.add("ducking"); /* 顾客抱头蹲到窗口侧边，躲开射击线 */
  $("shutterBtn").style.pointerEvents="none"; /* 门洞点击让给丧尸，别被卷帘热点截走 */
- atk={hp:3,total:5200,left:5200,timer:null,last:Date.now(),aiming:false};bgmSetMode("attack");
- var z=$("atkZombie");z.classList.add("show");z.classList.remove("targetable");
+ atk={hp:3,total:5200,left:5200,timer:null,last:Date.now(),aiming:false};
+ var z=$("atkZombie");z.classList.add("show");z.classList.remove("targetable");z.style.opacity="1";
  var gun=$("counterGun");gun.classList.remove("aiming");gun.classList.add("armed");
  gun.querySelector(".gunTag").textContent="点枪拿起！";
- setExpr("scared");shakeStage(true);badSnd();
- if(navigator.vibrate)navigator.vibrate([90,40,90]);
+ setExpr("scared");
+ try{bgmSetMode("attack");shakeStage(true);badSnd();
+ if(navigator.vibrate)navigator.vibrate([90,40,90]);}catch(e){}
  showSpeech(cur.n+" · "+cur.j,3,"老板！街道那头——丧尸沿着路面走过来了！！我抱头蹲下了，你开枪别打着我！");
  hint(""+cur.n+"已抱头蹲到侧边躲开射击线！先点柜台上的手枪拿起瞄准（子弹 ×"+atkShells()+"）");
  ticker("丧尸袭击！拿起柜台上的手枪，瞄准它再开枪，护住"+cur.n,"bad");
@@ -3074,7 +3081,7 @@ function startZombieAttack(){
 }
 function atkTick(){
  if(!atk)return;
- var now=Date.now();if(window.__tutOpen){atk.last=now;return;}atk.left-=(now-atk.last);atk.last=now;
+ var now=Date.now();if(window.__tutOpen){atk.last=now;}else{atk.left-=(now-atk.last);atk.last=now;}
  var p=Math.max(0,Math.min(1,1-atk.left/atk.total));
  var z=$("atkZombie");
  /* v33 沿路面走来: 脚底锚定路面透视线(远 stage高46.2% -> 近54.8%柜台前),
@@ -3435,12 +3442,13 @@ function startNightShoot(){
  setPhase("night","第"+S.day+"天 · 开门防御");
  $("shutterBtn").style.pointerEvents="none"; /* 门洞点击让给丧尸 */
  beep(220,.45,"triangle");shakeStage(false);
- nightAtk={kills:0,shots:0,total:3000,left:3000,last:Date.now(),aiming:false,timer:null,done:false};bgmSetMode("attack");
+ nightAtk={kills:0,shots:0,total:3000,left:3000,last:Date.now(),aiming:false,timer:null,done:false};
  var gun=$("counterGun");gun.classList.remove("aiming");gun.classList.add("armed");
  gun.querySelector(".gunTag").textContent="点枪拿起！";
  hint("卷帘门拉开了！街道上的丧尸沿路面走过来了——先点柜台上的手枪拿起瞄准（子弹 ×"+atkShells()+"），再点丧尸开枪，打倒 3 只！");
  ticker("开门防御：丧尸在街道上逼近，拿起手枪瞄准它再开枪，别让它扑到门前","bad");
  spawnNightZombie();
+ try{bgmSetMode("attack");}catch(e){}
  nightAtk.timer=setInterval(nightShootTick,100);
 }
 function spawnNightZombie(){
