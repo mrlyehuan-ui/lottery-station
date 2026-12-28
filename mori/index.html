@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>末日小卖部 v55：最后一块压缩饼干卖谁</title>
+<title>末日小卖部 v57：最后一块压缩饼干卖谁</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#f5e9d6;--mut:#c9b299;--amber:#ffb03a;--amber2:#f08c1a;--sage:#7ee08a;--brick:#ff6b5e;--sky:#6ec6ff;--pink:#ff9db0;
@@ -1549,7 +1549,7 @@ body.fitPortrait .shelfCell .cellLabel{font-size:min(22px,18cqw)}
     <div id="logPanel" role="dialog" aria-label="经营日志"><div class="logHead"><span>经营日志 · 卖了什么 / 发生了什么</span><button id="logClose" type="button">关闭</button></div><div id="logList"></div></div>
     <div id="inspectVeil"></div>
     <div id="inspectPanel" role="dialog" aria-label="物品端详"></div>
-    <button id="helpBtn" type="button" aria-label="操作说明" title="操作说明">? 说明</button><div id="tutVeil" role="dialog" aria-label="玩法教程"><div id="tutRing"></div><div id="tutCard"><div id="tutStepNo"></div><h3 id="tutTitle"></h3><p id="tutText"></p><div id="tutFoot"><div id="tutDots"></div><button id="tutSkip" type="button">跳过</button><button id="tutPrev" type="button">上一步</button><button id="tutNext" type="button">下一步</button></div></div></div><div id="helpPanel" role="dialog" aria-label="操作说明"><div class="logHead"><span>操作说明 · 怎么开这家店</span><button id="helpClose" type="button">关闭</button></div><div id="helpList"><h3>一、点货交易(主要玩法)</h3><p>客人站在卷帘门外,头顶气泡写着想要什么。<b>轻点货架上发光的那格货</b>(或点气泡),弹出菜单选:<b>平价 / 抬价 / 狠抬 / 八折 / 易物 / 免费 / 赶走</b>。抬价可能谈崩,客人耐心耗完就走;缺货时只能赶走。客人带东西来换时,先点<b>鉴定</b>验真假,再决定收不收。</p><h3>二、拖拽递货</h3><p>也可以<b>按住货架格子把货拖到客人身上</b>松手,按平价成交;拖错货会弹回来。谈好价之后拖货,按谈好的价成交。</p><h3>三、长按端详</h3><p><b>长按任意货架格子</b>(电脑上也可右键)放大看这件货:售价、库存、今日是否缺货,还有一段末日小故事。点空白处或「放回去」关闭。</p><h3>四、丧尸袭击:拿枪射击</h3><p>营业时丧尸可能沿街走来,客人会抱头蹲下让开。<b>先点柜台上的手枪拿起瞄准</b>(点枪不会自动开火),<b>再点丧尸开枪</b>,每枪耗 1 发子弹,打中 3 枪击退。没子弹只有咔哒声,丧尸挨近客人就会把他吓跑,这单就黄了——平时记得留子弹。</p><h3>五、守夜</h3><p>天黑关店后选一种守法:加固卷帘、陷阱、<b>开门手枪防御</b>(拉开卷帘门,拿枪点丧尸打,一只一枪)、引开、熬夜、地窖。选完还要<b>连点卷帘门</b>顶住冲击,点得越快防御越高。第 3 天和第 6 天夜里要交保护费,提前留钱。</p><h3>六、日志和计算器</h3><p>右上角<b>「日志」</b>看卖了什么、发生过什么;柜台上的<b>账本</b>也能打开日志。柜台上的<b>计算器</b>点一下看余额、欠费和保护费还差几天收。右上角 <b>BGM</b> 是背景音乐开关。</p><h3>目标</h3><p>撑过 6 天。钱攒够能买下小卖部;口碑、良心、防御、派系关系都会影响结局。晨报先看:今日缺货的货卖得贵,补货优先补它。</p></div></div><button id="bgmBtn" type="button" aria-pressed="true" aria-label="背景音乐开关" title="背景音乐开关"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><span id="bgmLabel">BGM 开</span></button>
+    <button id="helpBtn" type="button" aria-label="操作说明" title="操作说明">? 说明</button><div id="tutVeil" role="dialog" aria-label="玩法教程"><div id="tutRing"></div><div id="tutCard"><div id="tutStepNo"></div><h3 id="tutTitle"></h3><p id="tutText"></p><div id="tutFoot"><div id="tutDots"></div><button id="tutSkip" type="button">跳过</button><button id="tutPrev" type="button">上一步</button><button id="tutNext" type="button">下一步</button></div></div></div><div id="helpPanel" role="dialog" aria-label="操作说明"><div class="logHead"><span>操作说明 · 怎么开这家店</span><button id="helpClose" type="button">关闭</button></div><div id="helpList"><h3>一、点货交易(主要玩法)</h3><p>客人站在卷帘门外,头顶气泡写着想要什么。<b>轻点货架上发光的那格货</b>(或点气泡),弹出菜单选:<b>平价 / 抬价 / 狠抬 / 八折 / 易物 / 免费 / 赶走</b>。客人分三类:急迫的抬价也咬牙,不急的高敏感抬价容易扭头走;谈崩可能直接走人,口碑低了客流变少、保护费还加收;缺货时只能赶走。客人带东西来换时,先点<b>鉴定</b>验真假,再决定收不收。</p><h3>二、拖拽递货</h3><p>也可以<b>按住货架格子把货拖到客人身上</b>松手,按平价成交;拖错货会弹回来。谈好价之后拖货,按谈好的价成交。</p><h3>三、长按端详</h3><p><b>长按任意货架格子</b>(电脑上也可右键)放大看这件货:售价、库存、今日是否缺货,还有一段末日小故事。点空白处或「放回去」关闭。</p><h3>四、丧尸袭击:拿枪射击</h3><p>营业时丧尸可能沿街走来,客人会抱头蹲下让开。<b>先点柜台上的手枪拿起瞄准</b>(点枪不会自动开火),<b>再点丧尸开枪</b>,每枪耗 1 发子弹,打中 3 枪击退。没子弹只有咔哒声,丧尸挨近客人就会把他吓跑,这单就黄了——平时记得留子弹。</p><h3>五、守夜</h3><p>天黑关店后选一种守法:加固卷帘、陷阱、<b>开门手枪防御</b>(拉开卷帘门,拿枪点丧尸打,一只一枪)、引开、熬夜、地窖。选完还要<b>连点卷帘门</b>顶住冲击,点得越快防御越高。第 3 天和第 6 天夜里要交保护费(基础¥30/¥60,口碑低于75加收),提前留钱。</p><h3>六、日志和计算器</h3><p>右上角<b>「日志」</b>看卖了什么、发生过什么;柜台上的<b>账本</b>也能打开日志。柜台上的<b>计算器</b>点一下看余额、欠费和保护费还差几天收。右上角 <b>BGM</b> 是背景音乐开关。</p><h3>目标</h3><p>撑过 6 天。钱攒够能买下小卖部;口碑、良心、防御、派系关系都会影响结局。晨报先看:今日缺货的货卖得贵,补货优先补它。</p></div></div><button id="bgmBtn" type="button" aria-pressed="true" aria-label="背景音乐开关" title="背景音乐开关"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><span id="bgmLabel">BGM 开</span></button>
     <div id="bulletin"></div>
     <div id="realShelf" aria-label="实体货架"></div>
     <button class="hotspot" id="shelfBtn" aria-label="货架"><span class="tag">选进货方式</span></button>
@@ -1631,7 +1631,7 @@ body.fitPortrait .shelfCell .cellLabel{font-size:min(22px,18cqw)}
   <div id="hint"></div>
   <div id="ticker"></div>
   <div id="endPanel"></div>
-  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v55</p>
+  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v57</p>
 </div>
 <div id="floats"></div>
 <div class="toast" id="toast"></div>
@@ -1676,13 +1676,37 @@ function priceFor(s,k){var b=ITEMS[k].price,m=1;
  return Math.max(1,Math.round(b*m));}
 function applyFaction(s,fx){if(!fx)return;for(var k in fx)
  s.factions[k]=clamp(s.factions[k]+fx[k],-10,10);}
+function rentDue(s,day){ /* v57 口碑低保护费加收:末期狠抬也要付账 */
+ var base=RENT_SCHEDULE[day];if(!base)return 0;
+ var sur=s.rep<40?36:(s.rep<60?30:(s.rep<75?24:0));
+ return base+(day>=6?sur:Math.round(sur/2));}
 function nextRent(s){for(var d=s.day;d<=6;d++)if(RENT_SCHEDULE[d]&&!s.rentPaid[d])
- return {day:d,amount:RENT_SCHEDULE[d],inDays:d-s.day};return null;}
+ return {day:d,amount:rentDue(s,d),inDays:d-s.day};return null;}
+/* v57 逐笔账本:每笔现金/库存变动都记账,终局可对账误差为0 */
+function ledgerPush(s,cat,money,stock,note){
+ if(!s.ledger)s.ledger=[];
+ s.ledger.push({day:s.day,cat:cat,money:money||0,stock:stock||0,note:note||"",cash:s.money,stockTotal:totalStock(s)});
+}
+function ledgerSummary(s){
+ var by={},moneyDelta=0,stockDelta=0;
+ (s.ledger||[]).forEach(function(e){
+  if(!by[e.cat])by[e.cat]={money:0,stock:0,count:0};
+  by[e.cat].money+=e.money;by[e.cat].stock+=e.stock;by[e.cat].count++;
+  if(e.cat!=="initial"){moneyDelta+=e.money;stockDelta+=e.stock;}
+ });
+ var invValue=ITEM_KEYS.reduce(function(a,k){return a+s.stock[k]*ITEMS[k].price;},0);
+ return {byCat:by,initialCash:60,initialStock:21,initialStockValue:s.initialStockValue||0,
+  finalCash:s.money,finalStock:totalStock(s),finalStockValue:invValue,debt:s.debt,
+  netCash:s.money-60,netWorthChange:(s.money+invValue)-(60+(s.initialStockValue||0)),
+  errorMoney:(60+moneyDelta)-s.money,errorStock:(21+stockDelta)-totalStock(s),
+  entries:(s.ledger||[]).length};
+}
 function payRent(s){
- var due=RENT_SCHEDULE[s.day];if(!due||s.rentPaid[s.day])return null;
+ var due=rentDue(s,s.day);if(!due||s.rentPaid[s.day])return null;
  s.rentPaid[s.day]=1;
- if(s.money>=due){s.money-=due;return {due:due,paid:due,short:0};}
- var short=due-s.money;s.money=0;s.debt+=short;
+ if(s.money>=due){s.money-=due;ledgerPush(s,"rent",-due,0,"保护费第"+s.day+"天应交¥"+due+"实交¥"+due);return {due:due,paid:due,short:0};}
+ var short=due-s.money;var paid=s.money;s.money=0;s.debt+=short;
+ ledgerPush(s,"rent",-paid,0,"保护费第"+s.day+"天应交¥"+due+"实交¥"+paid+"欠¥"+short);
  s.rep=clamp(s.rep-12,0,100);s.def=clamp(s.def-12,0,120);
  applyFaction(s,{patrol:-2});
  return {due:due,paid:due-short,short:short};
@@ -1698,13 +1722,13 @@ function morningEffects(s){
   if(ev){s.market.push({id:ev.id,name:ev.name,items:ev.items,mult:ev.mult,left:ev.days,line:ev.line});
    msgs.push("市场事件【"+ev.name+"】"+ev.line+"（"+ev.days+"天）");}}
  ["patrol","mutual","caravan"].forEach(function(f){
-  if(s.factions[f]<=-6){var lost=takeStock(s,2);s.def=clamp(s.def-10,0,120);s.factions[f]+=3;
+  if(s.factions[f]<=-6){var lost=takeStock(s,2,"loss",FACTIONS[f].name+"砸店");s.def=clamp(s.def-10,0,120);s.factions[f]+=3;
    msgs.push(FACTIONS[f].name+"记仇砸店，损失"+lost+"件货、防御-10");}});
  if(s.heat>=3&&s.factions.patrol<0){
-  var fine=Math.min(s.money,30);s.money-=fine;s.heat=0;
+  var fine=Math.min(s.money,30);s.money-=fine;s.heat=0;ledgerPush(s,"fine",-fine,0,"巡逻队罚款");
   msgs.push("巡逻队突击检查，黑市货被罚 ¥"+fine);
  }
- if(s.factions.mutual>=6){addStock(s,2);msgs.push("互助会送来 2 件捐赠物资");}
+ if(s.factions.mutual>=6){addStock(s,2,null,"donation","互助会捐赠");msgs.push("互助会送来 2 件捐赠物资");}
  if(s.factions.caravan>=6)msgs.push("商队认你这个老板，进货打八折");
  if(s.factions.patrol>=6){s.def=clamp(s.def+10,0,120);msgs.push("巡逻队夜里帮你盯门，防御+10");}
  return msgs;
@@ -1765,88 +1789,122 @@ function createState(rng){
  rng=rng||Math.random;
  var stock={}; ITEM_KEYS.forEach(function(k){stock[k]=1;});
  stock.noodle=2; stock.water=2; stock.battery=2; stock.can=2; stock.cig=2; /* v55 初始21件,补货才有取舍 */
- return {day:1,money:60,rep:50,heart:50,hp:100,def:30,stock:stock,
+ var _s={day:1,money:60,rep:50,heart:50,hp:100,def:30,stock:stock,ledger:[],
   served:0,gifted:0,gouged:0,refused:0,earned:0,stories:[],seen:{},met:{},hist:{},
   factions:{patrol:0,mutual:0,caravan:0},heat:0,debt:0,rentPaid:{},market:[],upgrades:{},specialSeen:{},
   bulletin:bulletinFor(1),_morningDay:0,
   blackest:null,kindest:null,over:false,ending:null,nights:0};
+ _s.initialStockValue=ITEM_KEYS.reduce(function(a,k){return a+stock[k]*ITEMS[k].price;},0);
+ ledgerPush(_s,"initial",60,totalStock(_s),"开局现金¥60+库存"+totalStock(_s)+"件");
+ return _s;
 }
 function totalStock(s){return ITEM_KEYS.reduce(function(a,k){return a+s.stock[k];},0);}
-function takeStock(s,n){var lost=0;while(n>0){var ks=ITEM_KEYS.filter(function(k){return s.stock[k]>0;});if(!ks.length)break;var k=ks[Math.floor(Math.random()*ks.length)];s.stock[k]--;lost++;n--;}return lost;}
-function addStock(s,n,rng){rng=rng||Math.random;for(var i=0;i<n;i++){var k=ITEM_KEYS[Math.floor(rng()*ITEM_KEYS.length)];s.stock[k]++;}}
-function applyFx(s,fx){
- if(fx.money){s.money=Math.max(0,s.money+fx.money);if(fx.money>0)s.earned+=fx.money;}
+function takeStock(s,n,cat,note){var lost=0;while(n>0){var ks=ITEM_KEYS.filter(function(k){return s.stock[k]>0;});if(!ks.length)break;var k=ks[Math.floor(Math.random()*ks.length)];s.stock[k]--;lost++;n--;}
+ if(lost)ledgerPush(s,cat||"stockOut",0,-lost,note||"库存减少");return lost;}
+function addStock(s,n,rng,cat,note){rng=rng||Math.random;for(var i=0;i<n;i++){var k=ITEM_KEYS[Math.floor(rng()*ITEM_KEYS.length)];s.stock[k]++;}
+ if(n)ledgerPush(s,cat||"stockIn",0,n,note||"库存增加");}
+function applyFx(s,fx,cat,note){
+ if(fx.money){var _before=s.money;s.money=Math.max(0,s.money+fx.money);if(fx.money>0)s.earned+=fx.money;
+  ledgerPush(s,cat||"other",s.money-_before,0,note||"现金变动¥"+fx.money);}
  if(fx.rep)s.rep=clamp(s.rep+fx.rep,0,100);
  if(fx.heart)s.heart=clamp(s.heart+fx.heart,0,100);
  if(fx.hp)s.hp=clamp(s.hp+fx.hp,0,100);
  if(fx.def)s.def=clamp(s.def+fx.def,0,120);
- if(fx.stock){if(fx.stock>0)addStock(s,fx.stock);else takeStock(s,-fx.stock);}
+ if(fx.stock){if(fx.stock>0)addStock(s,fx.stock,null,cat||"other",note||"事件得货");else takeStock(s,-fx.stock,cat||"other",note||"事件失货");}
  if(s.hp<=0)s.over=true;
+}
+/* v57 定价三机制:
+   1) 三类顾客价格敏感度:急迫(desp3)低敏感0.22 / 普通(desp2)0.55 / 不急(desp1)高敏感1.20
+   2) 高价扣口碑,口碑五档决定客流(customersToday 2-6人)
+   3) 稀缺/危机:缺货与市场事件推高现价,急迫客更愿咬牙,敏感客反而被高价吓退;最后一件货更抢手 */
+function sensOf(c){return c.desp>=3?0.22:(c.desp===2?0.55:1.20);}
+function sensLabel(c){return c.desp>=3?"急迫低敏感":(c.desp===2?"普通敏感":"不急高敏感");}
+function acceptProb(s,c,tier){
+ var mult=priceFor(s,c.want)/ITEMS[c.want].price;
+ var crisis=Math.min(0.18,Math.max(0,mult-1)*0.30);
+ var effTier=tier+Math.max(0,mult-1)*0.45; /* 危机现价本身也是一种涨价 */
+ var scarcity=s.stock[c.want]===1?0.07:(s.stock[c.want]>=4?-0.04:0);
+ var wordOfMouth=tier>0?Math.max(0,s.day-3)*0.06:0; /* v57 第4天起街坊听说抬价,成交率逐日降 */
+ return clamp(0.99-effTier*sensOf(c)*1.08+(c.desp-2)*0.07+crisis+scarcity+(c._inspected?0.04:0)-wordOfMouth,0.04,0.98);
 }
 /* 交易：mode fair|gouge|gift|refuse|barter|counter，返回结果对象 */
 function trade(s,c,mode,rng){
  rng=rng||Math.random;
  var item=ITEMS[c.want],base=priceFor(s,c.want),res={ok:false,mode:mode,money:0,rep:0,heart:0,story:false,line:"",counter:0};
  if(mode==="refuse"){s.refused++;res.rep=-5;res.heart=-4;res.line=CURSE[Math.floor(rng()*CURSE.length)];
-   applyFaction(s,{mutual:c.desp>=3?-2:-1});applyFx(s,res);return res;}
- if(s.stock[c.want]<=0){res.line="货架空了……你只能眼睁睁看他走。";res.rep=-3;applyFx(s,res);s.refused++;return res;}
+   applyFaction(s,{mutual:c.desp>=3?-2:-1});applyFx(s,res,"sale","赶走顾客");return res;}
+ if(s.stock[c.want]<=0){res.line="货架空了……你只能眼睁睁看他走。";res.rep=-3;applyFx(s,res,"sale","缺货未成交");s.refused++;return res;}
  if(mode==="haggle10"||mode==="haggle25"||mode==="haggle50"||mode==="gouge"){ /* v55 狠抬=gouge同口径,删旧3倍价死代码 */
    var tier=mode==="haggle10"?0.10:mode==="haggle25"?0.25:0.50;
    var hp2=Math.round(base*(1+tier));
-   var accept=tier>=0.5?clamp(0.25+c.desp*0.13+(c._inspected?0.04:0)
-      +(s.bulletin&&s.bulletin.shortage===c.want?0.08:0),0.20,0.65)
-      :clamp(0.92-tier*1.5+c.desp*0.10+(c._inspected?0.08:0)
-      +(s.bulletin&&s.bulletin.shortage===c.want?0.12:0),0.10,0.95); /* v55 狠抬成交率下调 */
+   var accept=acceptProb(s,c,tier);res.acceptProb=accept;
    if(rng()<accept){
-     s.stock[c.want]--;s.served++;if(tier>=0.5)s.gouged++;
-     res.ok=true;res.money=hp2;res.rep=tier>=0.5?-4:-2;res.heart=tier>=0.5?-3:-1;
+     s.stock[c.want]--;ledgerPush(s,"sale",0,-1,"卖出"+item.name+"给"+c.n);s.served++;if(tier>=0.5)s.gouged++;
+     res.ok=true;res.money=hp2;res.rep=tier>=0.5?-5:-2;res.heart=tier>=0.5?-3:-1;
      res.line=tier>=0.5?CURSE[Math.floor(rng()*CURSE.length)]:"成交。"+c.n+"咬咬牙把钱拍在柜台上。";
-     applyFaction(s,{caravan:1,mutual:tier>=0.5?-1:0});
+     applyFaction(s,{caravan:1}); /* v57 狠抬不再连带互助会砸店,代价走口碑/客流/保护费 */
      if(tier>=0.5&&(!s.blackest||hp2>s.blackest.amount))
        s.blackest={desc:item.name+"抬价卖了¥"+hp2+"给"+c.n,amount:hp2};
      unlockStory(s,c,res);
    }else{
+     /* v57 谈崩不再保底砍回平价:敏感客大概率直接走人 */
+     var leaveProb=tier>=0.5?(c.desp>=3?0.12:(c.desp===2?0.28:0.48)):0.12;
+     if(rng()<leaveProb){
+       res.left=true;res.rep=tier>=0.5?-4:-2;res.heart=-2;s.refused++;
+       res.line=c.n+"嫌贵，扭头走了，这单黄了。";
+       applyFx(s,res,"sale","谈崩走人");return res;
+     }
      c._patience=(c._patience==null?3:c._patience)-1;
-     c._counterTier=tier;res.counter=tier>=0.5?base:Math.round(base*(1+tier/2));res.patience=c._patience; /* v55 狠抬谈崩只砍回平价,无保底溢价 */
+     c._counterTier=tier;res.counter=Math.round(base*(1+tier*0.3)); /* 狠抬砍到+15%,抬价砍到+7.5% */res.patience=c._patience;
      res.line=c.haggle+" ¥"+res.counter+"，就这个数，行不行？";return res;
    }
  }else if(mode==="counter"){
-   var cp=c._counterPrice||base;s.stock[c.want]--;s.served++;res.ok=true;res.money=cp;res.rep=(c._counterTier>=0.5?-1:-2);res.heart=-1;
+   var cp=c._counterPrice||base;
+   if(rng()>=acceptProb(s,c,(c._counterTier||0)/2)){
+     res.left=true;res.rep=-2;res.heart=-1;s.refused++;
+     res.line=c.n+"想了想还是嫌贵，走了。";applyFx(s,res,"sale","砍价后走人");return res;
+   }
+   s.stock[c.want]--;ledgerPush(s,"sale",0,-1,"卖出"+item.name+"给"+c.n);s.served++;res.ok=true;res.money=cp;res.rep=-2;res.heart=-1;
    res.line="成交。"+c.n+"嘟囔着把钱拍在柜台上。";unlockStory(s,c,res);
  }else if(mode==="gift"){
-   s.stock[c.want]--;s.served++;s.gifted++;res.ok=true;res.money=0;res.rep=6;res.heart=6;
+   s.stock[c.want]--;ledgerPush(s,"gift",0,-1,"免费送"+item.name+"给"+c.n);s.served++;s.gifted++;res.ok=true;res.money=0;res.rep=6;res.heart=6;
    applyFaction(s,{mutual:2});
    res.line=PRAISE[Math.floor(rng()*PRAISE.length)];
    if(!s.kindest)s.kindest={desc:"免费送"+item.name+"给"+c.n};
    unlockStory(s,c,res);
  }else if(mode==="barter"){
-   s.stock[c.want]--;s.served++;res.ok=true;res.money=0;res.rep=4;res.heart=3;res.barter=true;
+   s.stock[c.want]--;ledgerPush(s,"barter",0,-1,"易物给出"+item.name+"给"+c.n);s.served++;res.ok=true;res.money=0;res.rep=4;res.heart=3;res.barter=true;
    applyFaction(s,{caravan:1});
-   if(c._barterFake){addStock(s,1,rng);
+   if(c._barterFake){addStock(s,1,rng,"barter","易物换回1件");
      res.line="以物易物成交……回头细看，那东西是坏的冒充的！只能拆零件跟商队换1件货。";}
-   else{addStock(s,2,rng);res.line="以物易物成交！"+c.n+"道了谢离开，这件东西转手跟商队换了2件货。";}
+   else{addStock(s,2,rng,"barter","易物换回2件");res.line="以物易物成交！"+c.n+"道了谢离开，这件东西转手跟商队换了2件货。";}
    unlockStory(s,c,res);
  }else if(mode==="discount"){
-  s.stock[c.want]--;s.served++;res.ok=true;res.money=Math.round(base*0.8);res.rep=5;res.heart=3;
+  if(rng()>=acceptProb(s,c,-0.20)){res.left=true;res.rep=-1;s.refused++;res.line=c.n+"连八折都嫌贵，走了。";applyFx(s,res,"sale","八折未成交");return res;}
+  s.stock[c.want]--;ledgerPush(s,"sale",0,-1,"八折卖出"+item.name+"给"+c.n);s.served++;res.ok=true;res.money=Math.round(base*0.8);res.rep=5;res.heart=3;
   applyFaction(s,{mutual:2,caravan:1});
   res.line="打了八折。"+c.n+"愣了一下，说回去就告诉街坊这家店能处。";unlockStory(s,c,res);
- }else{ /* fair */
-   s.stock[c.want]--;s.served++;res.ok=true;res.money=base;res.rep=2;res.heart=1;
+ }else{ /* fair v57:平价也不是必成交,危机高价会吓退敏感客 */
+   res.acceptProb=acceptProb(s,c,0);
+   if(rng()>=res.acceptProb){res.left=true;res.rep=-1;s.refused++;res.line=c.n+"看了看价签，摇摇头走了。";applyFx(s,res,"sale","平价未成交");return res;}
+   s.stock[c.want]--;ledgerPush(s,"sale",0,-1,"平价卖出"+item.name+"给"+c.n);s.served++;res.ok=true;res.money=base;res.rep=2;res.heart=1;
    applyFaction(s,{caravan:1,mutual:c.desp>=3?1:0});
    res.line=PRAISE[Math.floor(rng()*PRAISE.length)];unlockStory(s,c,res);
  }
- applyFx(s,res);return res;
+ applyFx(s,res,"sale","交易收入¥"+res.money);return res;
 }
 function unlockStory(s,c,res){
  if(!s.seen[c.n]){s.seen[c.n]=1;s.stories.push({n:c.n,j:c.j,story:c.story});res.story=true;}
 }
-function customersToday(s){return (s.rep>=70?5:(s.rep<30?3:4))+((s.upgrades&&s.upgrades.sign)?1:0);}
+function customersToday(s){ /* v57 口碑客流:75+五人/25-74四人/25以下三人 */
+ return (s.rep>=75?5:(s.rep>=25?4:3))+((s.upgrades&&s.upgrades.sign)?1:0);}
 function nightAttack(s,rng){rng=rng||Math.random;return Math.round(20+s.day*11+rng()*16);}
 function resolveNight(s,choice,attack,rng){
  rng=rng||Math.random;var effDef=s.def,res={choice:choice,attack:attack,dmg:0,lost:0,money:0,hp:0,line:""};
  if(choice==="fortify"){res.money=-Math.min(30,s.money);s.def=clamp(s.def+18,0,120);effDef=s.def;res.line="你把货架全顶在卷帘门后，钉子敲得火星四溅。";}
- else if(choice==="bait"){res.lost=takeStock(s,3);attack=Math.max(0,attack-32);res.attack=attack;effDef=s.def+12;res.line="你把3件货敲得哐哐响扔到街角，丧尸被动静引过去了。";}
+ else if(choice==="bait"){res.lost=takeStock(s,3,"night","引开丧尸丢货");attack=Math.max(0,attack-32);res.attack=attack;effDef=s.def+12;res.line="你把3件货敲得哐哐响扔到街角，丧尸被动静引过去了。";}
  else if(choice==="trap"){var used=0;if(s.stock.cig>0){s.stock.cig--;used++;}if(s.stock.fuel>0){s.stock.fuel--;used++;}
+  if(used)ledgerPush(s,"night",0,-used,"陷阱消耗子弹/汽油");
   attack=Math.max(0,attack-26-used*12);res.attack=attack;effDef=s.def+14;
   res.line="你用子弹和汽油在门口做了陷阱，丧尸踩上去火光冲天，尸群散了一半。";}
  else if(choice==="weapon"){
@@ -1857,21 +1915,21 @@ function resolveNight(s,choice,attack,rng){
     :shots?"你拉开卷帘门开枪打倒"+kills+"只丧尸，剩下的扑到门前，你赶紧落下卷帘门死死顶住。"
     :"你拉开卷帘门才发现没子弹，只能抄起铁管把扑上来的丧尸捅回去，胳膊被抓了一道，赶紧落下卷帘门。";
    s._nightWeaponDone=0;s._nightShots=0;s._nightKills=0;
-  }else{var shells=Math.min(2,s.stock.cig||0);s.stock.cig-=shells;
+  }else{var shells=Math.min(2,s.stock.cig||0);s.stock.cig-=shells;if(shells)ledgerPush(s,"night",0,-shells,"开枪消耗子弹");
    attack=Math.max(0,attack-22-shells*14);res.attack=attack;effDef=s.def+20;res.hp=shells?0:-8;
    res.line=shells?"你拉开卷帘门，拿起柜台上的手枪把街道上的丧尸点倒了。":"没子弹，你抄起铁管把扑上来的丧尸捅回去，胳膊被抓了一道。";}
  }
  else if(choice==="watch"){res.hp=-8;effDef=s.def+44;res.line="你攥着铁管守了一夜，眼皮打架，手没松。";}
- else{res.lost=takeStock(s,4);effDef=s.def+10;res.line="你躲进地窖，听着店里货架被掀翻的声音。";}
+ else{res.lost=takeStock(s,4,"night","躲地窖丢货");effDef=s.def+10;res.line="你躲进地窖，听着店里货架被掀翻的声音。";}
  effDef+=(s._qte||0);s._qte=0;
  res.dmg=Math.max(0,attack-effDef);
  if(s.upgrades&&s.upgrades.insurance&&res.dmg>0){res.dmg=Math.ceil(res.dmg/2);res.line+=" 钢板门套装挡下了一半冲击。";}
- if(s.upgrades&&s.upgrades.fridge&&totalStock(s)>5){var sold=takeStock(s,2);res.money+=sold*12;res.line+=" 自助售货窗夜里卖出"+sold+"件，进账¥"+(sold*12)+"。";}
- if(res.dmg>0){res.lost+=takeStock(s,Math.ceil(res.dmg/12));}
- applyFx(s,{money:res.money,hp:res.hp-res.dmg});
+ if(s.upgrades&&s.upgrades.fridge&&totalStock(s)>5){var sold=takeStock(s,2,"night","自助售货窗卖出");res.money+=sold*12;res.line+=" 自助售货窗夜里卖出"+sold+"件，进账¥"+(sold*12)+"。";}
+ if(res.dmg>0){res.lost+=takeStock(s,Math.ceil(res.dmg/12),"night","破防丢货");}
+ applyFx(s,{money:res.money,hp:res.hp-res.dmg},"night","守夜现金变动");
  var defBefore=s.def;s.def=s.def>18?clamp(s.def-6,18,120):s.def;res.wear=defBefore-s.def;s.nights++;
  /* 自己也要吃饭 */
- if(s.stock.noodle>0){s.stock.noodle--;res.ate="压缩饼干";}else if(s.stock.can>0){s.stock.can--;res.ate="军用罐头";}else{res.ate=null;applyFx(s,{hp:-8});}
+ if(s.stock.noodle>0){s.stock.noodle--;ledgerPush(s,"food",0,-1,"自己吃压缩饼干");res.ate="压缩饼干";}else if(s.stock.can>0){s.stock.can--;ledgerPush(s,"food",0,-1,"自己吃军用罐头");res.ate="军用罐头";}else{res.ate=null;applyFx(s,{hp:-8});}
  if(s.hp<=0)s.over=true;
  return res;
 }
@@ -1945,10 +2003,11 @@ function pickSpecial(s,rng){
 }
 var MoriCore={ITEMS:ITEMS,CUSTOMERS:CUSTOMERS,EVENTS:EVENTS,FACTIONS:FACTIONS,
  RENT_SCHEDULE:RENT_SCHEDULE,bulletinFor:bulletinFor,priceFor:priceFor,payRent:payRent,
- nextRent:nextRent,morningEffects:morningEffects,createState:createState,trade:trade,
+ nextRent:nextRent,rentDue:rentDue,morningEffects:morningEffects,createState:createState,trade:trade,
  customersToday:customersToday,nightAttack:nightAttack,resolveNight:resolveNight,endingOf:endingOf,
  titleOf:titleOf,applyFx:applyFx,totalStock:totalStock,addStock:addStock,takeStock:takeStock,
- MARKET_EVENTS:MARKET_EVENTS,SPECIAL_EVENTS:SPECIAL_EVENTS,pickSpecial:pickSpecial,applyFaction:applyFaction};
+ MARKET_EVENTS:MARKET_EVENTS,SPECIAL_EVENTS:SPECIAL_EVENTS,pickSpecial:pickSpecial,applyFaction:applyFaction,
+ sensOf:sensOf,sensLabel:sensLabel,acceptProb:acceptProb,ledgerPush:ledgerPush,ledgerSummary:ledgerSummary};
 if(typeof module!=="undefined"&&module.exports)module.exports=MoriCore;
 
 
@@ -2690,7 +2749,7 @@ function tradeMenuOptions(){
   return list;
  }
  if(cur._counterPrice){
-  list.push({m:"counter",icon:"check",label:"成交",sub:"单价¥"+cur._counterPrice+"×1=总价¥"+cur._counterPrice+(cur._counterTier>=0.5?" · 口碑-1良心-1":" · 口碑-2良心-1"),cls:"gold"});
+  list.push({m:"counter",icon:"check",label:"成交",sub:"单价¥"+cur._counterPrice+"×1=总价¥"+cur._counterPrice+(" · 口碑-2良心-1"),cls:"gold"});
   if(barterItem){
    list.push({m:"barter",icon:"swap",label:"易物",sub:barterSub(),cls:"good"});
    if(!cur._inspected)list.push({m:"inspect",icon:"scale",label:"鉴定",sub:"验"+barterItem+"真假"});
@@ -2699,11 +2758,12 @@ function tradeMenuOptions(){
   list.push({m:"refuse",icon:"exit",label:"赶走",sub:"不成交 · 口碑-5良心-4",cls:"danger"});
   return list;
  }
- list.push({m:"fair",icon:"coin",label:"平价",sub:"单价¥"+base+"×1=总价¥"+base+" · 口碑+2良心+1",cls:"gold"});
- var _p25=Math.round(base*1.25),_a25=Math.round(100*Math.max(.10,Math.min(.95,.92-.375+cur.desp*.10+(S.bulletin&&S.bulletin.shortage===cur.want?.12:0))));
- list.push({m:"haggle25",icon:"chart",label:"抬价",sub:"单价¥"+_p25+"×1=总价¥"+_p25+" · 口碑-2良心-1 · 成交约"+_a25+"%"});
- var _p50=Math.round(base*1.5),_a50=Math.round(100*Math.max(.20,Math.min(.65,.25+cur.desp*.13+(cur._inspected?.04:0)+(S.bulletin&&S.bulletin.shortage===cur.want?.08:0))));
- list.push({m:"haggle50",icon:"chart",label:"狠抬",sub:"单价¥"+_p50+"×1=总价¥"+_p50+" · 口碑-4良心-3 · 成交约"+_a50+"% · 谈崩砍回平价",cls:"danger"});
+ var _a0=Math.round(100*acceptProb(S,cur,0));
+ list.push({m:"fair",icon:"coin",label:"平价",sub:"单价¥"+base+"×1=总价¥"+base+" · 口碑+2良心+1 · 成交约"+_a0+"%",cls:"gold"});
+ var _p25=Math.round(base*1.25),_a25=Math.round(100*acceptProb(S,cur,0.25));
+ list.push({m:"haggle25",icon:"chart",label:"抬价",sub:"单价¥"+_p25+"×1=总价¥"+_p25+" · 口碑-2良心-1 · 成交约"+_a25+"% · 谈崩可能走人"});
+ var _p50=Math.round(base*1.5),_a50=Math.round(100*acceptProb(S,cur,0.50));
+ list.push({m:"haggle50",icon:"chart",label:"狠抬",sub:"单价¥"+_p50+"×1=总价¥"+_p50+" · 口碑-5良心-3 · 成交约"+_a50+"% · 谈崩多半走人",cls:"danger"});
  var _pd=Math.round(base*0.8);list.push({m:"discount",icon:"heart",label:"八折",sub:"单价¥"+_pd+"×1=总价¥"+_pd+" · 口碑+5良心+3",cls:"good"});
  if(barterItem){
   list.push({m:"barter",icon:"swap",label:"易物",sub:barterSub(),cls:"good"});
@@ -2899,7 +2959,7 @@ function morning(){
  renderHUD();bgmSetMode("day");setPhase("day","第"+S.day+"天 · 补货");
  hideSpeech();hideToken();actorEl.className="";actorEl.innerHTML="";
  armHotspot("shelfBtn",true);armHotspot("shutterBtn",false);
- var wholesale=Math.round((36+S.day*2)*(S.factions.caravan>=6?0.8:1)),black=66+S.day*3; /* v55 批发约¥4.8/件,黑市约¥5.8/件+量大热度 */
+ var wholesale=Math.round((36+S.day*2)*(S.factions.caravan>=6?0.8:1)*(1+0.08*(S.market?S.market.length:0))),black=66+S.day*3; /* v57 危机事件推高批发价,每事件+8% */
  var bl=S.bulletin,bul=$("bulletin");
  bul.innerHTML='<div class="bt"><span>末日晨报</span><span>第'+S.day+'天</span></div>'
   +"今日缺货：<b>"+esc(ITEMS[bl.shortage].name)+"</b>，售价×1.5 · 预计顾客"+customersToday(S)+"位<br>"+esc(bl.line)
@@ -2920,9 +2980,9 @@ function chooseRestock(r,btn,wholesale,black){
  busy=true;armHotspot("shelfBtn",false);hideOrbs();$("bulletin").classList.remove("show");
  var from=centerOf(btn),shelf=centerOf($("shelfBtn")),n=0,beforeStock={};
  ITEM_KEYS.forEach(function(k){beforeStock[k]=S.stock[k];});
- if(r==="wholesale"){applyFx(S,{money:-wholesale});applyFaction(S,{caravan:1});addStock(S,8);n=8;ticker("批发进货 8 件随机货，花 ¥"+wholesale,"good");}
- else if(r==="black"){applyFx(S,{money:-black});S.heat+=2;applyFaction(S,{patrol:-2});addStock(S,10);S.stock.med+=2;n=12;ticker("黑市扫货 12 件（含抗生素×2），花 ¥"+black+"，黑市热度+2","good");}
- else if(r==="scavenge"){var hurt=Math.random()<0.3;addStock(S,3);applyFx(S,{hp:hurt?-24:-12});n=3;
+ if(r==="wholesale"){applyFx(S,{money:-wholesale},"restock","批发进货");applyFaction(S,{caravan:1});addStock(S,8,null,"restock","批发进货8件");n=8;ticker("批发进货 8 件随机货，花 ¥"+wholesale,"good");}
+ else if(r==="black"){applyFx(S,{money:-black},"restock","黑市进货");S.heat+=2;applyFaction(S,{patrol:-2});addStock(S,10,null,"restock","黑市进货10件");S.stock.med+=2;ledgerPush(S,"restock",0,2,"黑市抗生素×2");n=12;ticker("黑市扫货 12 件（含抗生素×2），花 ¥"+black+"，黑市热度+2","good");}
+ else if(r==="scavenge"){var hurt=Math.random()<0.3;addStock(S,3,null,"restock","拾荒得货3件");applyFx(S,{hp:hurt?-24:-12});n=3;
   ticker(hurt?"拾荒捡到 3 件，被碎玻璃划伤，体力-24":"拾荒捡到 3 件，累得够呛，体力-12",hurt?"bad":"good");
   if(hurt){shakeStage(false);badSnd();}}
  else ticker("今天不补货，勒紧裤腰带","");
@@ -3058,7 +3118,7 @@ function pickSpecialOpt(ev,o){
  if(busy)return;busy=true;hideOrbs();hideSpeech();
  var fx=o.fx,line=o.line;
  if(o.chance&&Math.random()>=o.chance){fx=o.fxFail||{};line=o.lineFail||line;}
- applyFx(S,fx);
+ applyFx(S,fx,"special",ev.title);
  if(o.faction)applyFaction(S,o.faction);
  if(o.heat)S.heat+=o.heat;
  if(o.heatSet!=null)S.heat=o.heatSet;
@@ -3304,8 +3364,8 @@ function doTrade(mode){
  if(mode==="inspect"){
   if(cur._inspected){toast("已经鉴定过了");return;}
   cur._inspected=true;beep(990,.1);setExpr(null);
-  var wallet=cur.desp>=3?"兜里快空了，但急得冒汗，抬价他也得咬牙"
-    :cur.desp===2?"钱包还有点厚度，抬价大概率能成":"兜里不差钱，狠抬容易谈崩";
+  var wallet=cur.desp>=3?"急迫低敏感：急得冒汗，抬价他也得咬牙"
+    :cur.desp===2?"普通敏感：钱包还有点厚度，小抬能成、狠抬悬":"不急高敏感：不差这件货，抬价容易扭头走";
   var goods=barterItem?(cur._barterFake?"他那件"+barterItem+"……是坏的冒充的，只能拆零件换1件货":"他那件"+barterItem+"是真货，能换2件货"):"没带易物";
   floatText("鉴定","#6ec6ff",centerOf(actorEl));
   ticker("鉴定 · "+wallet+"；"+goods,"story");
@@ -3387,7 +3447,7 @@ function showEvent(ev){
 }
 function pickEvent(ev,opt){
  if(busy)return;busy=true;hideOrbs();hideSpeech();
- applyFx(S,opt.fx);
+ applyFx(S,opt.fx,"event",ev.title);
  applyFaction(S,opt.fx.heart>0?{mutual:3}:{caravan:2,mutual:-2});
  var at=centerOf(actorEl);
  if(opt.fx.money>0){coinBurst($("registerBtn"));coinSnd();}
@@ -3622,6 +3682,11 @@ function gameOver(){
  +'<div class="kv"><span>'+ic("book")+'收集故事</span><b>'+S.stories.length+'/'+CUSTOMERS.length+'</b></div>'
  +'<div class="kv"><span>'+ic("users")+'巡逻队 / 互助会 / 商队</span><b>'+S.factions.patrol+' / '+S.factions.mutual+' / '+S.factions.caravan+'</b></div>'
  +(S.debt>0?'<div class="kv"><span>'+ic("alert")+'欠保护费</span><b>¥'+S.debt+'</b></div>':"")
+ +(function(){var L=ledgerSummary(S),b=L.byCat;
+   function m(c){return b[c]?b[c].money:0;}
+   return '<div class="kv"><span>'+ic("book")+'账本对账（'+L.entries+'笔）</span><b>误差¥'+L.errorMoney+'</b></div>'
+   +'<div class="kv"><span>初始¥60 · 销售¥'+m("sale")+' · 进货¥'+m("restock")+' · 保护费¥'+m("rent")+'</span><b>结余¥'+L.finalCash+'</b></div>'
+   +'<div class="kv"><span>剩余库存'+L.finalStock+'件（估值¥'+L.finalStockValue+'，不计入结余）</span><b>净现金'+(L.netCash>=0?"+":"")+'¥'+L.netCash+'</b></div>';})()
  +'<div class="kv"><span>'+ic("chart")+'最黑心交易</span><b>'+esc(S.blackest?S.blackest.desc:"无，良心未泯")+'</b></div>'
  +'<div class="kv"><span>'+ic("heart")+'最良心交易</span><b>'+esc(S.kindest?S.kindest.desc:"无，一毛不拔")+'</b></div>'
  +'</div></div>'
