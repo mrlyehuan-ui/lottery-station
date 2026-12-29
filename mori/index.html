@@ -802,10 +802,10 @@ box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow-y:auto}
 #atkBar{position:absolute;left:50%;top:9%;transform:translateX(-50%);z-index:40;display:none;background:rgba(60,8,8,.88);border:2px solid #ff5a3c;color:#ffe2d8;border-radius:8px;padding:5px 14px;font-weight:900;font-size:15px;letter-spacing:1px}
 #atkBar.show{display:block;animation:atkPulse .5s ease-in-out infinite alternate}
 @keyframes atkPulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.06)}}
-#counterGun{position:absolute;left:66%;top:50.5%;width:17%;max-width:180px;z-index:22;background:none;border:none;padding:0;cursor:pointer;transform:rotate(-7deg);filter:drop-shadow(3px 5px 4px rgba(0,0,0,.55))}
+#counterGun{position:absolute;left:68%;top:52%;width:13%;max-width:140px;opacity:.82;z-index:22;background:none;border:none;padding:0;cursor:pointer;transform:rotate(-7deg);filter:drop-shadow(3px 5px 4px rgba(0,0,0,.55))}
 #counterGun svg{width:100%;height:auto;display:block}
 #counterGun .gunTag{display:none}
-#counterGun.armed{animation:gunPulse .45s ease-in-out infinite alternate}
+#counterGun.armed{opacity:1;animation:gunPulse .45s ease-in-out infinite alternate}
 #counterGun.armed .gunTag{display:block;position:absolute;left:50%;top:-30px;transform:translateX(-50%) rotate(7deg);background:#b3231a;color:#fff;font-weight:900;font-size:14px;padding:3px 12px;border-radius:6px;white-space:nowrap;border:2px solid #ffd9d2}
 @keyframes gunPulse{from{transform:rotate(-7deg) scale(1)}to{transform:rotate(-7deg) scale(1.13)}}
 #counterGun.recoil{transform:rotate(-16deg) translate(-6px,3px)}
@@ -1221,7 +1221,7 @@ body.fitPortrait #counterProps{display:flex;left:2%;top:46%}
 body.fitPortrait #counterProps .propReg{width:48px;height:48px}
 body.fitPortrait #counterProps .propBook{width:38px;height:38px}
 body.fitPortrait #registerBtn{left:1.5%;top:45%;width:15%;height:8%}
-body.fitPortrait #counterGun{left:60%;top:48.5%;width:30%}
+body.fitPortrait #counterGun{left:64%;top:50%;width:23%}
 body.fitPortrait #realShelf{left:2.5%;width:95%;top:62.5%;height:25%}
 body.fitPortrait #shelfBtn{left:2.5%;width:95%;top:62.5%;height:25%}
 body.fitPortrait .shelfCell .cellLabel{font-size:min(15px,17cqw)}
@@ -1617,7 +1617,7 @@ body.fitPortrait #hint{bottom:8px}
     <div id="logPanel" role="dialog" aria-label="经营日志"><div class="logHead"><span>经营日志 · 卖了什么 / 发生了什么</span><button id="logClose" type="button">关闭</button></div><div id="logList"></div></div>
     <div id="inspectVeil"></div>
     <div id="inspectPanel" role="dialog" aria-label="物品端详"></div>
-    <button id="helpBtn" type="button" aria-label="操作说明" title="操作说明">? 说明</button><div id="tutVeil" role="dialog" aria-label="玩法教程"><div id="tutRing"></div><div id="tutCard"><div id="tutStepNo"></div><h3 id="tutTitle"></h3><p id="tutText"></p><div id="tutFoot"><div id="tutDots"></div><button id="tutSkip" type="button">跳过</button><button id="tutPrev" type="button">上一步</button><button id="tutNext" type="button">下一步</button></div></div></div><div id="helpPanel" role="dialog" aria-label="操作说明"><div class="logHead"><span>操作说明 · 怎么开这家店</span><button id="helpClose" type="button">关闭</button></div><div id="helpList"><h3>一、点货交易(主要玩法)</h3><p>客人站在卷帘门外,头顶气泡写着想要什么。<b>轻点货架上发光的那格货</b>(或点气泡),弹出菜单选:<b>平价 / 抬价 / 狠抬 / 八折 / 易物 / 免费 / 赶走</b>。客人分三类:急迫的抬价也咬牙,不急的高敏感抬价容易扭头走;谈崩可能直接走人,口碑低了客流变少、保护费还加收;缺货时只能赶走。客人带东西来换时,先点<b>鉴定</b>验真假,再决定收不收。</p><h3>二、拖拽递货</h3><p>也可以<b>按住货架格子把货拖到客人身上</b>松手,按平价成交;拖错货会弹回来。谈好价之后拖货,按谈好的价成交。</p><h3>三、长按端详</h3><p><b>长按任意货架格子</b>(电脑上也可右键)放大看这件货:售价、库存、今日是否缺货,还有一段末日小故事。点空白处或「放回去」关闭。</p><h3>四、丧尸袭击:拿枪射击</h3><p>营业时丧尸可能沿街走来,客人会抱头蹲下让开。<b>先点柜台上的手枪拿起瞄准</b>(点枪不会自动开火),<b>再点丧尸开枪</b>,每枪耗 1 发子弹,打中 3 枪击退。没子弹只有咔哒声,丧尸挨近客人就会把他吓跑,这单就黄了——平时记得留子弹。</p><h3>五、守夜</h3><p>天黑关店后选一种守法:加固卷帘、陷阱、<b>开门手枪防御</b>(拉开卷帘门,拿枪点丧尸打,一只一枪)、引开、熬夜、地窖。选完还要<b>连点卷帘门</b>顶住冲击,点得越快防御越高。第 3 天和第 6 天夜里要交保护费(基础¥30/¥60,口碑低于75加收),提前留钱。</p><h3>六、日志和计算器</h3><p>右上角<b>「日志」</b>看卖了什么、发生过什么;柜台上的<b>账本</b>也能打开日志。柜台上的<b>计算器</b>点一下看余额、欠费和保护费还差几天收。右上角 <b>BGM</b> 是背景音乐开关。</p><h3>七、奖杯成就</h3><p>右上角<b>「成就」</b>打开奖杯墙:集齐10种结局、保护费全清、口碑拉满、累计接待100人等29个奖杯,解锁后<b>跨局保留</b>,终局会提示新解锁。</p><h3>目标</h3><p>撑过 6 天。钱攒够能买下小卖部;口碑、良心、防御、派系关系都会影响结局。晨报先看:今日缺货的货卖得贵,补货优先补它。</p></div></div><button id="bgmBtn" type="button" aria-pressed="true" aria-label="背景音乐开关" title="背景音乐开关"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><span id="bgmLabel">BGM 开</span></button>
+    <button id="helpBtn" type="button" aria-label="操作说明" title="操作说明">? 说明</button><div id="tutVeil" role="dialog" aria-label="玩法教程"><div id="tutRing"></div><div id="tutCard"><div id="tutStepNo"></div><h3 id="tutTitle"></h3><p id="tutText"></p><div id="tutFoot"><div id="tutDots"></div><button id="tutSkip" type="button">跳过</button><button id="tutPrev" type="button">上一步</button><button id="tutNext" type="button">下一步</button></div></div></div><div id="helpPanel" role="dialog" aria-label="操作说明"><div class="logHead"><span>操作说明 · 怎么开这家店</span><button id="helpClose" type="button">关闭</button></div><div id="helpList"><h3>一、点货交易(主要玩法)</h3><p>客人站在卷帘门外,头顶气泡写着想要什么。<b>轻点货架上发光的那格货</b>(或点气泡),弹出菜单选:<b>平价 / 抬价 / 狠抬 / 八折 / 易物 / 免费 / 赶走</b>。客人分三类:急迫的抬价也咬牙,不急的高敏感抬价容易扭头走;抬价/狠抬按钮上写明成功率、走人率和砍价率,菜单头写明影响因素,照数字选;首单只开平价/抬价/八折/免费四种。谈崩可能直接走人,口碑低了客流变少、保护费还加收;缺货时只能赶走。客人带东西来换时,先点<b>鉴定</b>验真假,再决定收不收。</p><h3>二、拖拽递货</h3><p>也可以<b>按住货架格子把货拖到客人身上</b>松手,按平价成交;拖错货会弹回来。谈好价之后拖货,按谈好的价成交。</p><h3>三、长按端详</h3><p><b>长按任意货架格子</b>(电脑上也可右键)放大看这件货:售价、库存、今日是否缺货,还有一段末日小故事。点空白处或「放回去」关闭。</p><h3>四、丧尸袭击:拿枪射击</h3><p>营业时丧尸可能沿街走来,客人会抱头蹲下让开。<b>先点柜台上的手枪拿起瞄准</b>(点枪不会自动开火),<b>再点丧尸开枪</b>,每枪耗 1 发子弹,打中 3 枪击退。没子弹只有咔哒声,丧尸挨近客人就会把他吓跑,这单就黄了——平时记得留子弹。</p><h3>五、守夜</h3><p>天黑关店后选一种守法:加固卷帘、陷阱、<b>开门手枪防御</b>(拉开卷帘门,拿枪点丧尸打,一只一枪)、引开、熬夜、地窖。选完还要<b>连点卷帘门</b>顶住冲击,点得越快防御越高。第 3 天和第 6 天夜里要交保护费(基础¥30/¥60,口碑低于75加收),提前留钱。</p><h3>六、日志和计算器</h3><p>右上角<b>「日志」</b>看卖了什么、发生过什么;柜台上的<b>账本</b>也能打开日志。柜台上的<b>计算器</b>点一下看余额、欠费和保护费还差几天收。右上角 <b>BGM</b> 是背景音乐开关。</p><h3>七、奖杯成就</h3><p>右上角<b>「成就」</b>打开奖杯墙:集齐10种结局、保护费全清、口碑拉满、累计接待100人等29个奖杯,解锁后<b>跨局保留</b>,终局会提示新解锁。</p><h3>目标</h3><p>撑过 6 天。钱攒够能买下小卖部;口碑、良心、防御、派系关系都会影响结局。晨报先看:今日缺货的货卖得贵,补货优先补它。</p></div></div><button id="bgmBtn" type="button" aria-pressed="true" aria-label="背景音乐开关" title="背景音乐开关"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><span id="bgmLabel">BGM 开</span></button>
     <div id="bulletin"></div>
     <div id="realShelf" aria-label="实体货架"></div>
     <button class="hotspot" id="shelfBtn" aria-label="货架"><span class="tag">选进货方式</span></button>
@@ -1895,6 +1895,18 @@ function applyFx(s,fx,cat,note){
    3) 稀缺/危机:缺货与市场事件推高现价,急迫客更愿咬牙,敏感客反而被高价吓退;最后一件货更抢手 */
 function sensOf(c){return c.desp>=3?0.22:(c.desp===2?0.55:1.20);}
 function sensLabel(c){return c.desp>=3?"急迫低敏感":(c.desp===2?"普通敏感":"不急高敏感");}
+function leaveProbOf(c,tier){return tier>=0.5?(c.desp>=3?0.12:(c.desp===2?0.28:0.48)):0.12;}
+/* v60 涨价透明:成功/走人/砍价三率与实际判定同源,因素逐项写明 */
+function haggleBreakdown(s,c,tier){
+ var accept=acceptProb(s,c,tier),fail=1-accept,lp=leaveProbOf(c,tier);
+ var mult=priceFor(s,c.want)/ITEMS[c.want].price,factors=[sensLabel(c)];
+ if(mult>1.01)factors.push("现价已涨"+Math.round((mult-1)*100)+"%");
+ if(s.stock[c.want]===1)factors.push("仅剩1件+7%");else if(s.stock[c.want]>=4)factors.push("库存充足-4%");
+ if(c._inspected)factors.push("已鉴定+4%");
+ if(tier>0&&s.day>3)factors.push("抬价口碑传开-"+Math.round((s.day-3)*6)+"%");
+ return {accept:accept,leave:fail*lp,counter:fail*(1-lp),
+  counterPrice:Math.round(priceFor(s,c.want)*(1+tier*0.3)),factors:factors};
+}
 function acceptProb(s,c,tier){
  var mult=priceFor(s,c.want)/ITEMS[c.want].price;
  var crisis=Math.min(0.18,Math.max(0,mult-1)*0.30);
@@ -1925,7 +1937,7 @@ function trade(s,c,mode,rng){
      unlockStory(s,c,res);
    }else{
      /* v57 谈崩不再保底砍回平价:敏感客大概率直接走人 */
-     var leaveProb=tier>=0.5?(c.desp>=3?0.12:(c.desp===2?0.28:0.48)):0.12;
+     var leaveProb=leaveProbOf(c,tier);
      if(rng()<leaveProb){
        res.left=true;res.rep=tier>=0.5?-4:-2;res.heart=-2;s.refused++;
        res.line=c.n+"嫌贵，扭头走了，这单黄了。";
@@ -1986,14 +1998,14 @@ function resolveNight(s,choice,attack,rng){
   res.line="你用子弹和汽油在门口做了陷阱，丧尸踩上去火光冲天，尸群散了一半。";}
  else if(choice==="weapon"){
   if(s._nightWeaponDone){var shots=s._nightShots||0,kills=s._nightKills||0;
-   attack=Math.max(0,attack-16-shots*12-(kills>=3?6:0));res.attack=attack;effDef=s.def+(kills>=3?20:12);
+   attack=Math.max(0,attack-8-shots*7-(kills>=3?4:0));res.attack=attack;effDef=s.def+10; /* v60 枪弱化:冲击削减封顶33,防御+10 */
    res.hp=shots?0:-8;
    res.line=kills>=3?"你拉开卷帘门，站在柜台后把街道上三只丧尸逐个点倒，才哐当一声重新落下卷帘门。"
     :shots?"你拉开卷帘门开枪打倒"+kills+"只丧尸，剩下的扑到门前，你赶紧落下卷帘门死死顶住。"
     :"你拉开卷帘门才发现没子弹，只能抄起铁管把扑上来的丧尸捅回去，胳膊被抓了一道，赶紧落下卷帘门。";
    s._nightWeaponDone=0;s._nightShots=0;s._nightKills=0;
   }else{var shells=Math.min(2,s.stock.cig||0);s.stock.cig-=shells;if(shells)ledgerPush(s,"night",0,-shells,"开枪消耗子弹");
-   attack=Math.max(0,attack-22-shells*14);res.attack=attack;effDef=s.def+20;res.hp=shells?0:-8;
+   attack=Math.max(0,attack-10-shells*8);res.attack=attack;effDef=s.def+10;res.hp=shells?0:-8; /* v60 枪弱化 */
    res.line=shells?"你拉开卷帘门，拿起柜台上的手枪把街道上的丧尸点倒了。":"没子弹，你抄起铁管把扑上来的丧尸捅回去，胳膊被抓了一道。";}
  }
  else if(choice==="watch"){res.hp=-8;effDef=s.def+44;res.line="你攥着铁管守了一夜，眼皮打架，手没松。";}
@@ -2133,7 +2145,7 @@ var MoriCore={ITEMS:ITEMS,CUSTOMERS:CUSTOMERS,EVENTS:EVENTS,FACTIONS:FACTIONS,
  customersToday:customersToday,nightAttack:nightAttack,resolveNight:resolveNight,endingOf:endingOf,
  titleOf:titleOf,applyFx:applyFx,totalStock:totalStock,addStock:addStock,takeStock:takeStock,
  MARKET_EVENTS:MARKET_EVENTS,SPECIAL_EVENTS:SPECIAL_EVENTS,pickSpecial:pickSpecial,applyFaction:applyFaction,
- sensOf:sensOf,sensLabel:sensLabel,acceptProb:acceptProb,makeRunId:makeRunId,ledgerPush:ledgerPush,ledgerSummary:ledgerSummary,
+ sensOf:sensOf,sensLabel:sensLabel,acceptProb:acceptProb,haggleBreakdown:haggleBreakdown,leaveProbOf:leaveProbOf,makeRunId:makeRunId,ledgerPush:ledgerPush,ledgerSummary:ledgerSummary,
  ACHIEVEMENTS:ACHIEVEMENTS,ENDING_TITLES:ENDING_TITLES,emptyAchMeta:emptyAchMeta,updateAchMeta:updateAchMeta,evaluateAchievements:evaluateAchievements,achEndingCount:achEndingCount};
 if(typeof module!=="undefined"&&module.exports)module.exports=MoriCore;
 
@@ -2876,7 +2888,7 @@ function tradeMenuOptions(){
   return list;
  }
  if(cur._counterPrice){
-  list.push({m:"counter",icon:"check",label:"成交",sub:"单价¥"+cur._counterPrice+"×1=总价¥"+cur._counterPrice+(" · 口碑-2良心-1"),cls:"gold"});
+  list.push({m:"counter",icon:"check",label:"成交",sub:"总价¥"+cur._counterPrice+" · 口碑-2良心-1 · 成功率"+Math.round(100*acceptProb(S,cur,(cur._counterTier||0)/2))+"%",cls:"gold"});
   if(barterItem){
    list.push({m:"barter",icon:"swap",label:"易物",sub:barterSub(),cls:"good"});
    if(!cur._inspected)list.push({m:"inspect",icon:"scale",label:"鉴定",sub:"验"+barterItem+"真假"});
@@ -2885,28 +2897,33 @@ function tradeMenuOptions(){
   list.push({m:"refuse",icon:"exit",label:"赶走",sub:"不成交 · 口碑-5良心-4",cls:"danger"});
   return list;
  }
- var _a0=Math.round(100*acceptProb(S,cur,0));
- list.push({m:"fair",icon:"coin",label:"平价",sub:"单价¥"+base+"×1=总价¥"+base+" · 口碑+2良心+1 · 成交约"+_a0+"%",cls:"gold"});
- var _p25=Math.round(base*1.25),_a25=Math.round(100*acceptProb(S,cur,0.25));
- list.push({m:"haggle25",icon:"chart",label:"抬价",sub:"单价¥"+_p25+"×1=总价¥"+_p25+" · 口碑-2良心-1 · 成交约"+_a25+"% · 谈崩可能走人"});
- var _p50=Math.round(base*1.5),_a50=Math.round(100*acceptProb(S,cur,0.50));
- list.push({m:"haggle50",icon:"chart",label:"狠抬",sub:"单价¥"+_p50+"×1=总价¥"+_p50+" · 口碑-5良心-3 · 成交约"+_a50+"% · 谈崩多半走人",cls:"danger"});
- var _pd=Math.round(base*0.8);list.push({m:"discount",icon:"heart",label:"八折",sub:"单价¥"+_pd+"×1=总价¥"+_pd+" · 口碑+5良心+3",cls:"good"});
- if(barterItem){
+  var _first=(S.day===1&&qi===0); /* v60 首客减负:只留平价/抬价/八折/免费 */
+  var _pct=function(x){return Math.round(100*x);};
+  var _rate=function(tier){var b=haggleBreakdown(S,cur,tier);
+   return "成功率"+_pct(b.accept)+"% · 失败"+_pct(1-b.accept)+"%（走人"+_pct(b.leave)+"%/砍价到¥"+b.counterPrice+" "+_pct(b.counter)+"%）";};
+ list.push({m:"fair",icon:"coin",label:"平价",sub:"总价¥"+base+" · 口碑+2良心+1 · 成功率"+_pct(acceptProb(S,cur,0))+"%",cls:"gold"});
+  var _p25=Math.round(base*1.25);
+ list.push({m:"haggle25",icon:"chart",label:"抬价+25%",sub:"总价¥"+_p25+" · 口碑-2良心-1 · "+_rate(0.25)});
+  if(!_first){var _p50=Math.round(base*1.5);
+   list.push({m:"haggle50",icon:"chart",label:"狠抬+50%",sub:"总价¥"+_p50+" · 口碑-5良心-3 · "+_rate(0.50),cls:"danger"});}
+  var _pd=Math.round(base*0.8);list.push({m:"discount",icon:"heart",label:"八折",sub:"总价¥"+_pd+" · 口碑+5良心+3 · 成功率"+_pct(acceptProb(S,cur,-0.20))+"%",cls:"good"});
+  if(barterItem&&!_first){
   list.push({m:"barter",icon:"swap",label:"易物",sub:barterSub(),cls:"good"});
-  if(!cur._inspected)list.push({m:"inspect",icon:"scale",label:"鉴定",sub:"验"+barterItem+"真假"});
+   if(!cur._inspected)list.push({m:"inspect",icon:"scale",label:"鉴定",sub:"验"+barterItem+"真假"});
+  }
+  list.push({m:"gift",icon:"gift",label:"免费",sub:"总价¥0 · 口碑+6良心+6互助+2",cls:"good"});
+  if(!_first)list.push({m:"refuse",icon:"exit",label:"赶走",sub:"不成交 · 口碑-5良心-4",cls:"danger"});
+  return list;
  }
- list.push({m:"gift",icon:"gift",label:"免费",sub:"总价¥0×1件 · 口碑+6良心+6互助+2",cls:"good"});
- list.push({m:"refuse",icon:"exit",label:"赶走",sub:"不成交 · 口碑-5良心-4",cls:"danger"});
- return list;
-}
-function openTradeMenu(cell){
+ function openTradeMenu(cell){
  if(busy||phase!=="customer"||!cur)return;
  var it=ITEMS[cur.want],have=S.stock[cur.want];
  var priceNote="原价¥"+it.price;
  if(S.bulletin&&S.bulletin.shortage===cur.want)priceNote+=" · 缺货×1.5";
  (S.market||[]).forEach(function(e){if(e.items.indexOf(cur.want)>=0)priceNote+=" · "+e.name+"×"+e.mult;});
  priceNote+=" · 现价¥"+priceFor(S,cur.want);
+  priceNote+=" · "+haggleBreakdown(S,cur,0.25).factors.join(" · ");
+  if(S.day===1&&qi===0)priceNote+=" · 首单只看4种，狠抬/易物/鉴定下一位解锁";
  tradeMenuEl.innerHTML='<div class="tmHead"><span style="color:'+ITEM_COLORS[cur.want]+'">'+ic(cur.want)+'</span>'
   +esc(it.name)+' ×1件<small>库存×'+have+' · '+esc(cur.n)+'要1件 · 单价¥'+priceFor(S,cur.want)+'×1=总价¥'+priceFor(S,cur.want)+' · '+esc(priceNote)+'</small><span class="tmQuote">“'+esc(cur.line)+'”</span>'
   +'<button class="tmClose" aria-label="关闭">×</button></div><div class="tmGrid"></div>';
@@ -3275,8 +3292,8 @@ function maybeZombieAttack(custRef){
  if(!S||S.over)return;
  if(S.day===1&&qi===0)return; /* 开局第一个顾客不袭击,先学会交易 */
  if(S._atkDay===S.day||S._atkPending)return; /* 每天最多一次 */
- var forced=(S.day===1)||(S.day>=2&&!S._atkSeen);
- if(!forced&&Math.random()>=0.45)return;
+ var forced=(S.day>=3&&!S._atkSeen); /* v60 枪弱化:前两天不保证袭击 */
+ if(!forced&&Math.random()>=0.28)return; /* v60 白天袭击0.45→0.28 */
  S._atkPending=1;
  var tries=0;
  (function attempt(){
@@ -3449,7 +3466,7 @@ function nextCustomer(){
  if(qi>=queue.length)return afterCustomers(false);
  cur=Object.assign({},queue[qi]);if(!S.met)S.met={};S.met[cur.n]=1;
  cur._patience=3;cur._inspected=false;cur._counterPrice=0;
- barterItem=(S.stock[cur.want]>0&&Math.random()<0.35)?BARTER[Math.floor(Math.random()*BARTER.length)]:null; /* 缺货就不带易物来，免得鉴定无处可用 */
+ barterItem=(S.stock[cur.want]>0&&!(S.day===1&&qi===0)&&Math.random()<0.35)?BARTER[Math.floor(Math.random()*BARTER.length)]:null; /* v60 首客不带易物;缺货也不带 */
  cur._barterFake=!!barterItem&&Math.random()<0.35;
  showCustomer();maybeZombieAttack(cur);
 }
@@ -3485,7 +3502,8 @@ function showCustomer(counterLine){
  wantEl.classList.add("show");
  if(have>0)showToken(cur.want);else hideToken();
  customerOrbs(counterLine);
- hint(have>0?ic("coin")+"点"+it.name+"选交易方式 · 长按商品端详 · 拖给他 = "+(cur._counterPrice?"砍价价 ¥"+cur._counterPrice:"平价 ¥"+priceFor(S,cur.want))
+ hint(have>0&&S.day===1&&qi===0&&!counterLine?ic("coin")+"首单减负：点发光的"+it.name+"，只选平价/抬价/八折/免费，成功率都写在按钮上"
+   :have>0?ic("coin")+"点"+it.name+"选交易方式 · 长按商品端详 · 拖给他 = "+(cur._counterPrice?"砍价价 ¥"+cur._counterPrice:"平价 ¥"+priceFor(S,cur.want))
    +(barterItem&&!cur._inspected?" · 他带"+barterItem+"来换，右侧可鉴定":"")
    +(barterItem&&cur._inspected?(cur._barterFake?" · 已鉴定：他那件是坏的":" · 已鉴定：他那件是真货"):"")
   :ic("alert")+"缺货了，点格子让他走");
@@ -3628,7 +3646,7 @@ function nightChoices(){
  var trapSub=(trapUsed===2?"耗子弹×1+汽油×1":trapUsed===1?("耗"+(S.stock.cig>0?"子弹×1（缺汽油）":"汽油×1（缺子弹）")):"无材料，效果打折")
   +" · 冲击-"+(26+trapUsed*12)+" · 防+14";
  var shells=Math.min(3,S.stock.cig||0);
- var weaponSub=shells?("开卷帘门打街道丧尸 · 子弹×"+shells+" · 打倒3只冲击大减"):"开卷帘门才发现没子弹 · 体力-8";
+ var weaponSub=shells?("开卷帘门打丧尸 · 子弹×"+shells+" · 全打倒冲击-33封顶 · 防+10，不如加固稳"):"开卷帘门才发现没子弹 · 体力-8";
  showOrbs([
   {m:"fortify",icon:"hammer",label:"加固卷帘",price:"¥30",sub:"防御+18",cls:"gold",disabled:S.money<30,onClick:function(b){chooseNight("fortify",b);}},
   {m:"bait",icon:"meat",label:"引开丧尸",sub:"丢3货 · 冲击-32 · 防+12",onClick:function(b){chooseNight("bait",b);}},
