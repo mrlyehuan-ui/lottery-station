@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>末日小卖部 v60：最后一块压缩饼干卖谁</title>
+<title>末日小卖部 v61：最后一块压缩饼干卖谁</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#f5e9d6;--mut:#c9b299;--amber:#ffb03a;--amber2:#f08c1a;--sage:#7ee08a;--brick:#ff6b5e;--sky:#6ec6ff;--pink:#ff9db0;
@@ -1111,7 +1111,7 @@ html,body{height:100dvh;overflow:hidden;background:#0a0f11}
 #rotateTip{display:none!important}
 #app{position:fixed;left:50%;top:50%;width:1440px;height:810px;max-width:none;margin:0;padding:0;
  transform:translate(-50%,-50%) scale(var(--fit,.5));transform-origin:center center}
-body.fitPortrait #app{width:760px;height:1180px}
+body.fitPortrait #app{width:760px;height:1340px}
 #stage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;margin:0}
 /* HUD 画布内浮层,随画布缩放 */
 #hud{position:absolute;left:10px;top:10px;z-index:95;width:700px;padding:7px 10px 5px;
@@ -1317,7 +1317,7 @@ body.fitPortrait .shelfCell .cellLabel{font-size:min(22px,18cqw)}
 .achNew .achName{font-weight:900;color:#ffd34d;font-size:16px}
 @media(max-width:640px){#achBtn{right:248px;font-size:11px;padding:4px 7px}.achGrid{grid-template-columns:1fr 1fr}}
 
-/* v60 交易对话框防裁切/重叠：加宽面板、字号回落、限高可滚、关闭钮固定右上 */
+/* v61 交易对话框防裁切/重叠：加宽面板、字号回落、限高可滚、关闭钮固定右上 */
 #speech{width:min(620px,44%);max-height:34%;overflow:hidden;box-sizing:border-box;z-index:40}
 #speech .who{font-size:17px;flex-wrap:wrap}
 #speech .line{font-size:26px;line-height:1.4;overflow-wrap:anywhere}
@@ -1336,7 +1336,7 @@ body.fitPortrait #speech .line{font-size:24px}
 body.fitPortrait #wantBubble{max-width:52%}
 body.fitPortrait #tradeMenu{width:min(660px,94%)}
 
-/* v60 主人指出:聊天框挡卷帘门视角 -> 移到卷帘门范围左边(横屏卷帘33.5%起/竖屏22%起,框右缘不越界) */
+/* v61 主人指出:聊天框挡卷帘门视角 -> 移到卷帘门范围左边(横屏卷帘33.5%起/竖屏22%起,框右缘不越界) */
 #speech{left:1%;right:auto;transform:none;width:min(420px,30.5%);top:15%;bottom:auto;max-height:42%}
 #speech:before{left:auto;right:-19px;top:26px;bottom:auto;border-right:0;border-left:10px solid #f6ead2}
 body.fitLandscape #speech{top:15%}
@@ -1345,7 +1345,7 @@ body.fitPortrait #speech:before{display:none}
 body.fitPortrait #speech .who{font-size:13px}
 body.fitPortrait #speech .line{font-size:16px;line-height:1.45}
 
-/* ===== v60 阻断修复:成就压体力/电池浮层遮鉴定/底部黑空 ===== */
+/* ===== v61 阻断修复:成就压体力/电池浮层遮鉴定/底部黑空 ===== */
 /* 成就:横屏挪到日志钮左侧与三钮对齐,不压HUD/日志;竖屏挪到右侧选项上方,不压体力 */
 #achBtn{right:426px;top:10px;min-height:52px;padding:10px 16px;font-size:16px;border-radius:6px}
 #achBtn .ic{width:19px;height:19px;vertical-align:-3px}
@@ -1360,7 +1360,7 @@ html,body{background:radial-gradient(130% 80% at 50% 30%,#3a2817 0%,#241708 55%,
 body.fitPortrait #realShelf,body.fitPortrait #shelfBtn{top:62.5%;height:30.5%}
 body.fitPortrait #ticker{bottom:58px}
 body.fitPortrait #hint{bottom:8px}
-/* v60 P0 遮挡: 浮层分区不叠压,选项可滚,长文案不溢出 */
+/* v61 P0 遮挡: 浮层分区不叠压,选项可滚,长文案不溢出 */
 #atkBar{max-width:min(640px,58%);white-space:normal;text-align:center;line-height:1.35;pointer-events:none}
 body.fitLandscape #atkBar{top:76px}
 body.fitPortrait #atkBar{top:214px;max-width:94%}
@@ -1373,6 +1373,78 @@ body.fitPortrait #stage.night #vsBadge{top:272px}
 body.fitPortrait #achBtn{top:206px}
 body.fitPortrait #orbs{top:292px}
 #hint{max-width:min(1060px,96%)}
+
+/* ===== v61 手机适配整改(双家5/9打回): 竖屏货架4列/触控字号/账本收高/横屏顶栏与交易钮 ===== */
+html,body,#stage{overflow-x:hidden}
+button{min-height:44px}
+#achBtn{z-index:90}
+body.fitPortrait #realShelf,body.fitPortrait #shelfBtn{left:2%;width:96%;top:59%;height:35%}
+body.fitPortrait #realShelf{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:8px;padding:8px}
+body.fitPortrait .shelfCell .cellLabel{font-size:min(24px,15cqw);padding:2px 0}
+body.fitPortrait .shelfCell .cellCount{font-size:20px;min-width:32px;bottom:5px;right:5px}
+body.fitPortrait .shelfCell .cellGoods{top:34px;bottom:30px}
+body.fitPortrait .shelfCell .cellGoods img{width:54px;height:54px;margin:0 -8px}
+body.fitPortrait .shelfCell.wantCell:before{font-size:16px;padding:2px 10px;bottom:5px;left:5px}
+body.fitPortrait .pill .plabel{font-size:17px}
+body.fitPortrait .pill b{font-size:27px}
+body.fitPortrait #daybar{font-size:16.5px}
+body.fitPortrait #factionBar{font-size:15.5px}
+body.fitPortrait #logBtn,body.fitPortrait #helpBtn,body.fitPortrait #bgmBtn{top:152px;min-height:60px;font-size:18px;padding:12px 18px}
+body.fitPortrait #achBtn{right:16px;top:226px;min-height:60px;font-size:18px;padding:12px 18px}
+body.fitPortrait #orbs{width:234px;top:306px;max-height:calc(100% - 470px)}
+body.fitPortrait .orb{min-height:86px}
+body.fitPortrait .orb .lb{font-size:19px}
+body.fitPortrait .orb .sub{font-size:15px}
+body.fitPortrait #speech{width:21%}
+body.fitPortrait #speech .who{font-size:14px}
+body.fitPortrait #speech .line{font-size:17.5px}
+body.fitPortrait #tradeMenu{width:min(700px,95%)}
+#tradeMenu .tmClose{width:52px;height:52px;font-size:20px}
+body.fitPortrait #tradeMenu .tmHead{font-size:24px;padding-right:62px}
+body.fitPortrait #tradeMenu .tmQuote{font-size:21px}
+body.fitPortrait #tradeMenu .tmBtn{min-height:94px;padding:10px 12px}
+body.fitPortrait #tradeMenu .tmBtn .lb{font-size:27px}
+body.fitPortrait #tradeMenu .tmBtn .sub{font-size:20px}
+body.fitPortrait #hint{bottom:10px;max-width:92%;font-size:18px;padding:10px 18px;border-radius:18px}
+body.fitPortrait #ticker{bottom:66px;max-width:92%;font-size:16px;padding:6px 16px}
+body.fitPortrait #startShutter .signBoard{max-width:92%;padding:22px 18px 18px;box-sizing:border-box}
+body.fitPortrait #startShutter h1{font-size:46px;letter-spacing:4px}
+body.fitPortrait #startShutter .tagline{font-size:18px}
+body.fitPortrait #startShutter .howIcons{font-size:15px;gap:14px}
+body.fitPortrait #pullHandle{min-height:64px;font-size:20px}
+body.fitLandscape #hud{width:640px}
+body.fitLandscape .pill .plabel{font-size:16px}
+body.fitLandscape .pill b{font-size:24px}
+body.fitLandscape #daybar{font-size:15px}
+body.fitLandscape #factionBar{font-size:14px}
+body.fitLandscape #logBtn,body.fitLandscape #helpBtn,body.fitLandscape #bgmBtn,body.fitLandscape #achBtn{min-height:56px;font-size:17px}
+body.fitLandscape #realShelf,body.fitLandscape #shelfBtn{left:2%;width:74%}
+body.fitLandscape .shelfCell .cellLabel{font-size:min(23px,17.5cqw);white-space:normal;line-height:1.15}
+body.fitLandscape .shelfCell .cellCount{font-size:20px;min-width:32px}
+body.fitLandscape .shelfCell .cellGoods img{width:50px;height:50px}
+body.fitLandscape #tradeMenu{width:min(760px,calc(100% - 24px))}
+body.fitLandscape #tradeMenu .tmHead{font-size:24px;padding-right:62px}
+body.fitLandscape #tradeMenu .tmQuote{font-size:21px}
+body.fitLandscape #tradeMenu .tmBtn{min-height:94px;padding:10px 12px}
+body.fitLandscape #tradeMenu .tmBtn .lb{font-size:26px}
+body.fitLandscape #tradeMenu .tmBtn .sub{font-size:20px}
+body.fitLandscape #orbs{width:218px}
+body.fitLandscape .orb{min-height:78px}
+body.fitLandscape .orb .lb{font-size:19px}
+body.fitLandscape .orb .sub{font-size:15px}
+body.fitLandscape #hint{bottom:10px;max-width:92%;font-size:18px;padding:9px 20px;border-radius:18px}
+body.fitLandscape #ticker{bottom:64px;left:18px;font-size:16px;max-width:56%}
+#logPanel,#helpPanel,#achPanel{left:4%;right:4%;top:4%;bottom:auto;max-height:92%;box-sizing:border-box}
+#logPanel .logHead,#helpPanel .logHead,#achPanel .logHead{flex-wrap:wrap;gap:10px;padding:14px 16px;font-size:19px}
+#logPanel .logHead button,#helpPanel .logHead button,#achPanel .logHead button{min-height:52px;padding:10px 22px;font-size:17px;flex:0 0 auto;margin-left:auto}
+#logList{font-size:18px;line-height:1.7;padding:12px 18px}
+#helpList{font-size:18px;line-height:1.7}
+body.fitPortrait #logList,body.fitPortrait #helpList{font-size:19px}
+body.fitPortrait .achGrid{grid-template-columns:1fr 1fr;gap:12px}
+.achItem{padding:14px}
+.achItem .achName{font-size:18px}
+.achItem .achDesc{font-size:15px}
+.achSummary{font-size:16px}
 </style>
 </head>
 <body>
@@ -1418,7 +1490,7 @@ body.fitPortrait #orbs{top:292px}
 <symbol id="i-pad" viewBox="0 0 24 24"><path d="M9.5 3.8a2.5 2.5 0 0 1 5 0c.4 2.6 3.4 3.4 5 4.7-1.8 1-2.4 2-2.6 3.5.2 1.5.8 2.5 2.6 3.5-1.6 1.3-4.6 2.1-5 4.7a2.5 2.5 0 0 1-5 0c-.4-2.6-3.4-3.4-5-4.7 1.8-1 2.4-2 2.6-3.5C6.9 10.5 6.3 9.5 4.5 8.5c1.6-1.3 4.6-2.1 5-4.7z"/><ellipse cx="12" cy="12" rx="2.2" ry="4.6"/></symbol>
 </g></defs></svg>
 
-<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v60</div></div><script>
+<div id="rotateTip" role="alertdialog" aria-label="请横屏游玩"><div class="phoneIco" aria-hidden="true"></div><h2>请把手机横过来</h2><p>《末日小卖部》是横屏游戏<br>横过来画面更大、按钮更好点</p><button id="rotateDismiss" type="button">就这样竖着玩</button><div class="ver">v61</div></div><script>
 (function(){function chk(){var w=window.innerWidth,h=window.innerHeight;
  var coarse=false;try{coarse=window.matchMedia("(pointer:coarse)").matches||("ontouchstart" in window);}catch(e){}
  var need=coarse&&h>w&&w<=1024;
@@ -1432,7 +1504,7 @@ body.fitPortrait #orbs{top:292px}
  document.body.classList.toggle("fitPortrait",portrait);
  document.body.classList.toggle("fitLandscape",!portrait);
  document.documentElement.classList.remove("needRotate");
- var W=portrait?760:1440,H=portrait?1180:810;
+ var W=portrait?760:1440,H=portrait?1340:810;
  var sc=Math.min(w/W,h/H);
  window.__fitScale=sc;
  document.documentElement.style.setProperty("--fit",sc);}
@@ -1630,7 +1702,7 @@ body.fitPortrait #orbs{top:292px}
     <div id="logPanel" role="dialog" aria-label="经营日志"><div class="logHead"><span>经营日志 · 卖了什么 / 发生了什么</span><button id="logClose" type="button">关闭</button></div><div id="logList"></div></div>
     <div id="inspectVeil"></div>
     <div id="inspectPanel" role="dialog" aria-label="物品端详"></div>
-    <button id="helpBtn" type="button" aria-label="操作说明" title="操作说明">? 说明</button><div id="tutVeil" role="dialog" aria-label="玩法教程"><div id="tutRing"></div><div id="tutCard"><div id="tutStepNo"></div><h3 id="tutTitle"></h3><p id="tutText"></p><div id="tutFoot"><div id="tutDots"></div><button id="tutSkip" type="button">跳过</button><button id="tutPrev" type="button">上一步</button><button id="tutNext" type="button">下一步</button></div></div></div><div id="helpPanel" role="dialog" aria-label="操作说明"><div class="logHead"><span>操作说明 · 怎么开这家店</span><button id="helpClose" type="button">关闭</button></div><div id="helpList"><h3>一、点货交易(主要玩法)</h3><p>客人站在卷帘门外,头顶气泡写着想要什么。<b>轻点货架上发光的那格货</b>(或点气泡),弹出菜单选:<b>平价 / 抬价 / 狠抬 / 八折 / 易物 / 免费 / 赶走</b>。客人分三类:急迫的抬价也咬牙,不急的高敏感抬价容易扭头走;抬价/狠抬按钮上写明成功率、走人率和砍价率,菜单头写明影响因素,照数字选;首单只开平价/抬价/八折/免费四种。谈崩可能直接走人,口碑低了客流变少、保护费还加收;缺货时只能赶走。客人带东西来换时,先点<b>鉴定</b>验真假,再决定收不收。</p><h3>二、拖拽递货</h3><p>也可以<b>按住货架格子把货拖到客人身上</b>松手,按平价成交;拖错货会弹回来。谈好价之后拖货,按谈好的价成交。</p><h3>三、长按端详</h3><p><b>长按任意货架格子</b>(电脑上也可右键)放大看这件货:售价、库存、今日是否缺货,还有一段末日小故事。点空白处或「放回去」关闭。</p><h3>四、丧尸袭击:拿枪射击</h3><p>营业时丧尸可能沿街走来,客人会抱头蹲下让开。<b>先点柜台上的手枪拿起瞄准</b>(点枪不会自动开火),<b>再点丧尸开枪</b>,10 秒内10 秒内每枪耗 1 发子弹,打中 3 枪击退。没子弹只有咔哒声,丧尸挨近客人就会把他吓跑,这单就黄了——平时记得留子弹。</p><h3>五、守夜</h3><p>天黑关店后选一种守法:加固卷帘、陷阱、<b>开门手枪防御</b>(拉开卷帘门,拿枪点丧尸打,一只一枪)、引开、熬夜、地窖。选完还要<b>连点卷帘门</b>顶住冲击,点得越快防御越高。第 3 天和第 6 天夜里要交保护费(基础¥30/¥60;口碑低于75加收,第3天+¥12起、第6天+¥24起,口碑越低加得越多;收租日晨间按当时口碑锁定金额、全天不变),提前留钱。</p><h3>六、日志和计算器</h3><p>右上角<b>「日志」</b>看卖了什么、发生过什么;柜台上的<b>账本</b>也能打开日志。柜台上的<b>计算器</b>点一下看余额、欠费和保护费还差几天收。右上角 <b>BGM</b> 是背景音乐开关。</p><h3>七、奖杯成就</h3><p>右上角<b>「成就」</b>打开奖杯墙:集齐10种结局、保护费全清、口碑拉满、累计接待100人等29个奖杯,解锁后<b>跨局保留</b>,终局会提示新解锁。</p><h3>目标</h3><p>撑过 6 天。钱攒够能买下小卖部;口碑、良心、防御、派系关系都会影响结局。晨报先看:今日缺货的货卖得贵,补货优先补它。</p></div></div><button id="bgmBtn" type="button" aria-pressed="true" aria-label="背景音乐开关" title="背景音乐开关"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><span id="bgmLabel">BGM 开</span></button>
+    <button id="helpBtn" type="button" aria-label="操作说明" title="操作说明">? 说明</button><div id="tutVeil" role="dialog" aria-label="玩法教程"><div id="tutRing"></div><div id="tutCard"><div id="tutStepNo"></div><h3 id="tutTitle"></h3><p id="tutText"></p><div id="tutFoot"><div id="tutDots"></div><button id="tutSkip" type="button">跳过</button><button id="tutPrev" type="button">上一步</button><button id="tutNext" type="button">下一步</button></div></div></div><div id="helpPanel" role="dialog" aria-label="操作说明"><div class="logHead"><span>操作说明 · 怎么开这家店</span><button id="helpClose" type="button">关闭</button></div><div id="helpList"><h3>一、点货交易(主要玩法)</h3><p>客人站在卷帘门外,头顶气泡写着想要什么。<b>轻点货架上发光的那格货</b>(或点气泡),弹出菜单选:<b>平价 / 抬价 / 狠抬 / 八折 / 易物 / 免费 / 赶走</b>。客人分三类:急迫的抬价也咬牙,不急的高敏感抬价容易扭头走;抬价/狠抬按钮上写明成功率、走人率和砍价率,菜单头写明影响因素,照数字选;首单只开平价/抬价/八折/免费四种。谈崩可能直接走人,口碑低了客流变少、保护费还加收;缺货时只能赶走。客人带东西来换时,先点<b>鉴定</b>验真假,再决定收不收。</p><h3>二、拖拽递货</h3><p>也可以<b>按住货架格子把货拖到客人身上</b>松手,按平价成交;拖错货会弹回来。谈好价之后拖货,按谈好的价成交。</p><h3>三、长按端详</h3><p><b>长按任意货架格子</b>(电脑上也可右键)放大看这件货:售价、库存、今日是否缺货,还有一段末日小故事。点空白处或「放回去」关闭。</p><h3>四、丧尸袭击:拿枪射击</h3><p>营业时丧尸可能沿街走来,客人会抱头蹲下让开。<b>先点柜台上的手枪拿起瞄准</b>(点枪不会自动开火),<b>再点丧尸开枪</b>,10 秒内10 秒内每枪耗 1 发子弹,打中 3 枪击退。没子弹只有咔哒声,丧尸挨近客人就会把他吓跑,这单就黄了——平时记得留子弹。</p><h3>五、守夜</h3><p>天黑关店后选一种守法:加固卷帘、陷阱、<b>开门手枪防御</b>(拉开卷帘门,拿枪点丧尸打,一只一枪)、引开、熬夜、地窖。选完还要<b>连点卷帘门</b>顶住冲击,点得越快防御越高。第 3 天和第 6 天夜里要交保护费,收租日晨间按当时口碑锁定、全天显示与实收同数:口碑≥75收¥30/¥60;60–74收¥42/¥84;40–59收¥45/¥90;&lt;40收¥48/¥96(前为第3天、后为第6天)。提前留钱,交不上差额记欠费并扣口碑/防御各12。</p><h3>六、日志和计算器</h3><p>右上角<b>「日志」</b>看卖了什么、发生过什么;柜台上的<b>账本</b>也能打开日志。柜台上的<b>计算器</b>点一下看余额、欠费和保护费还差几天收。右上角 <b>BGM</b> 是背景音乐开关。</p><h3>七、奖杯成就</h3><p>右上角<b>「成就」</b>打开奖杯墙:集齐10种结局、保护费全清、口碑拉满、累计接待100人等29个奖杯,解锁后<b>跨局保留</b>,终局会提示新解锁。</p><h3>目标</h3><p>撑过 6 天。钱攒够能买下小卖部;口碑、良心、防御、派系关系都会影响结局。晨报先看:今日缺货的货卖得贵,补货优先补它。</p></div></div><button id="bgmBtn" type="button" aria-pressed="true" aria-label="背景音乐开关" title="背景音乐开关"><span class="note"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span><span id="bgmLabel">BGM 开</span></button>
     <div id="bulletin"></div>
     <div id="realShelf" aria-label="实体货架"></div>
     <button class="hotspot" id="shelfBtn" aria-label="货架"><span class="tag">选进货方式</span></button>
@@ -1699,7 +1771,7 @@ body.fitPortrait #orbs{top:292px}
     <div id="tradeMenu" role="dialog" aria-label="交易方式"></div>
     <div id="stockStrip"></div>
     <button id="startShutter" aria-label="拉开卷帘门开张">
-      <span class="signBoard"><h1>末日小卖部</h1><div class="tagline">最后一块压缩饼干 · 卖谁？<div style="margin-top:8px;font-size:13px;color:#ffe9c4;letter-spacing:1px">撑过6天 · 第3/6天交保护费¥30/¥60（口碑低加收） · 良心还是暴富，你选</div></div></span>
+      <span class="signBoard"><h1>末日小卖部</h1><div class="tagline">最后一块压缩饼干 · 卖谁？<div style="margin-top:8px;font-size:13px;color:#ffe9c4;letter-spacing:1px">撑过6天 · 第3/6天保护费¥30/¥60起（口碑<75加收，晨间锁定） · 良心还是暴富，你选</div></div></span>
       <span class="howIcons">
         <span><svg class="ic"><use href="#i-book"/></svg>看晨报补货</span>
         <span><svg class="ic"><use href="#i-scale"/></svg>易物先鉴定</span>
@@ -1712,7 +1784,7 @@ body.fitPortrait #orbs{top:292px}
   <div id="hint"></div>
   <div id="ticker"></div>
   <div id="endPanel"></div>
-  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v60</p>
+  <p class="foot">丧尸末日小卖部 · 撑过 6 天 · 良心还是暴富 · v61</p>
 </div>
 <div id="floats"></div>
 <div class="toast" id="toast"></div>
@@ -1757,7 +1829,7 @@ function priceFor(s,k){var b=ITEMS[k].price,m=1;
  return Math.max(1,Math.round(b*m));}
 function applyFaction(s,fx){if(!fx)return;for(var k in fx)
  s.factions[k]=clamp(s.factions[k]+fx[k],-10,10);}
-function rentDue(s,day){ /* v57 口碑低保护费加收;v60 P0 收租日晨间锁定,全天显示=实收 */
+function rentDue(s,day){ /* v57 口碑低保护费加收;v61 P0 收租日晨间锁定,全天显示=实收 */
  var base=RENT_SCHEDULE[day];if(!base)return 0;
  if(s.rentLock&&s.rentLock[day]!=null)return s.rentLock[day];
  var sur=s.rep<40?36:(s.rep<60?30:(s.rep<75?24:0));
@@ -1878,7 +1950,7 @@ function makeRunId(n,dateStr,randStr){
  var seq=("000"+Math.max(1,n|0)).slice(-3);
  var tail=String(randStr||"0000").toUpperCase().replace(/[^A-Z0-9]/g,"0").slice(0,4);
  while(tail.length<4)tail+="0";
- return "第"+(n|0)+"局·MORI-v60-"+dateStr+"-"+seq+"-"+tail;
+ return "第"+(n|0)+"局·MORI-v61-"+dateStr+"-"+seq+"-"+tail;
 }
 function createState(rng){
  rng=rng||Math.random;
@@ -1918,7 +1990,7 @@ function applyFx(s,fx,cat,note){
 function sensOf(c){return c.desp>=3?0.22:(c.desp===2?0.55:1.20);}
 function sensLabel(c){return c.desp>=3?"急迫低敏感":(c.desp===2?"普通敏感":"不急高敏感");}
 function leaveProbOf(c,tier){return tier>=0.5?(c.desp>=3?0.12:(c.desp===2?0.28:0.48)):0.12;}
-/* v60 涨价透明:成功/走人/砍价三率与实际判定同源,因素逐项写明 */
+/* v61 涨价透明:成功/走人/砍价三率与实际判定同源,因素逐项写明 */
 function haggleBreakdown(s,c,tier){
  var accept=acceptProb(s,c,tier),fail=1-accept,lp=leaveProbOf(c,tier);
  var mult=priceFor(s,c.want)/ITEMS[c.want].price,factors=[sensLabel(c)];
@@ -1935,7 +2007,7 @@ function acceptProb(s,c,tier){
  var effTier=tier+Math.max(0,mult-1)*0.45; /* 危机现价本身也是一种涨价 */
  var scarcity=s.stock[c.want]===1?0.07:(s.stock[c.want]>=4?-0.04:0);
  var wordOfMouth=tier>0?Math.max(0,s.day-3)*0.06:0; /* v57 第4天起街坊听说抬价,成交率逐日降 */
- var penCoef=tier>=0.5?0.5:1; /* v60 狠抬惩罚系数0.5:全狠抬/全平价目标0.90-0.95 */
+ var penCoef=tier>=0.5?0.5:1; /* v61 狠抬惩罚系数0.5:全狠抬/全平价目标0.90-0.95 */
  return clamp(0.99-effTier*sensOf(c)*1.08*penCoef+(c.desp-2)*0.07+crisis+scarcity+(c._inspected?0.04:0)-wordOfMouth,0.04,0.98);
 }
 /* 交易：mode fair|gouge|gift|refuse|barter|counter，返回结果对象 */
@@ -2021,14 +2093,14 @@ function resolveNight(s,choice,attack,rng){
   res.line="你用子弹和汽油在门口做了陷阱，丧尸踩上去火光冲天，尸群散了一半。";}
  else if(choice==="weapon"){
   if(s._nightWeaponDone){var shots=s._nightShots||0,kills=s._nightKills||0;
-   attack=Math.max(0,attack-8-shots*7-(kills>=3?4:0));res.attack=attack;effDef=s.def+10; /* v60 枪弱化:冲击削减封顶33,防御+10 */
+   attack=Math.max(0,attack-8-shots*7-(kills>=3?4:0));res.attack=attack;effDef=s.def+10; /* v61 枪弱化:冲击削减封顶33,防御+10 */
    res.hp=shots?0:-8;
    res.line=kills>=3?"你拉开卷帘门，站在柜台后把街道上三只丧尸逐个点倒，才哐当一声重新落下卷帘门。"
     :shots?"你拉开卷帘门开枪打倒"+kills+"只丧尸，剩下的扑到门前，你赶紧落下卷帘门死死顶住。"
     :"你拉开卷帘门才发现没子弹，只能抄起铁管把扑上来的丧尸捅回去，胳膊被抓了一道，赶紧落下卷帘门。";
    s._nightWeaponDone=0;s._nightShots=0;s._nightKills=0;
   }else{var shells=Math.min(2,s.stock.cig||0);s.stock.cig-=shells;if(shells)ledgerPush(s,"night",0,-shells,"开枪消耗子弹");
-   attack=Math.max(0,attack-10-shells*8);res.attack=attack;effDef=s.def+10;res.hp=shells?0:-8; /* v60 枪弱化 */
+   attack=Math.max(0,attack-10-shells*8);res.attack=attack;effDef=s.def+10;res.hp=shells?0:-8; /* v61 枪弱化 */
    res.line=shells?"你拉开卷帘门，拿起柜台上的手枪把街道上的丧尸点倒了。":"没子弹，你抄起铁管把扑上来的丧尸捅回去，胳膊被抓了一道。";}
  }
  else if(choice==="watch"){res.hp=-8;effDef=s.def+44;res.line="你攥着铁管守了一夜，眼皮打架，手没松。";}
@@ -2557,7 +2629,7 @@ var STEPS=[
  {sel:["#counterGun"],t:"柜台手枪:丧尸来了靠它",
   x:"营业时丧尸可能沿街走来,客人会抱头蹲下让开。<b>先点手枪拿起瞄准</b>(点枪不会自动开火),<b>再点丧尸开枪</b>,10 秒内每枪 1 发子弹,3 枪击退。没子弹只有咔哒声——平时记得留子弹。"},
  {sel:["#wallSign","#wallCrate"],t:"末日历和弹药箱",
-  x:"左墙牌子写着<b>第几天、保护费多少、几天后收</b>(第 3 天基础¥30、第 6 天基础¥60,口碑低于75加收,提前留钱)。下面<b>弹药箱</b>显示子弹还剩几发,变红就是快没了。"},
+  x:"左墙牌子写着<b>第几天、保护费多少、几天后收</b>(第3/6天基础¥30/¥60,口碑60–74收¥42/¥84、40–59收¥45/¥90、&lt;40收¥48/¥96,收租日晨间锁定)。下面<b>弹药箱</b>显示子弹还剩几发,变红就是快没了。"},
  {sel:["#counterProps"],t:"计算器和账本",
   x:"柜台左端两个小东西都能点:<b>计算器</b>看余额、欠费和保护费倒计时;<b>账本</b>打开经营日志,卖了什么、发生过什么都在里面。"},
  {sel:["#logBtn","#helpBtn","#bgmBtn"],t:"右上角三个按钮",
@@ -2920,7 +2992,7 @@ function tradeMenuOptions(){
   list.push({m:"refuse",icon:"exit",label:"赶走",sub:"不成交 · 口碑-5良心-4",cls:"danger"});
   return list;
  }
-  var _first=(S.day===1&&qi===0); /* v60 首客减负:只留平价/抬价/八折/免费 */
+  var _first=(S.day===1&&qi===0); /* v61 首客减负:只留平价/抬价/八折/免费 */
   var _pct=function(x){return Math.round(100*x);};
   var _rate=function(tier){var b=haggleBreakdown(S,cur,tier);
    return "成功率"+_pct(b.accept)+"% · 失败"+_pct(1-b.accept)+"%（走人"+_pct(b.leave)+"%/砍价到¥"+b.counterPrice+" "+_pct(b.counter)+"%）";};
@@ -2965,10 +3037,10 @@ function tradeMenuOptions(){
  /* 贴着格子上方弹出，越界自动夹回/翻到下方 */
  var sr=rectOf(stage),cr=cell?rectOf(cell):sr,mw=tradeMenuEl.offsetWidth,mh=tradeMenuEl.offsetHeight;
  var fs=window.__fitScale||1,SW=stage.clientWidth,SH=stage.clientHeight;
- var left=((cr.left-sr.left)+cr.width/2)/fs-mw/2;
+ var left,top;
+ if(document.body.classList.contains("fitPortrait")){left=(SW-mw)/2;top=SH-mh-64;}
+ else{left=14;top=SH-mh-14;}
  left=Math.max(8,Math.min(left,SW-mw-8));
- var top=((cr.top-sr.top)/fs)-mh-10;
- if(top<8)top=((cr.bottom-sr.top)/fs)+10;
  top=Math.max(8,Math.min(top,SH-mh-8));
  tradeMenuEl.style.left=left+"px";tradeMenuEl.style.top=top+"px";
  beep(740,.06);
@@ -3315,8 +3387,8 @@ function maybeZombieAttack(custRef){
  if(!S||S.over)return;
  if(S.day===1&&qi===0)return; /* 开局第一个顾客不袭击,先学会交易 */
  if(S._atkDay===S.day||S._atkPending)return; /* 每天最多一次 */
- var forced=(S.day>=3&&!S._atkSeen); /* v60 枪弱化:前两天不保证袭击 */
- if(!forced&&Math.random()>=0.28)return; /* v60 白天袭击0.45→0.28 */
+ var forced=(S.day>=3&&!S._atkSeen); /* v61 枪弱化:前两天不保证袭击 */
+ if(!forced&&Math.random()>=0.28)return; /* v61 白天袭击0.45→0.28 */
  S._atkPending=1;
  var tries=0;
  (function attempt(){
@@ -3489,7 +3561,7 @@ function nextCustomer(){
  if(qi>=queue.length)return afterCustomers(false);
  cur=Object.assign({},queue[qi]);if(!S.met)S.met={};S.met[cur.n]=1;
  cur._patience=3;cur._inspected=false;cur._counterPrice=0;
- barterItem=(S.stock[cur.want]>0&&!(S.day===1&&qi===0)&&Math.random()<0.35)?BARTER[Math.floor(Math.random()*BARTER.length)]:null; /* v60 首客不带易物;缺货也不带 */
+ barterItem=(S.stock[cur.want]>0&&!(S.day===1&&qi===0)&&Math.random()<0.35)?BARTER[Math.floor(Math.random()*BARTER.length)]:null; /* v61 首客不带易物;缺货也不带 */
  cur._barterFake=!!barterItem&&Math.random()<0.35;
  showCustomer();maybeZombieAttack(cur);
 }
@@ -3884,7 +3956,7 @@ function gameOver(){
  +'<p style="color:var(--amber);font-size:18px;margin:4px 0;font-weight:900">称号【'+esc(title)+'】</p>'
  +'<p style="line-height:1.7;font-size:15px;text-align:left">'+esc(end.text)+'</p>'
  +'<div style="text-align:left">'
- +'<div class="kv"><span>'+ic("book")+'局次</span><b>'+esc(S.runId||"第1局·MORI-v60-20261229-001-A60A")+'</b></div>'
+ +'<div class="kv"><span>'+ic("book")+'局次</span><b>'+esc(S.runId||"第1局·MORI-v61-20261229-001-A60A")+'</b></div>'
  +'<div class="kv"><span>'+ic("coin")+'结余钞票</span><b>¥'+S.money+'</b></div>'
  +'<div class="kv"><span>'+ic("star")+'口碑 / '+ic("heart")+'良心 / '+ic("drop")+'体力</span><b>'+S.rep+' / '+S.heart+' / '+S.hp+'</b></div>'
  +'<div class="kv"><span>'+ic("users")+'接待 / '+ic("gift")+'免费 / '+ic("chart")+'狠抬 / '+ic("exit")+'赶走</span><b>'+S.served+' / '+S.gifted+' / '+S.gouged+' / '+S.refused+'</b></div>'
